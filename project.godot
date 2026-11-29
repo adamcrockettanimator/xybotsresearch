@@ -25,8 +25,8 @@ curved_lines_2d/line_joint_mode=2
 [application]
 
 config/name="XybotsResearch"
-config/version="2026.11.18-064322Z"
-run/main_scene="res://generated_coffee_town.tscn"
+config/version="2026.11.26-075837Z"
+run/main_scene="res://public_title.tscn"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 config/name.web="Grudge County"

@@ -6,6 +6,8 @@
 
 extends Node2D                                                                              # Use Node2D as the root script type for the prototype scene.
 
+const CHARACTER_RENDER_METRICS = preload("res://scripts/character_render_metrics.gd")
+
 const FeedbackAccess = preload("res://scripts/feedback_access.gd")
 
 const MusicAccess = preload("res://scripts/music_access.gd")
@@ -32,6 +34,10 @@ const SEMANTIC_GPU_CAGE_CRATE_SCRIPT := preload("res://scripts/semantic_gpu_latt
 const SEMANTIC_IMPORTED_CHAIR_SCRIPT := "res://scripts/semantic_imported_chair.gd" # Authored GLB polygons/materials drive a logical-pixel semantic chair prototype.
 const SEMANTIC_IMPORTED_CHAIR_EDGES_SCRIPT := "res://scripts/semantic_imported_chair_edges.gd" # Blender loose-edge markup becomes the all-stroke chair comparison.
 const SEMANTIC_STOOL_SCRIPT := preload("res://scripts/semantic_stool.gd") # Minimal point-footprint stool: inferred legs and seat box for semantic construction review.
+const SEMANTIC_BENCH_SCRIPT := preload("res://scripts/semantic_bench.gd")
+const HIGH_BACK_BENCH_PREFIX := "chair_semantic_bench_high_back_"
+const SEMANTIC_CACTUS_SCRIPT := preload("res://scripts/semantic_cactus.gd")
+const CACTUS_PREFIX := "semantic_cactus_"
 const SEMANTIC_MESHINSTANCE2D_BARREL_SCRIPT := "res://scripts/semantic_meshinstance2d_barrel.gd" # Render the authored 3D barrel into a MeshInstance2D-backed Canvas fixture for the semantic gallery.
 const SHOW_CANVAS_BARREL_LAYER_INSPECTOR := false                                            # Retire the procedural-barrel hide/isolate UI while evaluating the 3D-backed fixture.
 const SIDE_BY_SIDE_GUTTER := 8.0                                                            # Set the unscaled pixel gap between the 2D and 3D diagnostic panels.
@@ -112,9 +118,11 @@ const FORWARD_PASSTHROUGH_SECONDS := 0.075                                      
 const FORWARD_RUN_ANIMATION_SPEED := 1.75                                                     # Let the body visibly keep running while the two authored camera frames catch up.
 const STRAFE_PASSTHROUGH_SECONDS := 0.075                                                    # Keep each authored side-camera frame equally brisk during ordinary automatic strafing.
 const TURN_STAGE_SEQUENCE_NAMES := ["idle", "turn_22", "turn_45", "turn_66"]               # Name the cardinal and authored intermediate turn views for debug status.
-const TEAM_ONE_FRAMES := "res://assets/Characters/Cowboy2_Run_8Dir/Cowboy2_Run_8Dir_Strafe.tres" # Team 1 uses Cowboy2's authored-color runs plus aim-relative strafes.
-const TEAM_TWO_FRAMES := TEAM_ONE_FRAMES                                                       # Team 2 uses the same authored-color Cowboy2 frames; only purple costume fabric is remapped green at render time.
-const PLAYER_FRAMES := TEAM_ONE_FRAMES                                                        # Initialize the scene-authored first player with Team 1's Cowboy2 frames.
+const TEAM_ONE_FRAMES := "res://assets/Characters/Cowboy2_Run_8Dir/Cowboy2_Run_8Dir_Strafe.tres" # Original cowboy hero.
+const TEAM_TWO_FRAMES := "res://assets/Characters/SyntyEnemy/SyntyEnemyAnimations.tres" # Regular edited Synty enemies.
+const PLAYER_FRAMES := TEAM_ONE_FRAMES
+const STRONG_ENEMY_FRAMES: SpriteFrames = preload("res://assets/Characters/SyntyEnemyStrong/SyntyEnemyStrongAnimations.tres")
+const GREEN_ENEMY_FRAMES: SpriteFrames = preload("res://assets/Characters/SyntyEnemyGreen/SyntyEnemyGreenAnimations.tres")
 const IDLE_FRAMES := "res://assets/Characters/Cowboy2_Idle_8Dir/Cowboy2_Idle_8Dir.tres"     # Load the twelve-frame eight-direction Cowboy 2 idle set alongside the run SpriteFrames.
 const IDLE_RELOAD_FRAMES := "res://assets/Characters/Cowboy2_IdleReload_8Dir/Cowboy2_IdleReload_8Dir.tres"
 const CROUCH_IDLE_RELOAD_FRAMES := "res://assets/Characters/Cowboy2_CrouchIdleReload_8Dir/Cowboy2_CrouchIdleReload_8Dir.tres"
@@ -134,6 +142,9 @@ const DUAL_WIELD_RUN_LEFT_FRAMES := "res://assets/Characters/Cowboy2_DualWield_R
 const DUAL_WIELD_RUN_RIGHT_FRAMES := "res://assets/Characters/Cowboy2_DualWield_Run_Right_8Dir/Cowboy2_DualWield_Run_Right_8Dir.tres" # Add the separate dual-pistol right run without replacing normal or other dual-wield clips.
 const DUAL_WIELD_IDLE_FRAMES := "res://assets/Characters/Cowboy2_DualWield_Idle_8Dir/Cowboy2_DualWield_Idle_8Dir.tres" # Add the separate dual-pistol idle loops without replacing normal idle art.
 const MUZZLE_ANCHORS: MuzzleAnchorLibrary = preload("res://assets/Characters/Cowboy2_MuzzleAnchors.tres") # Store user-authored PNG-local barrel pixels independently of SpriteFrames artwork.
+const SYNTY_MUZZLE_ANCHORS: MuzzleAnchorLibrary = preload("res://assets/Characters/SyntyEnemy/SyntyEnemyMuzzleAnchors.tres")
+const STRONG_MUZZLE_ANCHORS: MuzzleAnchorLibrary = preload("res://assets/Characters/SyntyEnemyStrong/SyntyEnemyStrongMuzzleAnchors.tres")
+const GREEN_MUZZLE_ANCHORS: MuzzleAnchorLibrary = preload("res://assets/Characters/SyntyEnemyGreen/SyntyEnemyGreenMuzzleAnchors.tres")
 const PLAYER_IDLE_TEXTURE := "res://assets/Characters/Cowboy2_Idle_8Dir/N/N_001.png"        # Use the new forward idle's first frame as the standing-size reference.
 # Numbered frames follow the clockwise camera order, starting at north.
 # LOD 00 remains the close 32px authored source set.
@@ -200,7 +211,14 @@ const ACTION_P2_TURN_LEFT := "xybots_p2_turn_left"                              
 const ACTION_P2_TURN_RIGHT := "xybots_p2_turn_right"                                        # Name the second-player input action for rotating the view right.
 const ACTION_FIRE := "xybots_fire"                                                           # Name the player-one pistol fire action.
 const ACTION_P2_FIRE := "xybots_p2_fire"                                                     # Name the player-two pistol fire action.
-const PLAYER_MAX_HEALTH := 10                                                                  # Start every player with ten visible health hatches.
+const PLAYER_MAX_HEALTH := 3
+const BASE_PISTOL_CAPACITY := 6
+const WAVE_UPGRADES := preload("res://scripts/wave_upgrades.gd")
+const WAVE_PICKER := preload("res://scripts/wave_upgrade_picker.gd")
+const RUN_SUMMARY := preload("res://scripts/run_summary.gd")
+const WAVE_ENEMY_COUNTS := {"weak": &"green", "clever": &"yellow", "strong": &"red"}
+const BULLET_ICON := preload("res://assets/Items/Bullets.png")
+const FULL_HEALTH_ICON := preload("res://assets/Items/FullHealth.png")
 const PLAYER_STARTING_HEALTH := 3                                                              # Spawn with a vulnerable three hearts; pickups can build health to the ten-heart cap.
 const CAMERA_BLOOD_DROPS_PER_HEALTH := 5                                                      # Add and remove this exact number of close-screen blood blobs per damage or recovered heart.
 const CAMERA_BLOOD_MAX_SIZE := 9                                                              # Keep every close blood blob inside the requested nine-by-nine-pixel maximum footprint.
@@ -222,6 +240,15 @@ const TEAM_TWO_COLOR := Color(0.18, 0.82, 0.30, 1.0) # Outlaws: green tint appli
 
 const CLEAR_MAP_INTRO_LOOP_SECONDS := 5.10
 const GUNSHOT_STREAM := preload("res://assets/Audio/SFX/the_loud_report_of_a_#3-1787343658193.mp3")
+const WINDOW_BREAK_STREAM := preload("res://assets/Audio/SFX/WindowBreak.wav") # gladkiy, Freesound 276939 (CC0).
+const PROP_BREAK_STREAM := preload("res://assets/Audio/SFX/PropBreak.wav")
+const CACTUS_SMASH_STREAM := preload("res://assets/Audio/SFX/CactusSmash.wav")
+const CACTUS_SMASH_GAIN := 0.75
+# Fire Crackling.wav by JamesFarrell_97, CC BY-NC 3.0: https://freesound.org/people/JamesFarrell_97/sounds/566251/
+const FIRE_CRACKLE_STREAM := preload("res://assets/Audio/SFX/566251__jamesfarrell_97__fire-crackling.wav")
+const FIRE_CRACKLE_VOLUME_DB := 6.0
+const DOOR_OPEN_STREAM := preload("res://assets/Audio/SFX/DoorOpen.wav")
+const DOOR_CLOSE_STREAM := preload("res://assets/Audio/SFX/DoorClose.wav")
 const COIN_PICKUP_STREAM := preload("res://assets/Audio/SFX/Coin.mp3")
 const HEART_PICKUP_STREAM := preload("res://assets/Audio/SFX/pluck.mp3")
 const MACHINE_GUN_PICKUP_STREAM := preload("res://assets/Audio/SFX/MachineGun.mp3")
@@ -232,6 +259,8 @@ const PROP_CLOSED_WALL_GAP := 0.045 # A narrow visible seam, much smaller than a
 const PROP_MIN_PASSAGE_WIDTH := PLAYER_CAPSULE_RADIUS * 2.0 + 0.12 # Add visual and collision clearance beyond the player diameter.
 const BARREL_COLLISION_RADIUS := .05                                                       # Keep the solid lower hoop close to the visible barrel, without the previous overly wide personal-space ring.
 const BARREL_HIT_POINTS := 3
+const PROP_BURN_TICK_SECONDS := 1.0
+const BURN_EMBER_INTERVAL := 0.09
 const BARREL_PROJECTILE_RADIUS := 0.08                                                     # Approximate the visible barrel width, which is narrower than its 32-pixel canvas.
 const BOT_SIGHT_RANGE := 4.0 # Enemies cannot acquire or shoot targets in the darkest distance bands.
 const BOT_SHOT_SPREAD_DEGREES := 4.0 # Independent horizontal aim error per shot; misses become more likely at distance.
@@ -252,8 +281,9 @@ enum OcclusionFootprintShape { CIRCLE, RECTANGLE, CAPSULE }                     
 @export_range(0.04, 0.20, 0.005) var vector_barrel_radius := 0.08                          # Physical radius; projection, culling and collision footprint use this value.
 @export_range(0.05, 0.45, 0.005) var vector_barrel_height := 0.20                          # Physical height passed through the shared world projector.
 @export var gpu_lattice_barrel_gallery_position := Vector2(4.95, 2.5)                       # Newest GPU cage sample, at the end of the tightened chronological row.
-@export_range(0.04, 0.20, 0.005) var gpu_lattice_barrel_radius := 0.08                     # One physical radius uniform; the GPU expands its shared lattice around this world point.
-@export_range(0.05, 0.45, 0.005) var gpu_lattice_barrel_height := 0.20                     # One physical height uniform; no CPU screen-space vertex list is produced.
+# Match the character's 1.3x size change from the original 0.08/0.20 props.
+@export_range(0.04, 0.20, 0.005) var gpu_lattice_barrel_radius := 0.104
+@export_range(0.05, 0.45, 0.005) var gpu_lattice_barrel_height := 0.26
 @export_group("")
 @export var coin_footprint_radius := 0.045                                                  # One authoritative circle for every rotating coin frame.
 @export var heart_footprint_radius := 0.055                                                 # One authoritative circle for a heart drop and its camera depth test.
@@ -261,6 +291,7 @@ enum OcclusionFootprintShape { CIRCLE, RECTANGLE, CAPSULE }                     
 const BARREL_PROJECTILE_HEIGHT := BARREL_REFERENCE_ART_HEIGHT / 56.91699 * BARREL_SIZE_MULTIPLIER # Barrel canvas height in the same standing-character units used by projectiles.
 const BARREL_PROJECTILE_TOP_MARGIN := 0.12                                                 # Allow for the gun and barrel's pixelated upper silhouette at grazing contacts.
 const CROUCH_PROJECTILE_HEIGHT_OFFSET := 0.22                                             # Aim crouched shots below the wall rail while keeping muzzle smoke on the authored gun marker.
+const TOWN_PROJECTILE_HEIGHT_SCALE := CHARACTER_RENDER_METRICS.WORLD_BODY_HEIGHT
 const PROJECTILE_PLAYER_RADIUS := 0.14                                                        # Keep the bullet hit circle inside the 0.16 wall-clearance capsule, so a body on the far side of a wall can never be contacted before that wall.
 const PROJECTILE_WALL_EPSILON := 0.002                                                        # Let a wall win an exact body/wall tie so a shot can never damage through a solid edge.
 const PROJECTILE_WALL_GUARD_RADIUS := 0.12                                                    # Give thin source-map edges a gameplay thickness so diagonal corner grazes cannot hit an unseen body.
@@ -350,7 +381,7 @@ const BARREL_CONTACT_SHADOW_SHADER := preload("res://scripts/barrel_contact_shad
 const PROCEDURAL_CLOUD_LOD_SHADER := preload("res://scripts/procedural_cloud_lod.gdshader")  # Reduce procedural cloud-mask detail with the same depth bands while retaining independent material tinting.
 const PLAYER_BLOOD_DECAL_SHADER := preload("res://scripts/player_blood_decal.gdshader")      # Stencil world-body blood blobs by the alpha of the exact currently displayed character frame.
 const COIN_SPRITE_FRAMES: SpriteFrames = preload("res://assets/Items/Coin/Coin_Sprites.tres") # Use the authored eight-pixel coin animation as the near in-world LOD source.
-const COIN_HUD_TEXTURE: Texture2D = preload("res://assets/Items/Coin/blendercoin_03.png")  # Keep the score HUD on the explicitly requested full-detail third Blender coin frame.
+const COIN_HUD_TEXTURE: Texture2D = preload("res://assets/Items/Coin/CoinSmall_03.png")  # Front-facing frame of the closest world coin LOD.
 const COIN_SPRITE_FRAMES_6: SpriteFrames = preload("res://assets/Items/Coin/Coin_Sprites_6x6.tres") # Use the authored six-pixel coin silhouette at medium world distance.
 const COIN_SPRITE_FRAMES_4: SpriteFrames = preload("res://assets/Items/Coin/Coin_Sprites_4x4.tres") # Use the authored four-pixel coin silhouette at far world distance.
 const COIN_SPRITE_FRAMES_3: SpriteFrames = preload("res://assets/Items/Coin/Coin_Sprites_3x3.tres") # Use the authored three-pixel coin silhouette at very far world distance.
@@ -390,7 +421,7 @@ const LOCAL_TILE_WORLD_HALF_EXTENT := 0.5                                       
 const DEFAULT_SELF_MIN_ACTOR_SCALE_VIEW_DEPTH := 0.78                                        # Preserve the authored protected self-scale depth as a live tuning reset value.
 const DEFAULT_LOCAL_FEET_FLOOR_MARGIN_PIXELS := 7.0                                          # Preserve the authored lateral feet safety margin as a live tuning reset value.
 const DEFAULT_LOCAL_FEET_DEPTH_MARGIN_PIXELS := 4.0                                          # Preserve the authored front feet safety margin as a live tuning reset value.
-const DEFAULT_NEAREST_ACTOR_LOD_HEIGHT := 48.0                                               # Preserve the authored nearest-body height as a live tuning reset value.
+const DEFAULT_NEAREST_ACTOR_LOD_HEIGHT := CHARACTER_RENDER_METRICS.NATIVE_BODY_HEIGHT                                               # Preserve the authored nearest-body height as a live tuning reset value.
 const CHARACTER_NEAREST_LAYER := 3125                                                        # Match the near end of the higher-precision shared back-to-front world draw scale.
 const LOCAL_CHARACTER_LAYER := 3500                                                          # The local first-person body is nearest to its own camera and remains above world geometry.
 const WORLD_EFFECT_FOREGROUND_LAYER := 3400                                                  # Keep travelling combat effects continuously visible above camera-facing wall art until their real collision.
@@ -1035,10 +1066,45 @@ var match_started := false
 var town_waves_enabled := false
 var town_wave_number := 0
 var town_wave_countdown := 0.0
+var wave_clear_elapsed := 0.0
+var town_wave_exterior_ingress := false
+var public_pause_pending := false
 var town_wave_active := false
-const TOWN_WAVE_BREAK_SECONDS := 12.0
+var wave_upgrades := WAVE_UPGRADES.new()
+var wave_choices: Array[String] = []
+var wave_confirmation_remaining := 0.0
+var wave_upgrade_picker: ColorRect
+var pause_upgrade_list: RichTextLabel
+var wave_regen_elapsed := 0.0
+var broken_town_props: Array[Dictionary] = []
+var wave_props_waiting := false
+var wave_run_finished := false
+var wave_run_counts: Dictionary = {}
+var wave_run_elapsed := 0.0
+var wave_run_cleared := 0
+var wave_run_summary: ColorRect
+var wave_choice_blocks_shop := false
+const TOWN_WAVE_CLEAR_SECONDS := 3.0
+const TOWN_WAVE_NEXT_SECONDS := 3.0
+const TOWN_DROP_LIFETIME := 30.0
+const TOWN_DROP_BLINK_SECONDS := 10.0
+const TOWN_WAVE_CONFIRM_SECONDS := 0.9
 const TOWN_WAVE_START_SECONDS := 5.0
-const TOWN_WAVE_MAX_ENEMIES := 8
+const TOWN_WAVE_DEATH_HOLD_SECONDS := 1.0
+const TOWN_WAVE_FENCE_SPAWN_DISTANCE := 1.55
+const TOWN_WAVE_FENCE_SPAWN_SPACING := 0.25
+const TOWN_WAVE_ROSTERS := [
+	["weak"],
+	["weak", "weak"],
+	["weak", "weak", "weak"],
+	["weak", "weak", "weak", "clever"],
+	["weak", "weak", "weak", "clever", "clever"],
+	["weak", "weak", "weak", "clever", "clever", "strong"],
+	["weak", "weak", "weak", "clever", "clever", "clever", "strong"],
+	["weak", "weak", "weak", "clever", "clever", "clever", "strong", "strong"],
+	["weak", "weak", "clever", "clever", "clever", "strong", "strong", "strong"],
+	["weak", "clever", "clever", "clever", "strong", "strong", "strong", "strong"],
+]
 
 var match_paused := false
 var scoreboard_visible := false
@@ -1047,7 +1113,6 @@ var player_join_labels: Array[Label] = []
 var player_name_labels: Array[Label] = []
 var team_score_labels: Array[RichTextLabel] = []
 var scoreboard_labels: Array[RichTextLabel] = []
-var scoreboard_shop_labels: Array[RichTextLabel] = []
 var scoreboard_player_index := -1
 var options_overlay: ColorRect
 var options_label: Label
@@ -1077,6 +1142,7 @@ var combat_health_bars: Array[Node2D] = []                                      
 var combat_respawn_blackouts: Array[ColorRect] = []                                           # Store one full-view blackout panel for each defeated player's own camera.
 var combat_respawn_labels: Array[Label] = []                                                  # Store one readable death/countdown label for each local view.
 var combat_coin_labels: Array[Label] = []                                                     # Store one per-player score readout inside the lower-right of each view.
+var combat_purchase_icons: Array[Array] = []
 var combat_coin_icons: Array[TextureRect] = []                                                # Store one authored coin icon beside each score readout.
 var combat_ammo_icons: Array[TextureRect] = []                                                # Primary cylinder for each local view.
 var combat_ammo_second_icons: Array[TextureRect] = []                                         # Right-hand cylinder while dual wielding.
@@ -1158,7 +1224,13 @@ var match_minimap_overlay: Node2D                                               
 var match_minimap_static_layer: Node2D                                                         # Retain thin white maze edges until the topology changes.
 var match_minimap_dynamic_layer: Node2D                                                        # Rebuild only the two player arrows every frame.
 const MATCH_MINIMAP_SIZE := 66.0                                                               # Four-player HUD needs a compact half-size map.
-const MATCH_MINIMAP_MARGIN := 5.0                                                              # Leave a small safe inset from the upper-right screen edge.
+const CombatCompass := preload("res://scripts/combat_compass.gd")
+const CombatPurchaseIcon := preload("res://scripts/combat_purchase_icon.gd")
+const CAMERA_BLOOD_SHADER := preload("res://scripts/combat_camera_blood.gdshader")
+const HUD_COUNT_Y := 2.0
+const HudBlockFont := preload("res://scripts/hud_block_font.gd")
+const HEART_PRICE := 5
+const GUN_PRICE := 10
 const MAP_DISPLAY_CONFIG := "user://map_display.cfg"
 var map_display_mode := "minimap"
 var map_display_button: Button
@@ -1185,6 +1257,7 @@ var bot_bark_processing_queue := false
 var bot_combat_started := false
 var post_kill_active := false
 var post_kill_taunt_timer := 0.0
+var character_animation_templates: Dictionary = {}
 const BOT_BARK_GLOBAL_GAP := 0.75
 const BOT_BARK_PERSONAL_GAP := 3.0
 var bot_bark_player: AudioStreamPlayer
@@ -1221,6 +1294,7 @@ var gunshot_player: AudioStreamPlayer
 var coin_pickup_player: AudioStreamPlayer
 var heart_pickup_player: AudioStreamPlayer
 var machine_gun_pickup_player: AudioStreamPlayer
+var fire_crackle_player: AudioStreamPlayer
 var next_combat_visual_id := 1                                                                  # Give shared shots and impacts stable keys inside each split-screen view.
 var debug_menu_panel: PanelContainer                                                         # Store the shared CanvasLayer panel that exposes the existing debug draw toggles.
 var debug_menu_right_panel: PanelContainer                                                   # Store the second compact control column for four-player debugging.
@@ -1238,6 +1312,7 @@ var near_view_debug_last_map_frame := -1                                        
 var bot_debug_font: SystemFont
 var debug_menu_open := false                                                                 # Keep the retired Canvas-barrel layer inspector closed during MeshInstance2D authoring.
 var debug_combat_hit_label: Label                                                            # Show the most recent final combat line-of-sight verdict only inside the F3 menu.
+var log_combat_los := "--log-combat-los" in OS.get_cmdline_user_args()
 var last_projectile_hit_debug := "No final projectile hit check yet."                        # Preserve the exact wall/cell evidence from the latest attempted damage event.
 var barrel_generated_lod_textures: Dictionary = {}                                           # Cache imported static PNG resources after each direction/LOD is first requested.
 var semantic_barrel_textures: Dictionary = {}                                                # Cache generated semantic barrel textures by logical size and view direction.
@@ -1282,8 +1357,8 @@ func _ready() -> void:                                                          
 		_build_random_maze_wall_edges()                                                             # Build a connected 9x9 maze while preserving its closed outer boundary.
 	else:                                                                                      # Build the normal shared gameplay maze outside the temporary audit modes.
 		_build_random_maze_wall_edges()                                                            # Generate the full 9x9 connected maze used by both local players.
-	# Captured Xybots backgrounds are only needed by the local legacy renderer.
-	if not _public_build():
+	# Outdoor coordinate-rendered towns never use the old captured maze frames.
+	if not _public_build() and not outdoor_town:
 		_load_phase_textures()                                                                     # Call a helper function as part of the current controller step.
 		_load_stable_textures()                                                                    # Call a helper function as part of the current controller step.
 		_load_slot_textures()                                                                      # Call a helper function as part of the current controller step.
@@ -1319,8 +1394,8 @@ func _ready() -> void:                                                          
 		_begin_wanted_tally(false)
 	_setup_deathmatch_overlays()
 	_load_near_view_tuning()                                                                   # Restore only the user's deliberately saved F3 near-view values before building controls and first rendering the views.
-	if not OS.has_feature("web"):
-		_setup_debug_menu()                                                                       # Keep local diagnostics out of the public HTML build.
+	if not _public_build():
+		_setup_debug_menu()
 	_load_slot_graph_tuner_overrides()                                                         # Restore saved slot-vector adjustments before the first render.
 	if enable_3d_diagnostic:                                                                   # Only create the deprecated 3D diagnostic when explicitly requested.
 		_setup_3d_diagnostic()                                                                    # Create the side-by-side 3D map diagnostic view.
@@ -1387,9 +1462,19 @@ func _setup_shared_audio() -> void:
 	_configure_sfx_player(machine_gun_pickup_player)
 	machine_gun_pickup_player.stream = MACHINE_GUN_PICKUP_STREAM
 	add_child(machine_gun_pickup_player)
+	var fire_stream: AudioStreamWAV = FIRE_CRACKLE_STREAM
+	fire_stream.loop_mode = AudioStreamWAV.LOOP_FORWARD
+	fire_stream.loop_end = roundi(fire_stream.get_length() * fire_stream.mix_rate)
+	fire_crackle_player = AudioStreamPlayer.new()
+	_configure_world_sfx_player(fire_crackle_player)
+	fire_crackle_player.stream = fire_stream
+	add_child(fire_crackle_player)
 	if mobile_sample_audio and OS.has_feature("web"):
-		# Register common cues during setup instead of on their first shot/pickup.
-		for stream in [GUNSHOT_STREAM, COIN_PICKUP_STREAM, HEART_PICKUP_STREAM, MACHINE_GUN_PICKUP_STREAM]:
+		# Register common cues during setup to avoid decoding them on first use.
+		var streams: Array[AudioStream] = [GUNSHOT_STREAM, COIN_PICKUP_STREAM, HEART_PICKUP_STREAM, MACHINE_GUN_PICKUP_STREAM, PROP_BREAK_STREAM, FIRE_CRACKLE_STREAM]
+		if outdoor_town:
+			streams.append_array([WINDOW_BREAK_STREAM, DOOR_OPEN_STREAM, DOOR_CLOSE_STREAM, CACTUS_SMASH_STREAM])
+		for stream in streams:
 			if not AudioServer.is_stream_registered_as_sample(stream):
 				AudioServer.register_stream_as_sample(stream)
 		# Spread short reload and footstep sample registration over frames so
@@ -1423,7 +1508,12 @@ func _warm_next_mobile_sfx() -> void:
 func _world_sound_spatial_info(player_index: int) -> Dictionary:
 	if player_index < 0 or player_index >= player_states.size():
 		return {"distance": 0.0, "pan": 0.0, "blocked": false}
-	var source := _player_state_world_position(player_states[player_index])
+	var info := _world_sound_spatial_info_at(_player_state_world_position(player_states[player_index]))
+	info["occlusion"] = world_sound_occlusion.get(player_index, 1.0 if info["blocked"] else 0.0)
+	return info
+
+
+func _nearest_world_sound_listener(source: Vector2) -> int:
 	var listener := -1
 	var distance := INF
 	for candidate in range(player_states.size()):
@@ -1432,23 +1522,37 @@ func _world_sound_spatial_info(player_index: int) -> Dictionary:
 			if candidate_distance < distance:
 				distance = candidate_distance
 				listener = candidate
+	return listener
+
+
+func _world_sound_spatial_info_at(source: Vector2) -> Dictionary:
+	var listener := _nearest_world_sound_listener(source)
 	if listener < 0:
 		return {"distance": INF, "pan": 0.0, "blocked": false}
 	var listener_state: Dictionary = player_states[listener]
 	var listener_position := _player_state_world_position(listener_state)
 	var relative := source - listener_position
+	var distance := relative.length()
 	var forward := _view_forward_vector_for_state(listener_state).normalized()
 	var right := Vector2(-forward.y, forward.x)
 	var pan := clampf(right.dot(relative.normalized()), -0.85, 0.85) if distance > 0.0001 else 0.0
+	var in_room := outdoor_town and (town_has_roof(Vector2i(source.floor())) or town_has_roof(Vector2i(listener_position.floor())))
 	var blocked := false
-	if distance > 0.02:
+	if distance > 0.02 and in_room:
+		var height := town_walk_height(listener_position) + 0.22
+		blocked = _nearest_projectile_wall_distance(listener_position, relative / distance, distance, height) < distance - 0.01
+	elif distance > 0.02 and outdoor_town:
+		blocked = _projectile_topology_wall_distance(listener_position, relative / distance, distance, true, 0.22) < distance - 0.01
+	elif distance > 0.02:
 		blocked = not _nearest_projectile_topology_clear(listener_position, relative)
-	var occlusion := float(world_sound_occlusion.get(player_index, 1.0 if blocked else 0.0))
-	return {"distance": distance, "pan": pan, "blocked": blocked, "occlusion": occlusion}
+	return {"distance": distance, "pan": pan, "blocked": blocked, "in_room": in_room}
 
 
 func _sound_occlusion_loss(info: Dictionary) -> float:
-	return 5.0 * float(info.get("occlusion", 1.0 if bool(info.get("blocked", false)) else 0.0)) if mobile_sample_audio else 0.0
+	if not mobile_sample_audio:
+		return 0.0
+	var wall_loss := 5.0 * float(info.get("occlusion", 1.0 if bool(info.get("blocked", false)) else 0.0))
+	return wall_loss + (1.5 if info.get("in_room", false) else 0.0)
 
 
 # A separate bus per actor lets overlapping sources keep their own wall filter
@@ -1465,12 +1569,15 @@ func _update_world_audio_bus(bus_name: String, info: Dictionary) -> void:
 		AudioServer.set_bus_send(bus, "Master")
 	var filter: AudioEffectLowPassFilter = null
 	var panner: AudioEffectPanner = null
+	var room: AudioEffectReverb = null
 	for effect_index in AudioServer.get_bus_effect_count(bus):
 		var effect := AudioServer.get_bus_effect(bus, effect_index)
 		if effect is AudioEffectLowPassFilter:
 			filter = effect
 		elif effect is AudioEffectPanner:
 			panner = effect
+		elif effect is AudioEffectReverb:
+			room = effect
 	if panner == null:
 		panner = AudioEffectPanner.new()
 		AudioServer.add_bus_effect(bus, panner)
@@ -1485,6 +1592,15 @@ func _update_world_audio_bus(bus_name: String, info: Dictionary) -> void:
 	var audible_occlusion := pow(occlusion, 0.45)
 	filter.cutoff_hz = exp(lerpf(log(20500.0), log(1400.0), audible_occlusion))
 	AudioServer.set_bus_volume_db(bus, 0.0 if mobile_sample_audio else -5.0 * occlusion)
+	var in_room := bool(info.get("in_room", false))
+	if room == null and in_room and not mobile_sample_audio:
+		room = AudioEffectReverb.new()
+		room.room_size = 0.32
+		room.damping = 0.65
+		AudioServer.add_bus_effect(bus, room)
+	if room != null:
+		room.dry = 0.92 if in_room else 1.0
+		room.wet = 0.18 if in_room else 0.0
 
 
 # Keep active actor buses moving towards the current wall state each frame,
@@ -1591,6 +1707,11 @@ func _queue_tactical_bark(player_index: int, category: String) -> void:
 	bot_bark_pending_tactical.insert(insert_at, event)
 
 
+func _bot_voice_actor(player_index: int) -> String:
+	var voice := String(player_states[player_index].get("voice_actor", ""))
+	return BOT_BARK_VOICES[posmod(player_index - 1, BOT_BARK_VOICES.size())] if voice.is_empty() else voice
+
+
 func _request_bot_bark(player_index: int, category: String) -> bool:
 	if bot_bark_player == null or player_index < 0 or player_index >= player_states.size() or not _is_bot_controlled_slot(player_index):
 		return false
@@ -1610,10 +1731,7 @@ func _request_bot_bark(player_index: int, category: String) -> bool:
 	if not urgent and (bot_bark_player.playing or now - bot_bark_last_global < BOT_BARK_GLOBAL_GAP or (category not in ["reload", "reply_attack", "ally_fall"] and now - float(bot_bark_last_by_bot.get(player_index, -INF)) < BOT_BARK_PERSONAL_GAP)):
 		_queue_tactical_bark(player_index, category)
 		return false
-	var voice: String = String(player_states[player_index].get("voice_actor", ""))
-	if voice.is_empty():
-		voice = BOT_BARK_VOICES[posmod(player_index - 1, BOT_BARK_VOICES.size())]
-	var bank: Dictionary = BOT_BARK_BANK.data.get(voice, {})
+	var bank: Dictionary = BOT_BARK_BANK.data.get(_bot_voice_actor(player_index), {})
 	var candidates: Array = []
 	for line in bank.get(category, []):
 		if String(line.get("id", "")) == "coward":
@@ -1680,7 +1798,7 @@ func _request_bot_bark(player_index: int, category: String) -> bool:
 	bot_bark_player.stream = stream
 	bot_bark_reverb_player.stream = stream
 	bot_bark_player.play()
-	if not mobile_sample_audio:
+	if not mobile_sample_audio and not outdoor_town:
 		bot_bark_reverb_player.play()
 	bot_bark_last_global = now
 	bot_bark_last_by_bot[player_index] = now
@@ -1871,7 +1989,7 @@ func _play_actor_surface_sound(player_index: int, kind: String, contact_position
 	var right := Vector2(-forward.y, forward.x)
 	panner.pan = clampf(right.dot(relative.normalized()), -0.85, 0.85) if relative.length_squared() > 0.0001 else 0.0
 	player.stream = stream
-	var sound_info := _world_sound_spatial_info(player_index)
+	var sound_info := _world_sound_spatial_info_at(speaker) if contact_position.is_finite() else _world_sound_spatial_info(player_index)
 	_update_world_audio_bus(player.bus, sound_info)
 	player.volume_db = (-7.0 if kind == "Sneak" else -4.0) - minf(nearest, 8.0) * 2.0 - _sound_occlusion_loss(sound_info)
 	if _is_bot_controlled_slot(player_index) and kind in ["Walk", "Run", "Sneak"]:
@@ -1963,18 +2081,46 @@ func _update_actor_footsteps(delta: float) -> void:
 		footstep_tracks[player_index] = track
 
 
-# _play_pickup_sound: Plays a shared one-shot item cue without duplicating it across local viewports.
 func _actor_sound_volume_db(player_index: int, base_db: float) -> float:
 	if player_index < 0 or player_index >= player_states.size():
 		return base_db # Non-world UI sounds retain their normal level.
-	var source := _player_state_world_position(player_states[player_index])
-	var nearest := INF
-	for listener in range(player_states.size()):
-		if listener < player_joined.size() and player_joined[listener] and _is_human_controlled_slot(listener):
-			nearest = minf(nearest, source.distance_to(_player_state_world_position(player_states[listener])))
-	return base_db - minf(nearest, 8.0) * 2.0 if is_finite(nearest) else -80.0
+	return _world_sound_volume_db(_player_state_world_position(player_states[player_index]), base_db)
 
 
+func _world_sound_volume_db(source: Vector2, base_db: float) -> float:
+	return _distance_sound_volume_db(_world_sound_distance(source), base_db)
+
+
+func _world_sound_distance(source: Vector2) -> float:
+	var listener := _nearest_world_sound_listener(source)
+	return source.distance_to(_player_state_world_position(player_states[listener])) if listener >= 0 else INF
+
+
+func _distance_sound_volume_db(distance: float, base_db: float) -> float:
+	return base_db - minf(distance, 8.0) * 2.0 if is_finite(distance) else -80.0
+
+
+func _play_world_one_shot(stream: AudioStream, world: Vector2, base_db: float) -> void:
+	var voice := AudioStreamPlayer.new()
+	_configure_world_sfx_player(voice)
+	voice.stream = stream
+	var info := _world_sound_spatial_info_at(world)
+	voice.volume_db = _distance_sound_volume_db(info["distance"], base_db) - _sound_occlusion_loss(info)
+	if not mobile_sample_audio and (info.get("in_room", false) or info["blocked"]):
+		var bus_name := "World SFX Room" if info.get("in_room", false) else "World SFX Outdoors"
+		if info["blocked"]:
+			bus_name += " Through Wall"
+		# Each bus has a fixed acoustic preset so overlapping one-shots keep their mix.
+		if AudioServer.get_bus_index(bus_name) < 0:
+			info["pan"] = 0.0
+			_update_world_audio_bus(bus_name, info)
+		voice.bus = bus_name
+	add_child(voice)
+	voice.finished.connect(voice.queue_free)
+	voice.play()
+
+
+# Play a shared one-shot item cue without duplicating it across local viewports.
 func _play_pickup_sound(player: AudioStreamPlayer, player_index := -1) -> void:
 	if player == null:
 		return
@@ -2043,9 +2189,6 @@ func _setup_deathmatch_overlays() -> void:
 		var board := _make_scoreboard_label()
 		hud.add_child(board)
 		scoreboard_labels.append(board)
-		var shop := _make_scoreboard_shop_label()
-		hud.add_child(shop)
-		scoreboard_shop_labels.append(shop)
 	options_overlay = ColorRect.new()
 	options_overlay.color = Color(0.0, 0.0, 0.0, 0.78)
 	options_overlay.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -2053,6 +2196,15 @@ func _setup_deathmatch_overlays() -> void:
 	options_overlay.visible = false
 	canvas_layer.add_child(options_overlay)
 	_build_pause_broadside()
+	if outdoor_town:
+		wave_upgrade_picker = WAVE_PICKER.new()
+		wave_upgrade_picker.touch_controls = mobile_controls != null
+		canvas_layer.add_child(wave_upgrade_picker)
+		_configure_sfx_player(wave_upgrade_picker.confirmation_sound)
+		wave_upgrade_picker.chosen.connect(_select_wave_upgrade)
+		wave_run_summary = RUN_SUMMARY.new()
+		canvas_layer.add_child(wave_run_summary)
+		wave_run_summary.continued.connect(_continue_town_run)
 
 
 func _build_pause_broadside() -> void:
@@ -2078,10 +2230,13 @@ func _build_pause_broadside() -> void:
 	_pause_rule(panel, Rect2(35, 92, 490, 3), ink)
 	_pause_label(panel, headline, "CONTROLS", 25, Rect2(45, 108, 470, 35), ink)
 	var actions := ["Move / strafe", "Look", "Fire", "Crouch", "Dive roll", "Reload", "Buy heart", "Buy dual pistols", "Resume", "Main menu"]
-	var keys := ["WASD / LEFT STICK", "MOUSE / RIGHT STICK", "CLICK / RT", "SHIFT / LT", "SPACE / A", "R / X", "Q / LB", "E / RB", "ESC / SELECT", "M"]
+	var keys := ["WASD / LEFT STICK", "MOUSE / RIGHT STICK", "CLICK / RT", "SHIFT / LT", "SPACE / A", "R / X", "Q / LB", "E / RB", "ESC / START", "M"]
+	if outdoor_town and _public_build():
+		actions.resize(8)
+		keys.resize(8)
 	if mobile_controls != null:
-		actions = ["Move", "Look", "Fire", "Crouch", "Reload", "Buy heart", "Buy dual pistols", "Move buttons", "Resume", "Main menu"]
-		keys = ["DRAG LEFT SIDE", "DRAG RIGHT SIDE", "TAP FIRE", "DUCK", "RELOAD", "HEART 5", "GUN 10", "LAYOUT", "RESUME", "MENU"]
+		actions = ["Move / strafe", "Look", "Fire", "Crouch / stand", "Dive roll", "Reload", "Change controls"]
+		keys = ["DRAG LEFT SIDE", "DRAG RIGHT SIDE HORIZONTALLY", "RIGHT TAP", "DRAG RIGHT SIDE DOWN / UP", "SWIPE AND LIFT ON LEFT SIDE", "TAP BULLETS", "BINDINGS / LAYOUT"]
 	elif not _public_build():
 		actions = ["Dive roll", "Crouch", "Reload", "Buy heart", "Buy dual pistols", "Close"]
 		keys = ["SPACE / A", "SHIFT / LT", "R / X", "Q / LB" if outdoor_town else "LB", "E / RB" if outdoor_town else "RB", "SELECT / ESC"]
@@ -2094,6 +2249,7 @@ func _build_pause_broadside() -> void:
 		accept_button.button_index = JOY_BUTTON_A
 		if not InputMap.action_has_event("ui_accept", accept_button):
 			InputMap.action_add_event("ui_accept", accept_button)
+	if outdoor_town and not _public_build():
 		var waves := CheckBox.new()
 		waves.name = "TownWavesCheck"
 		waves.text = "START ENEMY WAVES"
@@ -2113,6 +2269,21 @@ func _build_pause_broadside() -> void:
 		waves.toggled.connect(_set_town_waves_enabled)
 		panel.add_child(waves)
 		_pause_label(panel, body, "LEFT STICK / D-PAD + A", 12, Rect2(100, 400, 360, 20), ink, true)
+	elif outdoor_town and mobile_controls == null:
+		var resume_button := Button.new()
+		resume_button.text = "RESUME"
+		resume_button.position = Vector2(100, 365)
+		resume_button.size = Vector2(172, 38)
+		_style_pause_button(resume_button, ink, paper)
+		resume_button.pressed.connect(_set_match_paused.bind(false))
+		panel.add_child(resume_button)
+		var menu_button := Button.new()
+		menu_button.text = "MAIN MENU"
+		menu_button.position = Vector2(288, 365)
+		menu_button.size = Vector2(172, 38)
+		_style_pause_button(menu_button, ink, paper)
+		menu_button.pressed.connect(_return_to_public_title)
+		panel.add_child(menu_button)
 	_pause_rule(panel, Rect2(35, 432, 490, 3), ink)
 	map_display_button = Button.new()
 	map_display_button.name = "MapDisplayButton"
@@ -2134,7 +2305,7 @@ func _build_pause_broadside() -> void:
 	_style_pause_button(aim_assist_button, ink, paper)
 	aim_assist_button.pressed.connect(_toggle_aim_assist)
 	panel.add_child(aim_assist_button)
-	if outdoor_town:
+	if outdoor_town and not _public_build():
 		var waves := panel.get_node("TownWavesCheck") as CheckBox
 		waves.focus_neighbor_bottom = waves.get_path_to(map_display_button)
 		map_display_button.focus_neighbor_top = map_display_button.get_path_to(waves)
@@ -2151,7 +2322,19 @@ func _build_pause_broadside() -> void:
 	feedback_button.offset_bottom = 245
 	_style_pause_button(feedback_button, ink, paper)
 	feedback_button.pressed.connect(_open_feedback)
-	_pause_label(panel, body, "ENTER" if mobile_controls == null else "", 12, Rect2(100, 575, 360, 20), ink, true)
+	if outdoor_town:
+		pause_upgrade_list = RichTextLabel.new()
+		pause_upgrade_list.name = "RunUpgrades"
+		pause_upgrade_list.position = Vector2(45, 577)
+		pause_upgrade_list.size = Vector2(470, 61)
+		pause_upgrade_list.bbcode_enabled = true
+		pause_upgrade_list.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		pause_upgrade_list.add_theme_color_override("default_color", ink)
+		pause_upgrade_list.add_theme_font_size_override("normal_font_size", 14)
+		pause_upgrade_list.text = "UPGRADES\nNo upgrades yet"
+		panel.add_child(pause_upgrade_list)
+	else:
+		_pause_label(panel, body, "ENTER" if mobile_controls == null else "", 12, Rect2(100, 575, 360, 20), ink, true)
 
 
 func _pause_label(parent: Control, font: Font, text: String, font_size: int, rect: Rect2, color: Color, centered := false) -> Label:
@@ -2219,7 +2402,8 @@ func _load_map_display_mode() -> void:
 
 
 func _map_display_button_text() -> String:
-	return "MAP: FULLSCREEN (F8)" if map_display_mode == "fullscreen" else "MAP: MINI-MAP (F8)"
+	var mode := "FULLSCREEN" if map_display_mode == "fullscreen" else "MINI-MAP"
+	return "MAP: " + mode + (" (F8)" if mobile_controls == null else "")
 
 
 func _toggle_map_display_mode() -> void:
@@ -2247,13 +2431,47 @@ func _public_build() -> bool:
 
 
 # _input: Records keyboard press and release events so movement does not depend only on raw polling.
-func _input(event: InputEvent) -> void:                                                     # Declare this function.
+func _input(event: InputEvent) -> void:
+	if wave_run_finished:
+		_handle_run_summary_input(event)
+		return
+	if _public_build() and event is InputEventJoypadButton and event.button_index == JOY_BUTTON_START:
+		var device := _xbox_joypad_id_for_player(0)
+		if event.pressed and (device < 0 or event.device == device):
+			public_pause_pending = true
+		get_viewport().set_input_as_handled()
+		return
+	if not wave_choices.is_empty() and not match_paused:
+		var selection := -1
+		if event is InputEventJoypadButton and event.pressed:
+			var device := _xbox_joypad_id_for_player(0)
+			if device < 0 or event.device == device:
+				if event.button_index == JOY_BUTTON_LEFT_SHOULDER:
+					selection = 0
+				elif event.button_index == JOY_BUTTON_RIGHT_SHOULDER:
+					selection = 1
+		elif event is InputEventKey and event.pressed and not event.echo:
+			if event.keycode in [KEY_Q, KEY_LEFT]:
+				selection = 0
+			elif event.keycode in [KEY_E, KEY_RIGHT]:
+				selection = 1
+		if selection >= 0:
+			get_viewport().set_input_as_handled()
+			_select_wave_upgrade(selection)
+			return
+		if event is InputEventMouseButton or event is InputEventMouseMotion:
+			return # Leave pointer input to the card buttons.
 	if outdoor_town and match_paused and event is InputEventJoypadMotion and event.axis == JOY_AXIS_LEFT_Y:
 		var direction := -1 if event.axis_value < -0.55 else (1 if event.axis_value > 0.55 else 0)
 		if direction != 0 and direction != town_pause_stick_direction:
 			var check := options_overlay.get_node_or_null("PauseBroadside/TownWavesCheck") as Control
 			var focus := get_viewport().gui_get_focus_owner()
-			if direction > 0:
+			if _public_build():
+				if focus != null:
+					var neighbor := focus.find_valid_focus_neighbor(SIDE_BOTTOM if direction > 0 else SIDE_TOP)
+					if neighbor != null:
+						neighbor.grab_focus()
+			elif direction > 0:
 				(map_display_button if focus == check else aim_assist_button).grab_focus()
 			else:
 				(map_display_button if focus == aim_assist_button else check).grab_focus()
@@ -2316,6 +2534,32 @@ func _input(event: InputEvent) -> void:                                         
 		if event.physical_keycode != 0:                                                         # Preserve physical key bindings when Godot supplies them.
 			held_keycodes[int(event.physical_keycode)] = event.pressed                            # Store the physical key state as another lookup option.
 
+
+
+func _handle_run_summary_input(event: InputEvent) -> void:
+	if not wave_run_summary.accepts_input() or not event.is_pressed() or event.is_echo():
+		return
+	var direction := 0
+	if event is InputEventKey:
+		if event.keycode == KEY_SPACE:
+			get_viewport().set_input_as_handled()
+			_continue_town_run()
+			return
+		if event.keycode == KEY_UP or event.keycode == KEY_DOWN:
+			direction = -1 if event.keycode == KEY_UP else 1
+	elif event is InputEventJoypadButton:
+		var device := _xbox_joypad_id_for_player(0)
+		if device >= 0 and event.device != device:
+			return
+		if event.button_index == JOY_BUTTON_START:
+			get_viewport().set_input_as_handled()
+			_continue_town_run()
+			return
+		if event.button_index == JOY_BUTTON_DPAD_UP or event.button_index == JOY_BUTTON_DPAD_DOWN:
+			direction = -1 if event.button_index == JOY_BUTTON_DPAD_UP else 1
+	if direction != 0:
+		wave_run_summary.scroll_stats(direction)
+		get_viewport().set_input_as_handled()
 
 
 func _open_feedback() -> void:
@@ -3275,6 +3519,18 @@ func _update_bot_input(player_index: int, delta: float) -> void:
 		bot_brains.erase(player_index)
 		return
 	var state: Dictionary = player_states[player_index]
+	if state.has("wave_entry"):
+		if bool(state.get("is_dying", false)):
+			return
+		var outside := not _is_open_cell(Vector2i(state["grid_position"]))
+		var rolling := bool(state.get("dive_active", false)) and float(state["dive_elapsed"]) < 13.0 / 12.0
+		if outside or rolling:
+			_update_town_wave_entry(player_index, state)
+			return
+		state["dive_active"] = false
+		state.erase("wave_entry")
+		state.erase("dive_cover_goal")
+		bot_brains.erase(player_index)
 	if post_kill_active:
 		_update_post_kill_bot_input(player_index, state, delta)
 		return
@@ -3353,7 +3609,22 @@ func _update_post_kill_bot_input(player_index: int, state: Dictionary, frame_del
 	var delta := body - origin
 	var desired := Vector2.ZERO
 	var brain: Dictionary = bot_brains.get(player_index, {})
-	if not bool(state.get("is_dying", false)) and delta.length() > 0.55:
+	# Arrival is permanent for this death scene. Measure progress toward the body,
+	# rather than footsteps: circling another actor must also eventually settle.
+	var distance := delta.length()
+	var best_distance := float(brain.get("gather_best_distance", distance))
+	var no_progress := float(brain.get("gather_no_progress", 0.0)) + frame_delta
+	if distance < best_distance - 0.04:
+		best_distance = distance
+		no_progress = 0.0
+	brain["gather_best_distance"] = best_distance
+	brain["gather_no_progress"] = no_progress
+	var arrived := bool(brain.get("gather_arrived", false)) or distance <= 0.9
+	# A nearby blocked/crowded position is good enough; unreachable distant
+	# bodies get a longer deadline so bots still try the route around a wall.
+	arrived = arrived or no_progress >= (2.0 if distance <= 1.8 else 6.0)
+	brain["gather_arrived"] = arrived
+	if not bool(state.get("is_dying", false)) and not arrived:
 		var current := Vector2i(origin.floor())
 		var goal := Vector2i(body.floor())
 		var route := _bot_cell_route(current, goal)
@@ -4875,32 +5146,16 @@ func _make_audit_player_state(player_index: int, start_cell: Vector2i, start_fac
 func _create_character_sprite(sprite_name: String, team_index: int) -> AnimatedSprite2D:   # Declare this function.
 	var sprite := AnimatedSprite2D.new()                                                       # Create a fresh animated character sprite.
 	sprite.name = sprite_name                                                                   # Name the sprite for scene-tree inspection.
-	var frames_path := TEAM_TWO_FRAMES if team_index == 1 else TEAM_ONE_FRAMES                 # Select the shared authored-color Cowboy2 frames for either team.
-	var frames := load(frames_path)                                                             # Load that team's SpriteFrames resource.
-	if frames is SpriteFrames:
-		sprite.sprite_frames = frames.duplicate(true)                                             # Give this sprite its own mutable copy of the team's animations.
-	else:
-		sprite.sprite_frames = player_sprite.sprite_frames.duplicate(true)                        # Retain the prior player resource as a safe fallback if an asset is missing.
-	_add_dive_roll_animations(sprite.sprite_frames)
-	_add_idle_reload_animations(sprite.sprite_frames)
-	_add_crouch_idle_reload_animations(sprite.sprite_frames)
-	_add_crouch_walk_reload_animations(sprite.sprite_frames)
-	_add_run_reload_animations(sprite.sprite_frames)
-	_add_idle_animations(sprite.sprite_frames)                                                   # Give every player and opponent the same directional idle clips as the primary player.
-	_add_crouch_walk_animations(sprite.sprite_frames)
-	_add_dual_wield_idle_animations(sprite.sprite_frames)                                       # Add the powered-up idle loops beside, not instead of, the normal idle clips.
-	_add_death_animations(sprite.sprite_frames)                                                  # Give every player and opponent the preliminary directional death clips.
-	_add_dual_wield_forward_animations(sprite.sprite_frames)                                    # Add the temporary forward-only dual-pistol runs without replacing the base movement set.
-	_add_dual_wield_left_animations(sprite.sprite_frames)                                       # Add the temporary left-strafe dual-pistol runs without replacing the base movement set.
-	_add_dual_wield_right_animations(sprite.sprite_frames)                                      # Add the temporary right-strafe dual-pistol runs without replacing the base movement set.
+	sprite.sprite_frames = _character_animation_template(team_index)
+	sprite.set_meta("uses_synty_cowboy", team_index == 1)
 	sprite.centered = true                                                                      # Register the sprite from its center like the original player node.
 	sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST                                  # Preserve the source sprite pixels when scaled.
 	sprite.z_index = 10 if sprite_name == "PlayerSprite" else 9                                 # Give characters a default layer before runtime depth sorting.
 	sprite.visible = sprite_name == "PlayerSprite"                                             # Hide opponent sprites until another player is actually visible.
 	var respawn_label := Label.new()                                                            # Add a compact world-space countdown for a dead opponent.
 	respawn_label.name = "OpponentRespawnCountdown"                                            # Keep the label easy to find without sharing it with the local HUD timer.
-	respawn_label.add_theme_font_override("font", pixel_hud_font)                            # Match the existing hard-edged HUD lettering.
-	respawn_label.add_theme_font_size_override("font_size", 8)                               # Stay smaller than the coin, heart, and gun pickup presentation.
+	respawn_label.add_theme_font_override("font", HudBlockFont.get_font())
+	respawn_label.add_theme_font_size_override("font_size", 5)
 	respawn_label.add_theme_color_override("font_color", Color(1.0, 0.12, 0.08, 1.0))        # Match the local blackout's clear arcade-red countdown color over the fallen body.
 	respawn_label.add_theme_color_override("font_shadow_color", Color.BLACK)                 # Keep the numeral legible against every death frame.
 	respawn_label.add_theme_constant_override("shadow_offset_x", 1)                          # Use one source pixel of hard shadow horizontally.
@@ -4931,11 +5186,11 @@ func _enemy_heart_cap(state: Dictionary) -> int:
 	match String(state.get("enemy_type", "player")):
 		"weak": return 3
 		"clever": return 4
-	return PLAYER_MAX_HEALTH
+	return int(state.get("max_health", PLAYER_MAX_HEALTH))
 
 
 func _can_use_dual_pistols(state: Dictionary) -> bool:
-	return String(state.get("enemy_type", "player")) != "weak"
+	return String(state.get("enemy_type", "player")) != "weak" and _weapon_upgrade(state, "permanent_dual") == 0
 
 
 func _living_enemy_count() -> int:
@@ -4946,8 +5201,9 @@ func _living_enemy_count() -> int:
 	return count
 
 
-func _make_player_state(player_index: int, start_cell: Vector2i, start_facing: int) -> Dictionary: # Declare this function.
-	var enemy_type := _enemy_type_for_slot(player_index) if (clear_the_map_mode or (outdoor_town and town_waves_enabled)) and single_player_combat_view and player_index > 0 else "player"
+func _make_player_state(player_index: int, start_cell: Vector2i, start_facing: int, enemy_type := "") -> Dictionary:
+	if enemy_type.is_empty():
+		enemy_type = _enemy_type_for_slot(player_index) if clear_the_map_mode and single_player_combat_view and player_index > 0 else "player"
 	var starting_health := 1 if enemy_type == "weak" else 2 if enemy_type == "clever" else 3
 	var actors := ["zach", "devin"] if enemy_type == "weak" else ["devin", "rowan"] if enemy_type == "clever" else ["rowan", "adam"] if enemy_type == "strong" else []
 	return {
@@ -4992,11 +5248,13 @@ func _make_player_state(player_index: int, start_cell: Vector2i, start_facing: i
 		"was_left_turn_pressed": false,                                                            # Store this player's left-turn one-shot latch.
 		"was_right_turn_pressed": false,                                                           # Store this player's right-turn one-shot latch.
 		"health": starting_health,
+		"max_health": PLAYER_MAX_HEALTH if enemy_type == "player" else (10 if enemy_type == "strong" else 3 if enemy_type == "weak" else 4),
 		"coins": 0,                                                                                # Track this player's collected objective coins across deaths and respawns.
 		"kills": 0,
 		"deaths": 0,
-		"machine_gun_ammo": 0,                                                                     # Temporary dual-pistol rounds.
-		"pistol_ammo": 6,
+		"machine_gun_ammo": 0,                                                                     # Shared round count for the two pistols.
+		"pistol_ammo": BASE_PISTOL_CAPACITY,
+		"pistol_capacity": BASE_PISTOL_CAPACITY,
 		"reload_phase": "",
 		"reload_frame": 1,
 		"reload_timer": 0.0,
@@ -5081,9 +5339,9 @@ func _setup_town_collectibles() -> void:
 				continue
 			var position := Vector2(cell) + Vector2(0.5, 0.5)
 			if randf() < HEART_MAP_SPAWN_CHANCE:
-				world_hearts.append({"id": next_combat_visual_id, "position": position})
+				world_hearts.append({"id": next_combat_visual_id, "position": position, "full_health": randf() < 0.12, "town_map_pickup": true})
 			else:
-				world_coins.append({"id": next_combat_visual_id, "position": position, "value": 1})
+				world_coins.append({"id": next_combat_visual_id, "position": position, "value": 1, "town_map_pickup": true})
 				combat_total_coin_value += 1
 			next_combat_visual_id += 1
 	_spawn_machine_gun_pickup()
@@ -5094,9 +5352,7 @@ func _set_town_waves_enabled(enabled: bool) -> void:
 	if not outdoor_town or town_waves_enabled == enabled:
 		return
 	town_waves_enabled = enabled
-	town_wave_number = 0
-	town_wave_active = false
-	town_wave_countdown = TOWN_WAVE_START_SECONDS if enabled else 0.0
+	_reset_wave_run()
 	for index in range(1, player_joined.size()):
 		player_joined[index] = false
 		player_bots[index] = false
@@ -5122,18 +5378,62 @@ func _release_town_wave_blood() -> void:
 
 
 func _advance_town_waves(delta: float) -> void:
+	if wave_run_finished:
+		_advance_town_death_fall(delta)
+		return
+	wave_run_elapsed += delta
+	var player := player_states[0]
+	if bool(player.get("is_dying", false)) or int(player["health"]) <= 0:
+		return
+	if not wave_choices.is_empty():
+		if wave_confirmation_remaining > 0.0:
+			wave_confirmation_remaining = maxf(wave_confirmation_remaining - delta, 0.0)
+			if wave_confirmation_remaining == 0.0:
+				wave_choices.clear()
+				town_wave_countdown = TOWN_WAVE_NEXT_SECONDS
+				_sync_wave_overlays()
+		return
+	if wave_props_waiting:
+		_restore_broken_town_props()
 	if town_wave_active:
 		if _living_enemy_count() > 0:
 			return
+		wave_clear_elapsed += delta
+		if wave_clear_elapsed < TOWN_WAVE_CLEAR_SECONDS:
+			return
+		if bot_bark_player.playing:
+			return
+		# The picker pauses combat and rendering, which advance the death pose below.
+		for index in range(1, player_joined.size()):
+			if not player_joined[index]:
+				continue
+			var enemy := player_states[index]
+			if bool(enemy.get("is_dying", false)) and float(enemy.get("death_timer", 0.0)) < DEATH_FALL_SECONDS:
+				return
+		# A shot fired before the last enemy died can still end the run.
+		for shot in active_projectiles:
+			if int(shot["owner"]) > 0:
+				return
 		town_wave_active = false
-		town_wave_countdown = TOWN_WAVE_BREAK_SECONDS
+		wave_run_cleared += 1
+		town_wave_countdown = 0.0
+		_present_wave_upgrades()
 		return
 	town_wave_countdown = maxf(0.0, town_wave_countdown - delta)
-	if town_wave_countdown > 0.0 or bool(player_states[0].get("is_dying", false)):
+	if town_wave_countdown > 0.0:
 		return
 	if not _spawn_town_wave():
 		# Wait for the player to move if no fair spawn can be found.
 		town_wave_countdown = 1.0
+
+
+func _present_wave_upgrades() -> void:
+	var player := player_states[0]
+	wave_choices = wave_upgrades.offer(int(player["health"]), _enemy_heart_cap(player))
+	if is_instance_valid(wave_upgrade_picker):
+		wave_upgrade_picker.present(wave_choices, town_wave_number)
+	_render_all_player_views()
+	_sync_wave_overlays()
 
 
 # Transparent glass is not a hiding place for a spawning cowboy.
@@ -5158,39 +5458,322 @@ func _town_spawn_occluded(origin: Vector2, target: Vector2) -> bool:
 	return false
 
 
+func _sync_wave_overlays() -> void:
+	var choosing := not wave_choices.is_empty()
+	if is_instance_valid(wave_upgrade_picker):
+		wave_upgrade_picker.visible = choosing and not match_paused
+	if is_instance_valid(pause_upgrade_list):
+		pause_upgrade_list.text = "UPGRADES\n" + WAVE_UPGRADES.labeled_upgrades(wave_upgrades.ranks, "No upgrades yet")
+	if mobile_controls != null:
+		mobile_controls.visible = not wave_run_finished and (not choosing or match_paused)
+		if not mobile_controls.visible:
+			mobile_controls.clear_gameplay_input()
+	elif outdoor_town and is_inside_tree():
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE if choosing or match_paused or wave_run_finished else Input.MOUSE_MODE_CAPTURED
+
+
+func _record_wave_stat(key: StringName, amount := 1) -> void:
+	if town_waves_enabled and not wave_run_finished:
+		wave_run_counts[key] = int(wave_run_counts.get(key, 0)) + amount
+
+
+func _advance_town_death_fall(delta: float) -> void:
+	if not wave_run_summary.visible:
+		var player := player_states[0]
+		var previous := float(player["death_timer"])
+		var elapsed := previous + delta
+		player["death_timer"] = elapsed
+		if previous < DEATH_FALL_SECONDS and elapsed >= DEATH_FALL_SECONDS:
+			_play_actor_surface_sound(0, "Drop")
+		if elapsed >= DEATH_FALL_SECONDS + TOWN_WAVE_DEATH_HOLD_SECONDS:
+			wave_run_summary.present(wave_run_counts, wave_run_elapsed, town_wave_number, wave_run_cleared, wave_upgrades.ranks, player["death_cause"])
+
+	_advance_storefront_doors(delta)
+	_advance_world_sound_occlusion(delta)
+	if bot_bark_player != null and bot_bark_player.playing:
+		_update_bot_bark_spatial()
+	for index in range(1, player_states.size()):
+		if index >= player_joined.size() or not player_joined[index] or not _is_bot_controlled_slot(index):
+			continue
+		var state := player_states[index]
+		if bool(state.get("is_dying", false)):
+			state["death_timer"] = minf(float(state.get("death_timer", 0.0)) + delta, DEATH_FALL_SECONDS)
+			continue
+		_advance_pistol_reload(state, delta)
+		state["hit_timer"] = maxf(float(state.get("hit_timer", 0.0)) - delta, 0.0)
+		_update_bot_input(index, delta)
+		if not state.has("wave_entry") or not _advance_dive_roll(index, delta, false):
+			_process_virtual_bot_world_context(index, delta)
+	_update_actor_footsteps(delta)
+	_advance_post_kill_scene(delta)
+	_advance_combat_visuals(delta)
+	_render_all_player_views()
+
+
+func _continue_town_run() -> void:
+	if wave_run_finished and wave_run_summary.accepts_input():
+		_restart_town_after_death()
+
+
+func _reset_wave_run() -> void:
+	wave_run_finished = false
+	post_kill_active = false
+	post_kill_taunt_timer = 0.0
+	wave_run_counts.clear()
+	wave_run_elapsed = 0.0
+	wave_run_cleared = 0
+	if is_instance_valid(wave_run_summary):
+		wave_run_summary.hide()
+	var player := player_states[0]
+	if _weapon_upgrade(player, "permanent_dual") > 0:
+		player["machine_gun_ammo"] = 0
+		player["reload_phase"] = ""
+		player.erase("infinite_dual_next_left")
+	wave_upgrades.ranks.clear()
+	for prop in world_barrels:
+		prop.erase("burn")
+	wave_choices.clear()
+	wave_confirmation_remaining = 0.0
+	wave_clear_elapsed = 0.0
+	wave_regen_elapsed = 0.0
+	wave_props_waiting = false
+	wave_choice_blocks_shop = false
+	town_wave_number = 0
+	town_wave_active = false
+	town_wave_countdown = TOWN_WAVE_START_SECONDS if town_waves_enabled else 0.0
+	player["max_health"] = PLAYER_MAX_HEALTH
+	player["health"] = mini(int(player["health"]), PLAYER_MAX_HEALTH)
+	player["pistol_capacity"] = BASE_PISTOL_CAPACITY
+	player["pistol_ammo"] = mini(int(player["pistol_ammo"]), BASE_PISTOL_CAPACITY)
+	_sync_wave_overlays()
+
+
+func _restart_town_after_death() -> void:
+	if bot_bark_player != null:
+		bot_bark_player.stop()
+		bot_bark_reverb_player.stop()
+		bot_bark_speaker = -1
+	player_states[0] = _make_player_state(0, TOWN_PLAYER_START, _town_start_facing())
+	player_states[0]["health"] = PLAYER_STARTING_HEALTH
+	player_states[0]["dive_was_pressed"] = true
+	_clear_all_camera_blood(0)
+	_reset_wave_run()
+	for index in range(1, player_joined.size()):
+		player_joined[index] = false
+		player_bots[index] = false
+	bot_brains.clear()
+	bot_inputs.clear()
+	active_projectiles.clear()
+	projectile_launch_render_cache.clear()
+	active_blood_splatters.clear()
+	active_projectile_trails.clear()
+	active_wall_bullet_holes.clear()
+	for debris in active_wall_debris:
+		if debris.has("pickup_pop_color"):
+			_release_pickup_sprite("wall_debris_%d" % int(debris["id"]))
+	active_wall_debris.clear()
+	active_wall_impact_smokes.clear()
+	active_muzzle_smoke_particles.clear()
+	muzzle_anchor_debug_markers.clear()
+	music_combat_remaining = 0.0
+	for view in player_views:
+		for key: String in view.get("combat_nodes", {}).keys():
+			if key.begins_with("coin_") or key.begins_with("heart_") or key.begins_with("barrel_gun_") or key.begins_with("machine_gun_"):
+				_release_pickup_sprite(key)
+	world_coins.clear()
+	world_hearts.clear()
+	world_barrel_guns.clear()
+	machine_gun_pickup.clear()
+	machine_gun_respawn_timer = 0.0
+	_restore_broken_town_props(true)
+	for prop in world_barrels:
+		prop["hits"] = 0
+	storefront_open_doors.clear()
+	storefront_closing_doors.clear()
+	storefront_glass_broken = false
+	storefront_window_vaulted = false
+	town_broken_windows.clear()
+	physical_wall_edges_cache_dirty = true
+	_setup_town_collectibles()
+	_reset_combat_round()
+	_render_all_player_views()
+
+
+func _select_wave_upgrade(index: int) -> void:
+	if match_paused or wave_confirmation_remaining > 0.0 or index < 0 or index >= wave_choices.size():
+		return
+	var player := player_states[0]
+	if bool(player.get("is_dying", false)) or int(player["health"]) <= 0:
+		return
+	var id := wave_choices[index]
+	wave_confirmation_remaining = TOWN_WAVE_CONFIRM_SECONDS
+	wave_choice_blocks_shop = true
+	pending_shop_heart.clear()
+	pending_shop_gun.clear()
+	wave_upgrades.ranks[id] = wave_upgrades.rank(id) + 1
+	match id:
+		"health":
+			player["max_health"] = _enemy_heart_cap(player) + 1
+			_heal_combat_actor(0, 1)
+		"half_heal":
+			_heal_combat_actor(0, ceili(_enemy_heart_cap(player) * 0.5))
+		"full_heal":
+			_heal_combat_actor(0, _enemy_heart_cap(player))
+		"ammo":
+			player["pistol_capacity"] = _pistol_capacity(player) + 1
+			player["pistol_ammo"] = mini(int(player["pistol_ammo"]) + 1, _pistol_capacity(player))
+			if _weapon_upgrade(player, "permanent_dual") > 0:
+				player["machine_gun_ammo"] = mini(int(player["machine_gun_ammo"]) + 2, _dual_pistol_capacity(player))
+		"infinite", "permanent_dual":
+			_refill_weapon(player)
+	if wave_upgrades.rank("prop_respawn") > 0:
+		_restore_broken_town_props(true)
+	if is_instance_valid(wave_upgrade_picker):
+		wave_upgrade_picker.confirm_selection(index, town_wave_number)
+	_sync_wave_overlays()
+
+
+func _restore_broken_town_props(queue_all := false) -> void:
+	var pending: Array[Dictionary] = []
+	wave_props_waiting = false
+	for prop in broken_town_props:
+		if not queue_all and not bool(prop.get("return_pending", false)):
+			pending.append(prop)
+			continue
+		var center: Vector2 = prop["position"]
+		var extents: Vector2 = prop.get("half_extents", Vector2.ONE * BARREL_PROJECTILE_RADIUS)
+		if _nearest_joined_player_distance(center, true) <= extents.length() + 0.23:
+			prop["return_pending"] = true
+			wave_props_waiting = true
+			pending.append(prop)
+			continue
+		prop.erase("return_pending")
+		prop["hits"] = 0
+		world_barrels.append(prop)
+		var key := String(prop.get("footprint_key", ""))
+		for footprint in semantic_lod_floor_footprints:
+			if footprint["id"] == key:
+				footprint["destroyed"] = false
+				break
+		if prop.has("dining_set_id"):
+			_refresh_dining_navigation_footprint(String(prop["dining_set_id"]))
+	broken_town_props = pending
+
+
+func _town_wave_entry_lanes(player_position: Vector2) -> Array[Dictionary]:
+	var lanes: Array[Dictionary] = []
+	for outward: Vector2i in [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]:
+		var along_x := outward.y != 0
+		var count := MAP_WIDTH if along_x else MAP_HEIGHT
+		for lane in range(1, count - 1):
+			var cell := Vector2i(lane, MAP_HEIGHT - 1 if outward.y > 0 else 0) if along_x else Vector2i(MAP_WIDTH - 1 if outward.x > 0 else 0, lane)
+			var segment := _physical_cell_edge_segment(cell, outward)
+			var crossing: Vector2 = segment[0].lerp(segment[1], 0.5)
+			var inward := -Vector2(outward)
+			var landing := crossing + inward * 0.43
+			if landing.distance_to(player_position) < 0.62 or not _bot_cell_is_clear(cell):
+				continue
+			var entry := {"landing": landing, "crossing": crossing, "inward": inward,
+				"edge": _physical_edge_key(segment[0], segment[1]), "outside_approach": true}
+			var spawn := _town_wave_fence_spawn(entry, TOWN_WAVE_FENCE_SPAWN_DISTANCE)
+			if spawn.is_finite():
+				entry["spawn"] = spawn
+				lanes.append(entry)
+	return lanes
+
+
+func _town_wave_fence_spawn(entry: Dictionary, distance: float) -> Vector2:
+	var spawn: Vector2 = entry["crossing"] - entry["inward"] * distance
+	var landing: Vector2 = entry["landing"]
+	var previous_block := last_blocked_direction
+	var reached := _move_world_with_wall_slide(spawn, landing - spawn, "east", "west", "south", "north", false, entry)
+	last_blocked_direction = previous_block
+	return spawn if reached.distance_squared_to(landing) < 0.0001 else Vector2.INF
+
+
+func _stagger_town_wave_fence_spawns(lanes: Array[Dictionary], count: int) -> Array[Dictionary]:
+	var entries: Array[Dictionary] = []
+	# Reserve the longest clear approaches first. Shorter approaches have more lanes to choose from.
+	for index in range(count - 1, -1, -1):
+		var preferred_distance := TOWN_WAVE_FENCE_SPAWN_DISTANCE + index * TOWN_WAVE_FENCE_SPAWN_SPACING
+		var lane_index := 0
+		for candidate_index in lanes.size():
+			var spawn := _town_wave_fence_spawn(lanes[candidate_index], preferred_distance)
+			if spawn.is_finite():
+				lane_index = candidate_index
+				lanes[lane_index]["spawn"] = spawn
+				break
+		entries.append(lanes.pop_at(lane_index))
+	entries.reverse()
+	return entries
+
+
+func _update_town_wave_entry(player_index: int, state: Dictionary) -> void:
+	var entry: Dictionary = state["wave_entry"]
+	var origin := _player_state_world_position(state)
+	var inward: Vector2 = entry["inward"]
+	var distance := (Vector2(entry["crossing"]) - origin).dot(inward)
+	var to_player := _player_state_world_position(player_states[0]) - origin
+	var range_to_player := to_player.length()
+	var clear_shot := not post_kill_active and range_to_player > 0.01 and range_to_player < BOT_SIGHT_RANGE and \
+		_nearest_projectile_wall_distance(origin, to_player / range_to_player, range_to_player, 0.26) > range_to_player
+	var roll := distance <= 0.34 and distance >= 0.0
+	bot_brains[player_index] = {
+		"state": "APPROACH_FENCE", "target_index": 0, "has_line_of_sight": clear_shot,
+		"move_direction": Vector2.ZERO if roll else inward, "fence_roll": roll,
+	}
+	bot_inputs[player_index] = {"fire": clear_shot and not _bot_teammate_in_fire_lane(player_index, origin, to_player), "crouch": false}
+
+
 func _spawn_town_wave() -> bool:
 	var player_position := _player_state_world_position(player_states[0])
 	var player_cell := Vector2i(player_position.floor())
 	var player_forward := _view_forward_vector_for_state(player_states[0]).normalized()
-	var candidates: Array[Vector2i] = []
-	for y in range(MAP_HEIGHT):
-		for x in range(MAP_WIDTH):
-			var cell := Vector2i(x, y)
-			var point := Vector2(cell) + Vector2(0.5, 0.5)
-			var offset := point - player_position
-			if offset.length() < 3.0 or not _bot_cell_is_clear(cell):
-				continue
-			if _maze_cell_path_distance(player_cell, cell) > MAP_WIDTH * MAP_HEIGHT:
-				continue
-			# Spawn out of sight, either behind the camera or behind solid cover.
-			if offset.normalized().dot(player_forward) > 0.25 and not _town_spawn_occluded(player_position, point):
-				continue
-			candidates.append(cell)
+	var candidates: Array[Dictionary] = []
+	if town_wave_exterior_ingress:
+		candidates = _town_wave_entry_lanes(player_position)
+	else:
+		for y in range(MAP_HEIGHT):
+			for x in range(MAP_WIDTH):
+				var cell := Vector2i(x, y)
+				var point := Vector2(cell) + Vector2(0.5, 0.5)
+				var offset := point - player_position
+				if offset.length() < 3.0 or not _bot_cell_is_clear(cell):
+					continue
+				if _maze_cell_path_distance(player_cell, cell) > MAP_WIDTH * MAP_HEIGHT:
+					continue
+				# Spawn out of sight, either behind the camera or behind solid cover.
+				if offset.normalized().dot(player_forward) > 0.25 and not _town_spawn_occluded(player_position, point):
+					continue
+				candidates.append({"spawn": point})
 	if candidates.is_empty():
 		return false
 	candidates.shuffle()
-	var count := mini(mini(2 + town_wave_number + 1, TOWN_WAVE_MAX_ENEMIES), candidates.size())
+	var roster: Array = TOWN_WAVE_ROSTERS[mini(town_wave_number, TOWN_WAVE_ROSTERS.size() - 1)]
+	var count := mini(roster.size(), candidates.size())
+	if town_wave_exterior_ingress:
+		candidates = _stagger_town_wave_fence_spawns(candidates, count)
+	# Keep the stronger archetypes if there is only room for part of the roster.
+	var roster_start := roster.size() - count
 	_release_town_wave_blood()
 	_ensure_clear_map_roster_capacity(count)
 	for index in range(1, player_joined.size()):
 		player_joined[index] = index <= count
 		player_bots[index] = index <= count
 		if index <= count:
-			var cell: Vector2i = candidates[index - 1]
-			player_states[index] = _make_player_state(index, cell, randi() % 4)
+			var entry := candidates[index - 1]
+			var spawn: Vector2 = entry["spawn"]
+			var state := _make_player_state(index, Vector2i(spawn.floor()), randi() % 4, roster[roster_start + index - 1])
+			state["world_position"] = spawn
+			if town_wave_exterior_ingress:
+				state["wave_entry"] = entry
+				state["continuous_camera_yaw"] = Vector2.UP.angle_to(entry["inward"])
+				state["fire_cooldown"] = 0.35
+			player_states[index] = state
 	bot_brains.clear()
 	bot_inputs.clear()
 	_assign_round_bot_voices()
+	wave_clear_elapsed = 0.0
 	town_wave_number += 1
 	town_wave_active = true
 	return true
@@ -5220,6 +5803,8 @@ func _barrel_position_in_cell(cell: Vector2i) -> Vector2:
 
 # _reset_world_barrels: Decorates random non-spawn cells without changing the maze's collision topology.
 func _reset_world_barrels() -> void:
+	broken_town_props.clear()
+	wave_props_waiting = false
 	world_barrels.clear()                                                                      # Discard the previous map's purely visual barrel layout.
 	if semantic_typical_props_enabled:
 		for index in range(semantic_lod_floor_footprints.size() - 1, -1, -1):
@@ -5315,32 +5900,127 @@ func _reset_world_barrels() -> void:
 
 
 func _spawn_generated_town_furnishings() -> void:
-	var width := gpu_lattice_barrel_radius * 2.0
+	var barrel_width := gpu_lattice_barrel_radius * 2.0
 	for index in generated_town.cover.size():
 		var spec: Dictionary = generated_town.cover[index]
 		var point: Vector2 = spec["position"]
-		var center := _ensure_prop_wall_passage(point, Vector2.ONE * width * 0.55)
-		if not center.is_finite() or center.distance_to(point) > 0.20:
-			continue
 		var barrel: bool = spec["barrel"]
+		var width := barrel_width if barrel else gpu_lattice_barrel_height
+		var clearance := width * (0.6 if barrel else 0.5)
+		var center := _ensure_cover_prop_passage(point, Vector2.ONE * clearance, barrel)
+		# Give the larger cube room for an extra placement step around porch edges.
+		var max_adjustment := 0.65
+		if not center.is_finite() or center.distance_to(point) > max_adjustment:
+			continue
 		var prefix := "barrel_gpu_lattice_instanced" if barrel else "crate_gpu_fragment_raster"
 		var prop := {"id": "%s_generated_cover_%d" % [prefix, index], "position": center,
-			"side_length": width, "depth": width, "height": gpu_lattice_barrel_height if barrel else width,
+			"side_length": width, "depth": width, "height": gpu_lattice_barrel_height,
 			"low_resolution_vector": true, "typical_spawn": true, "town_cover": true}
 		semantic_lod_floor_footprints.append(prop)
 		_register_semantic_gameplay_prop(prop)
 	for center in generated_town.dining:
 		_spawn_semantic_dining_set(center)
 	for index in generated_town.benches.size():
-		_spawn_town_bench("chair_semantic_bench_yard_%d" % index, generated_town.benches[index])
+		# The shot hitbox reaches through the seat boards above the leg height.
+		_spawn_town_bench("chair_semantic_bench_yard_%d" % index, generated_town.benches[index], 0.14)
+	for index in generated_town.high_back_benches.size():
+		var placement := generated_town.high_back_benches[index]
+		var facing_sideways: bool = absf(Vector2(placement["outward"]).x) > 0.5
+		var bench_scale: Vector3 = placement.get("scale", Vector3.ONE)
+		var width := SEMANTIC_BENCH_SCRIPT.WIDTH * bench_scale.x
+		var depth := SEMANTIC_BENCH_SCRIPT.DEPTH * bench_scale.y
+		var bench := {
+			"id": HIGH_BACK_BENCH_PREFIX + str(index), "position": placement["position"],
+			"outward": placement["outward"], "scale": bench_scale,
+			"side_length": depth if facing_sideways else width,
+			"depth": width if facing_sideways else depth,
+			"height": SEMANTIC_BENCH_SCRIPT.HEIGHT * bench_scale.z,
+			"low_resolution_vector": true, "typical_spawn": true, "dining_set_spawn": true,
+		}
+		semantic_lod_floor_footprints.append(bench)
+		_register_semantic_gameplay_prop(bench)
+	var cactus_rotation_rng := RandomNumberGenerator.new()
+	cactus_rotation_rng.seed = 20911
+	for index in generated_town.cactus_positions.size():
+		# Keep the porch reference facing and give the other plants stable variation.
+		var yaw := 0.0 if index == 0 else cactus_rotation_rng.randf_range(0.0, TAU)
+		var bounds: Vector2 = SEMANTIC_CACTUS_SCRIPT.world_half_bounds(yaw)
+		var key := CACTUS_PREFIX + str(index)
+		var center: Vector2 = generated_town.cactus_positions[index]
+		semantic_lod_floor_footprints.append({
+			"id": key, "position": center, "side_length": bounds.x * 2.0,
+			"depth": bounds.y * 2.0, "yaw": yaw, "typical_spawn": true,
+		})
+		world_barrels.append({
+			"id": next_combat_visual_id, "position": center, "footprint_key": key,
+			"collision_radius": SEMANTIC_CACTUS_SCRIPT.TRUNK_COLLISION_RADIUS,
+			"cactus_hazard": true, "yaw": yaw, "floor_height": town_walk_height(center),
+		})
+		next_combat_visual_id += 1
 
 
-func _spawn_town_bench(id: String, position: Vector2) -> Dictionary:
+func _cover_prop_gaps_clear(position: Vector2, half_extents: Vector2, round_shape: bool) -> bool:
+	for path: Vector4 in generated_town.cover_walkways:
+		# Sweep the actor capsule along each authored approach segment.
+		var start := Vector2(path.x, path.y)
+		var finish := Vector2(path.z, path.w)
+		var nearest := Geometry2D.get_closest_point_to_segment(position, start, finish)
+		var offset := (position - nearest).abs()
+		var gap := offset.length() - half_extents.x if round_shape else (offset - half_extents).max(Vector2.ZERO).length()
+		if gap < PLAYER_CAPSULE_RADIUS + 0.025:
+			return false
+	for prop: Dictionary in world_barrels:
+		if not "_generated_cover_" in String(prop.get("footprint_key", "")):
+			continue
+		var extent: Vector2 = prop.get("half_extents", Vector2.ZERO)
+		var radius := float(prop.get("collision_radius", 0.0))
+		var offset := (position - Vector2(prop["position"])).abs()
+		var box := Vector2.ZERO if round_shape else half_extents
+		var gap := (offset - box - extent).max(Vector2.ZERO).length() - radius - (half_extents.x if round_shape else 0.0)
+		if gap < 0.012 or (gap > PROP_CLOSED_WALL_GAP and gap < PROP_MIN_PASSAGE_WIDTH):
+			return false
+	return true
+
+
+func _ensure_cover_prop_passage(original: Vector2, half_extents: Vector2, round_shape: bool) -> Vector2:
+	var edges := _all_physical_wall_edges()
+	if _cover_prop_gaps_clear(original, half_extents, round_shape) and _prop_wall_position_clear(original, half_extents, edges):
+		return original
+	var best := Vector2.INF
+	var best_distance := INF
+	# Larger cover needs both wall clearance and usable gaps between props.
+	for x_step in range(-24, 25):
+		for y_step in range(-24, 25):
+			var offset := Vector2(x_step, y_step) * 0.025
+			var distance := offset.length_squared()
+			if distance >= best_distance or distance > 0.65 * 0.65:
+				continue
+			var candidate := original + offset
+			if _cover_prop_gaps_clear(candidate, half_extents, round_shape) and _prop_wall_position_clear(candidate, half_extents, edges):
+				if not _nearest_projectile_topology_clear(original, offset):
+					continue # Keep the prop on its authored side of the building.
+				var crossed_wall_side := false
+				for edge: Dictionary in edges:
+					var a: Vector2 = edge["a"]
+					var tangent: Vector2 = Vector2(edge["b"]) - a
+					if _prop_wall_gap(original, Vector2.ZERO, edge) < 0.35 and tangent.cross(original - a) * tangent.cross(candidate - a) < 0.0:
+						crossed_wall_side = true
+						break
+				if crossed_wall_side:
+					continue
+				best = candidate
+				best_distance = distance
+	return best
+
+
+func _spawn_town_bench(id: String, position: Vector2, projectile_height_world := 0.0) -> Dictionary:
 	var bench := {
 		"id": id, "position": position,
 		"side_length": 0.33, "depth": 0.10, "height": 0.10,
 		"low_resolution_vector": true, "typical_spawn": true, "dining_set_spawn": true,
 	}
+	if projectile_height_world > 0.0:
+		bench["projectile_height_world"] = projectile_height_world
 	semantic_lod_floor_footprints.append(bench)
 	_register_semantic_gameplay_prop(bench)
 	return bench
@@ -5544,6 +6224,8 @@ func _spawn_semantic_dining_set(center: Vector2) -> void:
 
 # _reset_combat_round: Re-arms the shared clock whenever a new map/coin layout begins.
 func _reset_combat_round() -> void:
+	if fire_crackle_player != null:
+		fire_crackle_player.stop()
 	bot_bark_used_lines.clear()
 	bot_bark_last_by_bot.clear()
 	bot_bark_pending_reloads.clear()
@@ -5642,15 +6324,7 @@ func _finish_clear_map(victory: bool) -> void:
 	clear_map_finish_victory = victory
 	clear_map_finish_timer = -(float(DEATH_FALL_SECONDS) + 2.0 / 60.0) if victory else 0.0
 	if not victory:
-		post_kill_active = true
-		post_kill_taunt_timer = 1.0
-		bot_bark_pending_tactical.clear()
-		bot_bark_pending_ally_falls.clear()
-		bot_bark_pending_reloads.clear()
-		bot_bark_pending_reply.clear()
-		if bot_bark_player != null:
-			bot_bark_player.stop()
-			bot_bark_reverb_player.stop()
+		_begin_post_kill_scene()
 		if clear_map_result_fade != null:
 			clear_map_result_fade.visible = false
 		return
@@ -5688,6 +6362,22 @@ func _advance_clear_map_finish(delta: float) -> void:
 	_begin_wanted_tally(true)
 	if music_enabled and music_player != null:
 		music_player.call("set_music_mode", "win" if victory else "lose", true)
+
+
+func _begin_post_kill_scene() -> void:
+	post_kill_active = true
+	for brain: Dictionary in bot_brains.values():
+		for key in brain.keys():
+			if String(key).begins_with("gather_"):
+				brain.erase(key)
+	post_kill_taunt_timer = 1.0
+	bot_bark_pending_tactical.clear()
+	bot_bark_pending_ally_falls.clear()
+	bot_bark_pending_reloads.clear()
+	bot_bark_pending_reply.clear()
+	if bot_bark_player != null:
+		bot_bark_player.stop()
+		bot_bark_reverb_player.stop()
 
 
 func _advance_post_kill_scene(delta: float) -> void:
@@ -5851,8 +6541,13 @@ func _collect_combat_pickups(delta: float) -> void:
 					collected_by = player_index
 					break
 		if collected_by >= 0:
+			if outdoor_town:
+				_release_pickup_sprite("coin_%d" % int(coin.get("id", -1)))
 			var collector := player_states[collected_by]
-			collector["coins"] = int(collector.get("coins", 0)) + int(coin.get("value", 1))
+			var value := int(coin.get("value", 1))
+			collector["coins"] = int(collector.get("coins", 0)) + value
+			if collected_by == 0:
+				_record_wave_stat(&"coins", value)
 			player_states[collected_by] = collector
 			_play_pickup_sound(coin_pickup_player, collected_by)                                     # Play one shared coin chime, independent of the number of split-screen cameras.
 		else:
@@ -5873,10 +6568,13 @@ func _collect_combat_pickups(delta: float) -> void:
 					collected_by = player_index
 					break
 		if collected_by >= 0:
-			var collector := player_states[collected_by]
-			collector["health"] = mini(_enemy_heart_cap(collector), int(collector.get("health", 0)) + 1)
-			player_states[collected_by] = collector
-			_clear_camera_blood_for_heart(collected_by)                                             # Heal the injured player's own camera by exactly the same blob count added for one lost health hatch.
+			if outdoor_town:
+				_release_pickup_sprite("heart_%d" % int(heart.get("id", -1)))
+			var full_health := bool(heart.get("full_health", false))
+			var amount := _enemy_heart_cap(player_states[collected_by]) if full_health else 1
+			if collected_by == 0:
+				_record_wave_stat(&"full_health" if full_health else &"hearts")
+			_heal_combat_actor(collected_by, amount)                                             # Heal the injured player's own camera by exactly the same blob count added for one lost health hatch.
 			_play_pickup_sound(heart_pickup_player, collected_by)                                    # Confirm the health pickup once for the whole shared match.
 		else:
 			remaining_hearts.append(heart)
@@ -5892,6 +6590,8 @@ func _collect_combat_pickups(delta: float) -> void:
 				continue
 			var state := player_states[player_index]
 			if not bool(state.get("is_dying", false)) and _can_use_dual_pistols(state) and _player_can_collect_pickup(state, Vector2(gun["position"])):
+				if player_index == 0:
+					_record_wave_stat(&"dual_pistols")
 				state["machine_gun_ammo"] = int(gun.get("ammo", DUAL_WIELD_AMMO))
 				player_states[player_index] = state
 				_play_pickup_sound(machine_gun_pickup_player, player_index)
@@ -5899,6 +6599,8 @@ func _collect_combat_pickups(delta: float) -> void:
 				break
 		if not collected:
 			remaining_barrel_guns.append(gun)
+		elif outdoor_town:
+			_release_pickup_sprite("barrel_gun_%d" % int(gun.get("id", -1)))
 	world_barrel_guns = remaining_barrel_guns
 	if generated_town != null and not generated_town.populate_pickups:
 		return
@@ -5909,6 +6611,8 @@ func _collect_combat_pickups(delta: float) -> void:
 			if player_index >= player_joined.size() or not player_joined[player_index] or bool(state.get("is_dying", false)) or not _can_use_dual_pistols(state):
 				continue
 			if _player_can_collect_pickup(state, pickup_position):
+				if player_index == 0:
+					_record_wave_stat(&"dual_pistols")
 				state["machine_gun_ammo"] = int(machine_gun_pickup.get("ammo", DUAL_WIELD_AMMO)) # Preserve a dropped dual-wield pickup's remaining rounds rather than refilling it.
 				player_states[player_index] = state
 				_play_pickup_sound(machine_gun_pickup_player, player_index)                          # Announce the contested weapon pickup once, not once per viewport.
@@ -5927,14 +6631,27 @@ func _collect_combat_pickups(delta: float) -> void:
 # _player_can_collect_pickup: Uses the same circular body footprint that blocks
 # player movement. Pickups are points, so contact means their origin enters the
 # player's actual capsule circle rather than a larger camera-compensation zone.
+func _heal_combat_actor(index: int, amount: int) -> void:
+	var state := player_states[index]
+	var before := int(state["health"])
+	if before <= 0 or bool(state.get("is_dying", false)):
+		return
+	state["health"] = mini(_enemy_heart_cap(state), before + amount)
+	for heart in range(int(state["health"]) - before):
+		_clear_camera_blood_for_heart(index)
+
+
 func _player_can_collect_pickup(state: Dictionary, pickup_position: Vector2) -> bool:
-	return _player_state_world_position(state).distance_to(pickup_position) <= PLAYER_CAPSULE_RADIUS
+	var origin := _player_state_world_position(state)
+	if outdoor_town and _is_open_cell(Vector2i(origin.floor())) != _is_open_cell(Vector2i(pickup_position.floor())):
+		return false
+	return origin.distance_to(pickup_position) <= PLAYER_CAPSULE_RADIUS
 
 
 # _machine_gun_is_held: Keeps the shared pickup from duplicating while either living player retains ammunition.
 func _machine_gun_is_held() -> bool:
 	for state in player_states:
-		if int(state.get("machine_gun_ammo", 0)) > 0:
+		if int(state.get("machine_gun_ammo", 0)) > 0 and _weapon_upgrade(state, "permanent_dual") == 0:
 			return true
 	return false
 
@@ -5968,17 +6685,20 @@ func _drop_coins_for_defeat(player_index: int) -> void:
 func _drop_greenshirt_loot(player_index: int) -> void:
 	var state := player_states[player_index]
 	var origin := _player_state_world_position(state)
-	var coins := int(state.get("coins", 0))
+	var coins := int(state.get("coins", 0)) + wave_upgrades.rank("enemy_gold")
 	state["coins"] = 0
 	player_states[player_index] = state
 	for coin_index in range(coins):
 		var angle := TAU * float(coin_index) / float(maxi(coins, 1))
-		world_coins.append({"id": next_combat_visual_id, "position": origin + Vector2(cos(angle), sin(angle)) * 0.10, "value": 1})
+		var position := origin + Vector2(cos(angle), sin(angle)) * 0.10
+		if outdoor_town and _is_open_cell(Vector2i(origin.floor())) != _is_open_cell(Vector2i(position.floor())):
+			position = origin
+		world_coins.append({"id": next_combat_visual_id, "position": position, "value": 1})
 		next_combat_visual_id += 1
-	var reward := _roll_barrel_loot_reward()
+	var reward := _roll_barrel_loot_reward("enemy")
 	clear_map_tally_loot[player_index] = reward
 	for heart_index in range(int(reward["hearts"])):
-		world_hearts.append({"id": next_combat_visual_id, "position": origin})
+		world_hearts.append({"id": next_combat_visual_id, "position": origin, "full_health": outdoor_town and randf() < 0.12})
 		next_combat_visual_id += 1
 	for gun_index in range(int(reward["guns"])):
 		world_barrel_guns.append({"id": next_combat_visual_id, "position": origin, "ammo": DUAL_WIELD_AMMO})
@@ -5998,13 +6718,15 @@ func _maybe_drop_heart_for_kill(defeated_player_index: int) -> void:
 func _drop_machine_gun_for_defeat(player_index: int) -> void:
 	var state := player_states[player_index]
 	var remaining_rounds := int(state.get("machine_gun_ammo", 0))
-	if remaining_rounds <= 0:
+	if remaining_rounds <= 0 or _weapon_upgrade(state, "permanent_dual") > 0:
 		return
 	var drop_position := _player_state_world_position(state)
 	state["machine_gun_ammo"] = 0
 	player_states[player_index] = state
 	var dropped_gun := {"id": next_combat_visual_id, "position": drop_position, "ammo": remaining_rounds}
-	if machine_gun_pickup.is_empty():
+	if town_waves_enabled:
+		world_barrel_guns.append(dropped_gun)
+	elif machine_gun_pickup.is_empty():
 		machine_gun_pickup = dropped_gun
 	else:
 		world_barrel_guns.append(dropped_gun) # Bonus weapons can coexist with the contested pickup.
@@ -6015,6 +6737,7 @@ func _drop_machine_gun_for_defeat(player_index: int) -> void:
 
 # _setup_combat_hud: Adds a compact health meter below each player view without changing the renderer hierarchy.
 func _setup_combat_hud() -> void:
+	combat_purchase_icons.clear()
 	combat_health_bars.clear()                                                                  # Rebuild the small HUD set only once during scene setup.
 	combat_respawn_blackouts.clear()                                                            # Rebuild the matching per-view blackout panels during scene setup.
 	combat_respawn_labels.clear()                                                               # Rebuild the corresponding readable death/countdown labels.
@@ -6055,6 +6778,12 @@ func _setup_combat_hud() -> void:
 		camera_blood_layer.name = "CameraBloodP%d" % (player_index + 1)                          # Make the player-specific close-screen overlay easy to inspect in the scene tree.
 		camera_blood_layer.z_index = 190                                                          # Obscure the player's world view while leaving score, health, and countdown HUD above it.
 		camera_blood_layer.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST                     # Preserve hard, immediate close-range blood pixels at the screen scale.
+		var blood_mask := ShaderMaterial.new()
+		blood_mask.shader = CAMERA_BLOOD_SHADER
+		blood_mask.set_shader_parameter("compass_radius", CombatCompass.MAP_RADIUS)
+		blood_mask.set_shader_parameter("compass_center", CombatCompass.CENTER.floor())
+		camera_blood_layer.material = blood_mask
+		view["camera_blood_mask"] = blood_mask
 		hud_layer.add_child(camera_blood_layer)                                                   # Keep each accumulation local to its owner's native camera window.
 		combat_camera_blood_layers.append(camera_blood_layer)                                     # Retain it for screen-position/scaling updates.
 		combat_camera_blood_droplets.append([])                                                   # Begin this player's overlay clean at round start.
@@ -6070,9 +6799,9 @@ func _setup_combat_hud() -> void:
 		combat_respawn_blackouts.append(blackout)                                                 # Retain it for per-frame layout and visibility updates.
 		var respawn_label := Label.new()                                                          # Create a simple per-view message without changing the camera renderer.
 		respawn_label.name = "CombatRespawnP%d" % (player_index + 1)                             # Keep it easy to identify in the remote scene tree.
-		respawn_label.add_theme_font_override("font", pixel_hud_font)                           # Keep the countdown hard-edged at every display scale.
+		respawn_label.add_theme_font_override("font", HudBlockFont.get_font())
 		respawn_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER                          # Center the short message over the affected player's playfield.
-		respawn_label.add_theme_font_size_override("font_size", 36)                              # Make the short numeric countdown unmistakable at split-screen scale.
+		respawn_label.add_theme_font_size_override("font_size", 35)
 		respawn_label.add_theme_color_override("font_color", Color(1.0, 0.12, 0.08, 1.0))        # Use the requested clear arcade-red countdown color.
 		respawn_label.add_theme_color_override("font_shadow_color", Color(0.0, 0.0, 0.0, 1.0))  # Preserve readability over the maze art.
 		respawn_label.add_theme_constant_override("shadow_offset_x", 1)                          # Offset the shadow by one source pixel horizontally.
@@ -6084,28 +6813,33 @@ func _setup_combat_hud() -> void:
 		combat_respawn_labels.append(respawn_label)                                              # Retain it for per-frame updates and layout.
 		var coin_icon := TextureRect.new()                                                       # Create a compact authored coin marker for this view's lower-right score.
 		coin_icon.name = "CombatCoinIconP%d" % (player_index + 1)                              # Keep the UI easy to inspect in the remote scene tree.
-		coin_icon.texture = _coin_hud_texture()                                                 # Sample the authored coin resource instead of a separately preloaded legacy PNG.
+		coin_icon.texture = COIN_HUD_TEXTURE
+		coin_icon.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 		coin_icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE                                  # Let the explicit source-pixel size control the icon.
-		coin_icon.size = Vector2(4.0, 4.0)
+		coin_icon.size = COIN_HUD_TEXTURE.get_size()
 		coin_icon.mouse_filter = Control.MOUSE_FILTER_IGNORE                                    # Never interfere with the debug menu.
 		coin_icon.z_index = 200                                                                 # Draw above the playfield like the health hatches.
 		hud_layer.add_child(coin_icon)                                                          # Add the score icon to this player's UI layer.
 		combat_coin_icons.append(coin_icon)                                                     # Retain it for per-frame placement.
 		var coin_label := Label.new()                                                            # Create the matching collected/total readout.
 		coin_label.name = "CombatCoinScoreP%d" % (player_index + 1)                            # Keep the UI easy to inspect in the remote scene tree.
-		coin_label.add_theme_font_override("font", pixel_hud_font)                             # Keep score digits deliberately aliased.
-		coin_label.add_theme_font_size_override("font_size", 6)
-		coin_label.add_theme_color_override("font_outline_color", Color.BLACK)
-		coin_label.add_theme_constant_override("outline_size", 1)
+		coin_label.add_theme_font_override("font", HudBlockFont.get_font())
+		coin_label.add_theme_font_size_override("font_size", 5)
 		coin_label.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST                            # Render score glyphs with the same hard sampling as their coin icon.
-		coin_label.add_theme_color_override("font_color", Color(1.0, 0.88, 0.22, 1.0))        # Give the objective a clear gold arcade color.
-		coin_label.add_theme_color_override("font_shadow_color", Color.BLACK)                 # Keep numbers readable over bright floors.
-		coin_label.add_theme_constant_override("shadow_offset_x", 1)                           # Use a small one-pixel outline-like shadow.
-		coin_label.add_theme_constant_override("shadow_offset_y", 1)                           # Use a small one-pixel outline-like shadow.
+		coin_label.add_theme_color_override("font_color", Color.BLACK)
 		coin_label.mouse_filter = Control.MOUSE_FILTER_IGNORE                                   # Never interfere with the debug menu.
 		coin_label.z_index = 200                                                                # Draw with the other combat UI.
 		hud_layer.add_child(coin_label)                                                         # Add the numeric score beside its icon.
 		combat_coin_labels.append(coin_label)                                                   # Retain it for per-frame text and placement.
+		var purchases := []
+		for price in [HEART_PRICE, GUN_PRICE]:
+			var icon := CombatPurchaseIcon.new()
+			icon.name = "BuyHeart" if price == HEART_PRICE else "BuyGun"
+			icon.price = price
+			icon.z_index = 200
+			hud_layer.add_child(icon)
+			purchases.append(icon)
+		combat_purchase_icons.append(purchases)
 		for cylinder_index in range(2):
 			var ammo_icon := TextureRect.new()
 			ammo_icon.name = "CombatCylinder%dP%d" % [cylinder_index + 1, player_index + 1]
@@ -6116,6 +6850,12 @@ func _setup_combat_hud() -> void:
 			ammo_icon.z_index = 200
 			hud_layer.add_child(ammo_icon)
 			if cylinder_index == 0:
+				var count := coin_label.duplicate() as Label
+				count.name = "Rounds"
+				count.position = Vector2(10, HUD_COUNT_Y)
+				count.scale = Vector2.ONE
+				count.text = ""
+				ammo_icon.add_child(count)
 				combat_ammo_icons.append(ammo_icon)
 			else:
 				combat_ammo_second_icons.append(ammo_icon)
@@ -6125,14 +6865,11 @@ func _setup_combat_hud() -> void:
 		var hud_layer: CanvasLayer = player_views[player_index].get("hud_layer", canvas_layer)  # Read this screen's dedicated HUD root.
 		var timer_label := Label.new()                                                            # Create a compact top-center shared clock.
 		timer_label.name = "CombatRoundTimerP%d" % (player_index + 1)
-		timer_label.add_theme_font_override("font", pixel_hud_font)                            # Keep the timer crisp instead of vector-smoothed.
+		timer_label.add_theme_font_override("font", HudBlockFont.get_font())
 		timer_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		timer_label.add_theme_font_size_override("font_size", 5)
 		timer_label.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST                           # Avoid filtering while the logical timer is scaled onto the display.
-		timer_label.add_theme_color_override("font_color", Color(1.0, 0.9, 0.28, 1.0))
-		timer_label.add_theme_color_override("font_shadow_color", Color.BLACK)
-		timer_label.add_theme_constant_override("shadow_offset_x", 1)
-		timer_label.add_theme_constant_override("shadow_offset_y", 1)
+		timer_label.add_theme_color_override("font_color", Color.BLACK)
 		timer_label.size = Vector2(146.0, 26.0)
 		timer_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		timer_label.z_index = 350
@@ -6200,7 +6937,7 @@ func _setup_wanted_tally_overlay() -> void:
 	wanted_tally_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	wanted_tally_title.add_theme_font_override("font", pixel_hud_font)
 	wanted_tally_title.add_theme_font_size_override("font_size", 20)
-	wanted_tally_title.add_theme_color_override("font_color", Color(0.96, 0.82, 0.30, 1.0))
+	wanted_tally_title.add_theme_color_override("font_color", Color("#eee4ca"))
 	wanted_tally_title.add_theme_color_override("font_shadow_color", Color.BLACK)
 	wanted_tally_title.add_theme_constant_override("shadow_offset_x", 2)
 	wanted_tally_title.add_theme_constant_override("shadow_offset_y", 2)
@@ -6212,7 +6949,7 @@ func _setup_wanted_tally_overlay() -> void:
 	wanted_tally_prompt.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	wanted_tally_prompt.add_theme_font_override("font", pixel_hud_font)
 	wanted_tally_prompt.add_theme_font_size_override("font_size", 10)
-	wanted_tally_prompt.add_theme_color_override("font_color", Color(0.96, 0.82, 0.30, 1.0))
+	wanted_tally_prompt.add_theme_color_override("font_color", Color("#eee4ca"))
 	wanted_tally_prompt.add_theme_color_override("font_shadow_color", Color.BLACK)
 	wanted_tally_prompt.add_theme_constant_override("shadow_offset_x", 2)
 	wanted_tally_prompt.add_theme_constant_override("shadow_offset_y", 2)
@@ -6222,7 +6959,7 @@ func _setup_wanted_tally_overlay() -> void:
 	wanted_tally_prompt.visible = false
 	wanted_tally_overlay.add_child(wanted_tally_prompt)
 	if _public_build():
-		var feedback_button := FeedbackAccess.add_button(wanted_tally_overlay, pixel_hud_font, Color(0.96, 0.82, 0.30, 1.0))
+		var feedback_button := FeedbackAccess.add_button(wanted_tally_overlay, pixel_hud_font, Color("#eee4ca"))
 		feedback_button.pressed.connect(_open_feedback)
 	var instruction := Label.new()
 	instruction.name = "RoundInstruction"
@@ -6388,7 +7125,7 @@ func _begin_wanted_tally(terminal: bool) -> void:
 		killer_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		killer_label.add_theme_font_override("font", pixel_hud_font)
 		killer_label.add_theme_font_size_override("font_size", 5 if not compact else 10)
-		killer_label.add_theme_color_override("font_color", Color(0.96, 0.82, 0.30, 1.0))
+		killer_label.add_theme_color_override("font_color", Color("#eee4ca"))
 		killer_label.visible = terminal and combat_round_result == "YOU LOSE" and player_index == clear_map_killer_index
 		card.add_child(killer_label)
 		wanted_tally_posters[player_index] = {"card": card, "blood": blood, "loot": loot, "killer_label": killer_label, "last_kind": "", "last_x": 0.0, "next_x": 0.0, "icon_size": 8.0 if not compact else 16.0, "icon_y": 0.0}
@@ -6491,25 +7228,6 @@ func _make_scoreboard_label() -> RichTextLabel:
 	return board
 
 
-func _make_scoreboard_shop_label() -> RichTextLabel:
-	var shop := RichTextLabel.new()
-	shop.bbcode_enabled = true
-	shop.scroll_active = false
-	var shop_font: FontFile = preload("res://assets/Fonts/PressStart2P-Regular.ttf")
-	shop_font.antialiasing = TextServer.FONT_ANTIALIASING_NONE
-	shop.add_theme_font_override("normal_font", shop_font)
-	shop.add_theme_font_size_override("normal_font_size", 8)
-	shop.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	shop.add_theme_color_override("font_shadow_color", Color.BLACK)
-	shop.add_theme_constant_override("shadow_offset_x", 1)
-	shop.add_theme_constant_override("shadow_offset_y", 1)
-	shop.add_theme_stylebox_override("normal", StyleBoxEmpty.new())
-	shop.size = Vector2(100.0, 38.0)
-	shop.z_index = 521
-	shop.visible = false
-	return shop
-
-
 func _team_scoreboard_rows(team_name: String, team_score: int, team_deaths: int, members: Array[Dictionary], color: String) -> Array[String]:
 	var rows: Array[String] = ["[color=%s]%-8s %5d  %6d[/color]" % [color, team_name, team_score, team_deaths], "[color=%s]---------------------[/color]" % color]
 	for member_position in range(members.size()):
@@ -6553,7 +7271,7 @@ func _final_scoreboard_text() -> String:
 			outlaws.append(entry)
 			outlaws_kills += int(entry.get("kills", 0))
 			outlaws_deaths += int(entry.get("deaths", 0))
-	var winner_color := "#b31973" if lawmen_kills > outlaws_kills else ("#1b9e38" if outlaws_kills > lawmen_kills else "#f2df47")
+	var winner_color := "#b31973" if lawmen_kills > outlaws_kills else ("#1b9e38" if outlaws_kills > lawmen_kills else "#eee4ca")
 	var rows: Array[String] = ["[font_size=24][color=#b31973]LAWMEN %d[/color]   [color=#1b9e38]OUTLAWS %d[/color][/font_size]" % [team_round_wins[0], team_round_wins[1]], "", "[color=%s]%s[/color]" % [winner_color, combat_round_result], "", "         Kills  Deaths"]
 	rows.append_array(_team_scoreboard_rows("Lawmen", lawmen_kills, lawmen_deaths, lawmen, "#b31973"))
 	rows.append("")
@@ -6566,6 +7284,7 @@ func _final_scoreboard_text() -> String:
 
 
 func _update_combat_hud() -> void:
+	var row_y := VIEWPORT_SIZE.y - 11.0
 	for player_index in range(mini(combat_health_bars.size(), player_states.size())):          # Update only the meters that have a valid player state.
 		var meter := combat_health_bars[player_index]                                              # Read this player's retained hatch-bar node.
 		if not is_instance_valid(meter):                                                           # Ignore a meter deleted during editor reload.
@@ -6573,7 +7292,8 @@ func _update_combat_hud() -> void:
 		var view := player_views[player_index]                                                     # Read the matching split-screen viewport bundle.
 		var viewport_node: Node2D = view.get("maze_viewport", null)                              # Use the same display position and scale as the camera image.
 		if viewport_node != null:
-			meter.position = viewport_node.position + Vector2(5.0, VIEWPORT_SIZE.y * viewport_node.scale.y - 8.0 * viewport_node.scale.y) # Keep the compact meter comfortably inside the lower-left of its camera.
+			var heart_x := float(CombatCompass.SIZE + 2 * CombatCompass.MARGIN) if map_display_mode == "minimap" else 2.0
+			meter.position = viewport_node.position + Vector2(heart_x, VIEWPORT_SIZE.y - 12.0) * viewport_node.scale
 			meter.scale = viewport_node.scale                                                         # Preserve integer nearest-neighbor scaling for pixel hearts.
 			if player_index < combat_camera_blood_layers.size() and is_instance_valid(combat_camera_blood_layers[player_index]):
 				combat_camera_blood_layers[player_index].position = viewport_node.position             # Anchor the damage overlay to this camera's logical top-left corner.
@@ -6605,25 +7325,13 @@ func _update_combat_hud() -> void:
 			var team_label := team_score_labels[player_index]
 			team_label.position = viewport_node.position + Vector2(3.0, 12.0) * viewport_node.scale
 			team_label.scale = viewport_node.scale
-			team_label.text = "[color=#f2df47]KILL ALL THE OUTLAWS[/color]" if clear_the_map_mode and player_index == 0 else "[color=#b31973]Lawmen:%d[/color]  [color=#1b9e38]Outlaws:%d[/color]" % [team_one_score, team_two_score]
+			team_label.text = "[color=#000000]KILL ALL THE OUTLAWS[/color]" if clear_the_map_mode and player_index == 0 else "[color=#b31973]Lawmen:%d[/color]  [color=#1b9e38]Outlaws:%d[/color]" % [team_one_score, team_two_score]
 			team_label.visible = not outdoor_town and not (clear_the_map_mode and single_player_combat_view)
 			var board := scoreboard_labels[player_index]
-			var board_visible := not clear_the_map_mode and scoreboard_player_index == player_index
+			var board_visible := not _public_build() and not clear_the_map_mode and scoreboard_player_index == player_index
 			board.position = viewport_node.position + Vector2(2.0, 28.0) * viewport_node.scale
 			board.scale = viewport_node.scale
 			board.visible = board_visible
-			var shop := scoreboard_shop_labels[player_index]
-			var view_size: Vector2 = VIEWPORT_SIZE * viewport_node.scale
-			var hud_scale := clampf(roundf(view_size.y / 360.0), 1.0, 8.0)
-			shop.size = Vector2(100.0, 38.0)
-			shop.scale = Vector2.ONE * hud_scale
-			shop.position = viewport_node.position + Vector2(view_size.x * 0.27, view_size.y - shop.size.y * hud_scale - maxf(view_size.y * 0.012, 3.0))
-			shop.visible = player_index < player_joined.size() and player_joined[player_index] and not bool(state.get("is_dying", false)) and not combat_round_complete
-			if shop.visible:
-				var coins := int(state.get("coins", 0))
-				var heart_color := "#ffe25c" if coins >= 5 else "#dddddd"
-				var gun_color := "#ffe25c" if coins >= 10 else "#dddddd"
-				shop.text = "[color=%s]%s 5 [img=15x15]res://assets/Items/Heart/hud_heart_icon.tres[/img][/color]\n[color=%s]%s 10 [img=15x15]res://assets/Items/Gun/gun_01.png[/img][/color]" % [heart_color, "Q/LB" if (_public_build() or outdoor_town) else "LB", gun_color, "E/RB" if (_public_build() or outdoor_town) else "RB"]
 			if board_visible:
 				var lawmen: Array[Dictionary] = []
 				var outlaws: Array[Dictionary] = []
@@ -6645,38 +7353,49 @@ func _update_combat_hud() -> void:
 				rows.append("")
 				rows.append_array(_team_scoreboard_rows("Outlaws", team_two_score, outlaws_deaths, outlaws, "#1b9e38"))
 				board.text = "\n".join(rows)
-		meter.set_health(int(state.get("health", PLAYER_MAX_HEALTH)), PLAYER_MAX_HEALTH)          # Redraw the requested ten-hatch health value.
+		meter.set_health(int(state.get("health", PLAYER_MAX_HEALTH)), _enemy_heart_cap(state))
+		meter.columns = 5 if mobile_controls != null else 4
+		meter.heart_spacing = 8.0 if mobile_controls == null else 9.0
+		if viewport_node != null and mobile_controls == null:
+			var extra_rows := int((meter.maximum_health - 1) / meter.columns)
+			meter.position.y -= extra_rows * 10.0 * viewport_node.scale.y
 		if viewport_node != null and player_index < combat_coin_icons.size() and player_index < combat_coin_labels.size(): # Position the lower-right objective UI in the same camera rectangle.
 			var coin_icon := combat_coin_icons[player_index]
 			var coin_label := combat_coin_labels[player_index]
 			if is_instance_valid(coin_icon) and is_instance_valid(coin_label):
-				coin_icon.position = viewport_node.position + Vector2((VIEWPORT_SIZE.x - 30.0) * viewport_node.scale.x, (VIEWPORT_SIZE.y - 8.0) * viewport_node.scale.y)
-				coin_icon.scale = viewport_node.scale
-				coin_label.position = viewport_node.position + Vector2((VIEWPORT_SIZE.x - 24.0) * viewport_node.scale.x, (VIEWPORT_SIZE.y - 11.0) * viewport_node.scale.y)
+				var coins := int(state.get("coins", 0))
+				coin_label.text = str(coins)
+				var wallet := combat_purchase_icons[player_index]
+				var purchase_start := VIEWPORT_SIZE.x - 2.0 - 2.0 * CombatPurchaseIcon.SIZE.x
+				var number_x := purchase_start - _coin_number_width(coin_label) - 2.0
+				coin_label.position = viewport_node.position + Vector2(number_x, row_y + HUD_COUNT_Y) * viewport_node.scale
 				coin_label.scale = viewport_node.scale
-				coin_label.text = str(int(state.get("coins", 0)))
+				coin_icon.position = viewport_node.position + Vector2(number_x - coin_icon.size.x - 2.0, row_y) * viewport_node.scale
+				coin_icon.scale = viewport_node.scale
+				for index in wallet.size():
+					var icon: Node2D = wallet[index]
+					icon.position = viewport_node.position + Vector2(purchase_start + CombatPurchaseIcon.SIZE.x * index, row_y) * viewport_node.scale
+					icon.scale = viewport_node.scale
+					icon.visible = wave_choices.is_empty() and player_joined[player_index] and not state.get("is_dying", false) and not combat_round_complete
+					icon.set_coins(coins)
 		if viewport_node != null and player_index < combat_ammo_icons.size() and player_index < combat_ammo_second_icons.size():
 			var first := combat_ammo_icons[player_index]
 			var second := combat_ammo_second_icons[player_index]
 			var dual_rounds := int(state.get("machine_gun_ammo", 0))
-			var dual_visible := dual_rounds > 0 or float(state.get("ammo_dual_finish_timer", 0.0)) > 0.0
-			var first_frame: int
-			if dual_visible:
-				first_frame = _ammo_display_frame(int(dual_rounds / 2), float(state.get("ammo_left_timer", 0.0)), int(state.get("ammo_left_before", 0)))
-			else:
-				first_frame = _ammo_display_frame(int(state.get("pistol_ammo", 6)), float(state.get("ammo_single_timer", 0.0)), int(state.get("ammo_single_before", 0)))
-				if float(state.get("ammo_single_timer", 0.0)) <= 0.0 and not String(state.get("reload_phase", "")).is_empty():
-					first_frame = int(state.get("reload_frame", 1))
-			first.position = viewport_node.position + Vector2(VIEWPORT_SIZE.x - 65.0, VIEWPORT_SIZE.y - 11.0) * viewport_node.scale
+			var dual_wield := _uses_dual_pistols(state)
+			var infinite := _has_infinite_ammo(state)
+			var rounds := dual_rounds if dual_wield else int(state.get("pistol_ammo", BASE_PISTOL_CAPACITY))
+			var count := first.get_node("Rounds") as Label
+			count.text = "INF" if infinite else str(rounds)
+			first.position = viewport_node.position + Vector2(VIEWPORT_SIZE.x - 74.0, row_y) * viewport_node.scale
 			first.scale = viewport_node.scale
-			first.texture = load("res://assets/UI/Reload/reload%d.png" % first_frame)
+			first.texture = BULLET_ICON
 			first.visible = true
-			second.visible = dual_visible
-			if dual_visible:
-				var second_frame := _ammo_display_frame(int((dual_rounds + 1) / 2), float(state.get("ammo_right_timer", 0.0)), int(state.get("ammo_right_before", 0)))
-				second.position = first.position + Vector2(10.0 * viewport_node.scale.x, 0.0)
+			second.visible = not String(state.get("reload_phase", "")).is_empty()
+			if second.visible:
+				second.position = first.position - Vector2(0.0, 10.0) * viewport_node.scale
 				second.scale = viewport_node.scale
-				second.texture = load("res://assets/UI/Reload/reload%d.png" % second_frame)
+				second.texture = load("res://assets/UI/Reload/reload%d.png" % int(state.get("reload_frame", 1)))
 		var dying := bool(state.get("is_dying", false))                                           # Read whether this player is in the staged death sequence.
 		var death_phase := String(state.get("death_phase", ""))                                  # Read the visible death stage once for both blackout and label.
 		if player_index < combat_respawn_blackouts.size():                                        # Position this local player's camera-sized blackout panel.
@@ -6701,13 +7420,20 @@ func _update_combat_hud() -> void:
 		if player_index < combat_round_timer_labels.size():                                      # Update this window's timer even while its player is dead or waiting.
 			var timer_label := combat_round_timer_labels[player_index]
 			if is_instance_valid(timer_label):
+				var timer_font := pixel_hud_font if (outdoor_town and town_waves_enabled) or pause_round_timer_for_debug else HudBlockFont.get_font()
+				if timer_label.get_theme_font("font") != timer_font:
+					timer_label.add_theme_font_override("font", timer_font)
 				var timer_view: Node2D = player_views[player_index].get("maze_viewport", null)
 				if timer_view != null:
 					timer_label.position = timer_view.position + Vector2((VIEWPORT_SIZE.x * timer_view.scale.x - timer_label.size.x * timer_view.scale.x) * 0.5, 3.0)
 					timer_label.scale = timer_view.scale
 				if outdoor_town and town_waves_enabled:
-					timer_label.visible = true
-					timer_label.text = "WAVE %d  %d LEFT" % [town_wave_number, _living_enemy_count()] if town_wave_active else "WAVE %d IN %d" % [town_wave_number + 1, maxi(1, ceili(town_wave_countdown))]
+					timer_label.visible = wave_choices.is_empty() and not bool(player_states[0].get("is_dying", false))
+					if town_wave_active:
+						var living := _living_enemy_count()
+						timer_label.text = "WAVE %d  %d LEFT" % [town_wave_number, living] if living > 0 else "WAVE %d CLEARED" % town_wave_number
+					else:
+						timer_label.text = "WAVE %d IN %d" % [town_wave_number + 1, maxi(1, ceili(town_wave_countdown))]
 				elif clear_the_map_mode or outdoor_town:
 					timer_label.visible = false
 					timer_label.text = ""
@@ -6738,9 +7464,12 @@ func _update_combat_hud() -> void:
 		_layout_mobile_combat_hud(get_viewport_rect().size)
 
 
-# Mobile HUD uses screen-relative sizes instead of the world camera's pixel scale.
-# The retained icons and values are shared with desktop, but get a readable
-# two-row health bar and dedicated top-edge positions on a phone.
+func _coin_number_width(label: Label) -> float:
+	return maxf(10.0, ceilf(label.get_theme_font("font").get_string_size(label.text, HORIZONTAL_ALIGNMENT_LEFT, -1, label.get_theme_font_size("font_size")).x))
+
+
+# The mobile controls need clear space at the bottom, so the health and wallet
+# use the top edge with screen-relative sizing.
 func _layout_mobile_combat_hud(screen_size: Vector2) -> void:
 	if combat_health_bars.is_empty() or combat_coin_icons.is_empty() or combat_ammo_icons.is_empty():
 		return
@@ -6750,24 +7479,56 @@ func _layout_mobile_combat_hud(screen_size: Vector2) -> void:
 	var health = combat_health_bars[0]
 	health.columns = 5
 	health.heart_spacing = 9.0
-	health.position = Vector2(screen_size.x * 0.14, top)
+	var radar: Rect2 = mobile_controls.hud_targets.get("pause", Rect2())
+	health.position = Vector2(maxf(screen_size.x * 0.14, radar.end.x + 16.0 * size_factor), top)
 	health.scale = Vector2.ONE * unit
+	var heart_columns := mini(health.maximum_health, health.columns)
+	var heart_rows := ceili(float(health.maximum_health) / health.columns)
+	var heart_bounds := Vector2((heart_columns - 1) * health.heart_spacing + 10.0, heart_rows * 10.0)
+	mobile_controls.hud_targets["health"] = Rect2(health.position, heart_bounds * unit)
 	var coin_icon := combat_coin_icons[0]
 	var coin_label := combat_coin_labels[0]
-	var icon_unit := unit * 1.3
-	coin_icon.position = Vector2(screen_size.x * 0.50, top + 4.0 * size_factor)
-	coin_icon.scale = Vector2.ONE * icon_unit
-	coin_label.position = coin_icon.position + Vector2(6.0 * icon_unit, 0.0)
+	var gap := 1.5 * unit
+	var purchase_unit := maxf(1.0, floorf(unit * 0.75))
+	var purchase_size := CombatPurchaseIcon.SIZE * purchase_unit
+	var start := Vector2(screen_size.x - 2.5 * unit - 2.0 * purchase_size.x, top)
+	var number_x := start.x - gap - _coin_number_width(coin_label) * unit
+	coin_label.position = Vector2(number_x, top + HUD_COUNT_Y * unit)
+	coin_icon.position = Vector2(number_x - (coin_icon.size.x + 2.0) * unit, top)
+	coin_icon.scale = Vector2.ONE * unit
 	coin_label.scale = Vector2.ONE * unit
 	var first := combat_ammo_icons[0]
 	var second := combat_ammo_second_icons[0]
-	var ammo_unit := unit * 1.35
-	first.position = Vector2(screen_size.x * 0.68, top)
+	var rounds := first.get_node("Rounds") as Label
+	var ammo_unit := unit
+	var ammo_width := maxf(first.size.x, rounds.position.x + _coin_number_width(rounds)) * ammo_unit
+	first.position = Vector2(coin_icon.position.x - gap - ammo_width, top)
 	first.scale = Vector2.ONE * ammo_unit
-	second.position = first.position + Vector2(10.0 * ammo_unit, 0.0)
+	mobile_controls.hud_targets["reload"] = Rect2(first.position, Vector2(ammo_width, maxf(44.0, first.size.y * ammo_unit)))
+	second.position = first.position - Vector2((second.size.x + 2.0) * ammo_unit, 0.0)
 	second.scale = first.scale
-	if not scoreboard_shop_labels.is_empty():
-		scoreboard_shop_labels[0].visible = false
+	if outdoor_town and town_waves_enabled and not combat_round_timer_labels.is_empty():
+		var wave_timer := combat_round_timer_labels[0]
+		var timer_scale := floorf(maxf(3.0, 6.0 * size_factor))
+		wave_timer.scale = Vector2.ONE * timer_scale
+		wave_timer.position = Vector2(
+			roundf((screen_size.x - wave_timer.size.x * timer_scale) * 0.5),
+			ceilf(first.position.y + first.size.y * ammo_unit + 6.0 * size_factor)
+		)
+		if not wave_timer.has_theme_color_override("font_shadow_color"):
+			wave_timer.add_theme_color_override("font_color", Color("#ffd675"))
+			wave_timer.add_theme_color_override("font_shadow_color", Color("#271705"))
+			wave_timer.add_theme_constant_override("shadow_offset_x", 1)
+			wave_timer.add_theme_constant_override("shadow_offset_y", 1)
+	var purchases := combat_purchase_icons[0]
+	for index in purchases.size():
+		var icon: Node2D = purchases[index]
+		var action := "heart" if index == 0 else "gun"
+		var center := start + Vector2(purchase_size.x * (index + 0.5), purchase_size.y * 0.5)
+		if mobile_controls.has_method("place_purchase"):
+			center = mobile_controls.place_purchase(action, center, purchase_size)
+		icon.position = (center - purchase_size * 0.5).round()
+		icon.scale = Vector2.ONE * purchase_unit
 
 
 # _is_player_fire_pressed_for: Reads a right trigger, or the keyboard fallback, for one player.
@@ -6793,17 +7554,6 @@ func _is_player_fire_pressed_for(player_index: int, consume_mobile := true) -> b
 		return true                                                                                 # Report a held fire request.
 	var joypad_id := _xbox_joypad_id_for_player(player_index)                                  # Resolve this local player's assigned Xbox controller.
 	return joypad_id >= 0 and Input.get_joy_axis(joypad_id, JOY_AXIS_TRIGGER_RIGHT) >= 0.45    # Use RT as the requested controller fire control.
-
-
-# The two rotation frames play backward immediately after a shot, then settle
-# on the frame representing the remaining number of loaded chambers.
-const AMMO_SHOT_ANIMATION_SECONDS := 0.12
-
-func _ammo_display_frame(rounds: int, shot_timer: float, rounds_before: int) -> int:
-	if shot_timer > 0.0 and rounds_before > 1:
-		var previous_frame := 3 * clampi(rounds_before, 1, 6) - 1
-		return previous_frame - (1 if shot_timer > AMMO_SHOT_ANIMATION_SECONDS * 0.5 else 2)
-	return 1 if rounds <= 0 else 3 * clampi(rounds, 1, 6) - 1
 
 
 # Each bullet frame is followed by two rotation frames before the next bullet.
@@ -6836,15 +7586,53 @@ func _reload_sound(kind: String, player_index := -1) -> void:
 	voice.play()
 
 
+func _pistol_capacity(state: Dictionary) -> int:
+	return int(state.get("pistol_capacity", BASE_PISTOL_CAPACITY))
+
+
+func _weapon_upgrade(state: Dictionary, id: String) -> int:
+	return wave_upgrades.rank(id) if int(state.get("player_index", -1)) == 0 else 0
+
+
+func _uses_dual_pistols(state: Dictionary) -> bool:
+	return int(state.get("machine_gun_ammo", 0)) > 0 or _weapon_upgrade(state, "permanent_dual") > 0
+
+
+func _has_infinite_ammo(state: Dictionary) -> bool:
+	return _weapon_upgrade(state, "infinite") > 0 and (int(state.get("machine_gun_ammo", 0)) <= 0 or _weapon_upgrade(state, "permanent_dual") > 0)
+
+
+func _dual_pistol_capacity(state: Dictionary) -> int:
+	return 2 * _pistol_capacity(state) if _weapon_upgrade(state, "permanent_dual") > 0 else DUAL_WIELD_AMMO
+
+
+func _reload_ammo_key(state: Dictionary) -> String:
+	return "machine_gun_ammo" if _weapon_upgrade(state, "permanent_dual") > 0 else "pistol_ammo"
+
+
+func _refill_weapon(state: Dictionary) -> void:
+	if _uses_dual_pistols(state):
+		state["machine_gun_ammo"] = _dual_pistol_capacity(state)
+	state["pistol_ammo"] = _pistol_capacity(state)
+	state["reload_phase"] = ""
+
+
 func _start_pistol_reload(state: Dictionary) -> void:
-	if int(state.get("machine_gun_ammo", 0)) > 0 or int(state.get("pistol_ammo", 6)) >= 6 or not String(state.get("reload_phase", "")).is_empty():
+	var ammo_key := _reload_ammo_key(state)
+	var permanent_dual := ammo_key == "machine_gun_ammo"
+	if _has_infinite_ammo(state) or (not permanent_dual and _uses_dual_pistols(state)):
 		return
-	var rounds := int(state.get("pistol_ammo", 6))
+	var capacity := _dual_pistol_capacity(state) if permanent_dual else _pistol_capacity(state)
+	var rounds := int(state.get(ammo_key, capacity))
+	if rounds >= capacity or not String(state.get("reload_phase", "")).is_empty():
+		return
 	state["reload_elapsed"] = 0.0
-	state["reload_frame"] = 1 if rounds == 0 else 3 * rounds - 1
+	state["reload_frame"] = _reload_loaded_frame(rounds, _pistol_capacity(state) if permanent_dual else 0)
 	state["reload_phase"] = "open"
 	state["reload_timer"] = 0.20
 	var reload_index := int(state.get("player_index", -1))
+	if reload_index == 0:
+		_record_wave_stat(&"reloads")
 	if _is_bot_controlled_slot(reload_index):
 		if not _request_bot_bark(reload_index, "reload"):
 			bot_bark_pending_reloads[reload_index] = true
@@ -6852,42 +7640,50 @@ func _start_pistol_reload(state: Dictionary) -> void:
 
 func _advance_pistol_reload(state: Dictionary, delta: float) -> void:
 	if bool(state.get("dive_active", false)):
-		return # Preserve the exact reload phase, timer, rounds, and animation frame.
+		return
 	if String(state.get("reload_phase", "")).is_empty():
 		return
-	if int(state.get("machine_gun_ammo", 0)) > 0:
-		state["reload_phase"] = ""
-		return
+	var ammo_key := _reload_ammo_key(state)
+	var permanent_dual := ammo_key == "machine_gun_ammo"
+	var capacity := _dual_pistol_capacity(state) if permanent_dual else _pistol_capacity(state)
 	state["reload_elapsed"] = float(state.get("reload_elapsed", 0.0)) + delta
-	state["reload_timer"] = float(state.get("reload_timer", 0.0)) - delta
+	var reload_scale := pow(0.8, _weapon_upgrade(state, "faster"))
+	# The indicator art has six chambers (frames 1..17). Capacity upgrades
+	# keep the full-cylinder image while additional rounds load.
+	state["reload_timer"] = float(state.get("reload_timer", 0.0)) - delta / reload_scale
 	while float(state["reload_timer"]) <= 0.0 and not String(state["reload_phase"]).is_empty():
 		var phase := String(state["reload_phase"])
-		if phase == "open" and int(state.get("pistol_ammo", 0)) > 0:
-			state["reload_frame"] = int(state["reload_frame"]) + 1
+		if phase == "open" and int(state.get(ammo_key, 0)) > 0:
+			state["reload_frame"] = mini(int(state["reload_frame"]) + 1, 3 * BASE_PISTOL_CAPACITY - 1)
 			state["reload_phase"] = "turn"
 			state["reload_timer"] += 0.08
 			_reload_sound("Turn", int(state.get("player_index", -1)))
 		elif phase == "open" or phase == "turn_end":
-			state["pistol_ammo"] = int(state.get("pistol_ammo", 0)) + 1
-			state["reload_frame"] = 3 * int(state["pistol_ammo"]) - 1
+			state[ammo_key] = capacity if _weapon_upgrade(state, "speedload") > 0 else int(state.get(ammo_key, 0)) + 1
+			state["reload_frame"] = _reload_loaded_frame(int(state[ammo_key]), _pistol_capacity(state) if permanent_dual else 0)
 			state["reload_phase"] = "bullet"
 			state["reload_timer"] += 0.18
 			_reload_sound("Close", int(state.get("player_index", -1)))
 		elif phase == "bullet":
-			if int(state["pistol_ammo"]) >= 6:
+			if int(state[ammo_key]) >= capacity:
 				state["reload_phase"] = "close"
 				state["reload_timer"] += 0.22
 			else:
-				state["reload_frame"] = int(state["reload_frame"]) + 1
+				state["reload_frame"] = mini(int(state["reload_frame"]) + 1, 3 * BASE_PISTOL_CAPACITY - 1)
 				state["reload_phase"] = "turn"
 				state["reload_timer"] += 0.08
 				_reload_sound("Turn", int(state.get("player_index", -1)))
 		elif phase == "turn":
-			state["reload_frame"] = int(state["reload_frame"]) + 1
+			state["reload_frame"] = mini(int(state["reload_frame"]) + 1, 3 * BASE_PISTOL_CAPACITY - 1)
 			state["reload_phase"] = "turn_end"
 			state["reload_timer"] += 0.08
 		else:
 			state["reload_phase"] = ""
+
+
+func _reload_loaded_frame(rounds: int, cylinder_capacity: int) -> int:
+	var cylinder_rounds := rounds - cylinder_capacity if cylinder_capacity > 0 and rounds > cylinder_capacity else rounds
+	return 1 if cylinder_rounds == 0 else 3 * mini(cylinder_rounds, BASE_PISTOL_CAPACITY) - 1
 
 
 func _update_reload_indicators() -> void:
@@ -6915,12 +7711,16 @@ func _update_reload_indicators() -> void:
 
 # _process_combat: Advances shared-world projectiles after movement and resolves all hits deterministically.
 func _process_combat(delta: float) -> void:
+	if wave_run_finished:
+		return
 	_advance_combat_round(delta)                                                               # Advance the one shared match clock before any pickup collection can change its score.
 	for player_index in range(player_states.size()):                                            # Cool each active player and read their fire control.
 		if player_index >= player_joined.size() or not player_joined[player_index]:
 			continue
-		var state := player_states[player_index]                                                   # Work from the saved shared state.
-		if bool(state.get("is_dying", false)):                                                   # Keep a defeated player frozen, untargetable, and unable to fire.
+		var state := player_states[player_index]
+		if not bool(state.get("is_dying", false)):
+			_advance_upgrade_effects(player_index, state, delta)
+		if bool(state.get("is_dying", false)):
 			if String(state.get("death_phase", "")) == "fall" and not bool(state.get("death_ground_sound_played", false)) and float(state.get("death_timer", 0.0)) + delta >= DEATH_FALL_SECONDS:
 				_play_actor_surface_sound(player_index, "Drop")
 				state["death_ground_sound_played"] = true
@@ -6932,8 +7732,6 @@ func _process_combat(delta: float) -> void:
 			else:
 				player_states[player_index] = _advance_combat_death_state(state, delta)                 # Advance fall -> countdown -> reverse-respawn once per shared frame.
 			continue                                                                                   # Do not process weapon cooldowns or input while this body is unavailable.
-		for timer_key in ["ammo_single_timer", "ammo_left_timer", "ammo_right_timer", "ammo_dual_finish_timer"]:
-			state[timer_key] = maxf(float(state.get(timer_key, 0.0)) - delta, 0.0)
 		var joypad_id := _xbox_joypad_id_for_player(player_index)
 		var reload_pressed: bool = (joypad_id >= 0 and Input.is_joy_button_pressed(joypad_id, JOY_BUTTON_X)) or (player_index == 0 and (_is_key_down(KEY_R) or (mobile_controls != null and mobile_controls.take_reload())))
 		if reload_pressed and not bool(state.get("reload_was_pressed", false)):
@@ -6945,10 +7743,11 @@ func _process_combat(delta: float) -> void:
 		if mobile_fire:
 			mobile_controls.fire_pending = false
 		state["fire_was_pressed"] = fire_pressed
+		var can_fire_during_roll := not bool(state.get("dive_active", false)) or _weapon_upgrade(state, "roll_fire") > 0 or float(state.get("dive_elapsed", 0.0)) >= 13.0 / 12.0 - 0.125
 		# A fresh shot request cancels an active reload only if a round is loaded.
 		# Holding fire through an empty-cylinder auto-reload does not repeatedly
 		# interrupt it as soon as the first new round is inserted.
-		if fire_just_pressed and (not bool(state.get("dive_active", false)) or float(state.get("dive_elapsed", 0.0)) >= 13.0 / 12.0 - 0.125) and int(state.get("pistol_ammo", 0)) > 0 and not String(state.get("reload_phase", "")).is_empty():
+		if (_is_bot_controlled_slot(player_index) or _weapon_upgrade(state, "interrupt") > 0) and fire_just_pressed and can_fire_during_roll and int(state.get(_reload_ammo_key(state), 0)) > 0 and not String(state.get("reload_phase", "")).is_empty():
 			state["reload_phase"] = ""
 		_advance_pistol_reload(state, delta)
 		state["fire_cooldown"] = maxf(float(state.get("fire_cooldown", 0.0)) - delta, 0.0)       # Let the deliberate pistol cadence recover.
@@ -6956,55 +7755,34 @@ func _process_combat(delta: float) -> void:
 		player_states[player_index] = state                                                       # Save timing before potentially firing.
 		if player_index == 1 and not player_two_joined and not _is_bot_controlled_slot(player_index): # Do not let an unjoined human P2 ghost fire; greenshirts remain active.
 			continue                                                                                   # Wait until a person joins P2.
-		if (not bool(state.get("dive_active", false)) or float(state.get("dive_elapsed", 0.0)) >= 13.0 / 12.0 - 0.125) and String(state.get("reload_phase", "")).is_empty() and ((float(state["fire_cooldown"]) <= 0.0 and fire_pressed) if _is_bot_controlled_slot(player_index) else fire_just_pressed):  # Spawn one shot only when the pistol is ready.
+		var mobile_hold_fire: bool = player_index == 0 and mobile_controls != null and mobile_controls.holding_fire()
+		var repeat_fire := _is_bot_controlled_slot(player_index) or _weapon_upgrade(state, "auto") > 0 or mobile_hold_fire
+		var wants_fire := fire_pressed and float(state["fire_cooldown"]) <= 0.0 if repeat_fire else fire_just_pressed
+		if can_fire_during_roll and String(state.get("reload_phase", "")).is_empty() and wants_fire:
 			_spawn_pistol_shot(player_index)                                                         # Create a shot using the player's actual current world heading.
+	_advance_prop_fires(delta)
 	_advance_barrel_loot(delta)                                                               # Move thrown loot in shared world space before testing pickup contact.
+	if outdoor_town:
+		_age_town_drops(delta)
 	_collect_combat_pickups(delta)                                                              # Pick up coins and the contested gun after all players have finished moving.
-	var remaining_shots: Array[Dictionary] = []                                                 # Rebuild the active list so consumed shots disappear cleanly.
-	for shot in active_projectiles:                                                             # Advance every live projectile once per shared frame.
-		var lifetime := float(shot.get("lifetime", 0.0)) - delta                                # Decrease its maximum travel lifetime.
-		if lifetime <= 0.0:                                                                        # Remove a shot that has left the playable space.
+	var remaining_shots: Array[Dictionary] = []
+	for shot in active_projectiles:
+		if _advance_projectile(shot, delta):
+			remaining_shots.append(shot)
+		else:
+			if int(shot["owner"]) == 0 and not bool(shot.get("damaged_enemy", false)):
+				_record_wave_stat(&"misses")
 			for view_index in range(player_views.size()):
-				projectile_launch_render_cache.erase("%d:%d" % [view_index, int(shot.get("id", -1))]) # Release the per-camera muzzle registration with the expired shared projectile.
-			continue                                                                                   # Do not retain expired projectile data.
-		var origin: Vector2 = shot["position"]                                                    # Read the current world position.
-		var direction: Vector2 = shot["direction"]                                                # Read its frozen launch direction.
-		var step_distance := PROJECTILE_SPEED * delta                                             # Convert the configured cells-per-second speed to this frame distance.
-		var glass_height := float(shot.get("storefront_world_height", -1.0))
-		var wall_distance := _nearest_projectile_wall_distance(origin, direction, step_distance, glass_height) # Find the first thin-wall collision in this short path.
-		var player_hit := _nearest_projectile_player_hit(int(shot["owner"]), origin, direction, step_distance, bool(shot.get("crouched", false)), glass_height)
-		var barrel_hit := _projectile_cover_hit(origin, direction, step_distance, float(shot.get("height", 0.72)), bool(shot.get("crouched", false)), glass_height)
-		var hit_distance := wall_distance                                                          # Prefer wall collision unless a player is strictly closer.
-		var hit_player_index := -1                                                                 # Track whether this collision was a player.
-		var hit_barrel := false
-		if not player_hit.is_empty() and float(player_hit["distance"]) < hit_distance:          # A player in front of the wall takes the shot.
-			hit_distance = float(player_hit["distance"])                                            # Use the nearer body collision distance.
-			hit_player_index = int(player_hit["player_index"])                                     # Remember the struck player.
-		if not barrel_hit.is_empty() and float(barrel_hit["distance"]) < hit_distance - PROJECTILE_WALL_EPSILON:
-			hit_distance = float(barrel_hit["distance"])
-			hit_player_index = -1
-			hit_barrel = true
-		if hit_distance <= step_distance:                                                         # Resolve any hit inside this frame's travel segment.
-			var impact_position := origin + direction * maxf(hit_distance, 0.0)                     # Place the explosion exactly at the contact point.
-			var wall_edge_key := _nearest_projectile_wall_edge_key(origin, direction, step_distance, glass_height) if hit_player_index < 0 and not hit_barrel else ""
-			var impact_height := minf(float(shot.get("height", 0.72)), BARREL_PROJECTILE_HEIGHT) if hit_barrel else float(shot.get("height", 0.72))
-			if not _try_break_storefront_glass(wall_edge_key, impact_position, direction, glass_height):
-				_spawn_impact(impact_position, direction, hit_player_index, wall_edge_key, impact_height, hit_barrel, int(barrel_hit.get("id", -1)))
-			if hit_barrel:
-				_damage_barrel(int(barrel_hit["id"]), direction, impact_position, impact_height)
-			if hit_player_index >= 0:                                                               # Apply damage only for body collisions.
-				var target_was_dying := bool(player_states[hit_player_index].get("is_dying", false)) # Avoid treating a rejected hit against an already-defeated body as a new killing shot.
-				var damage_applied := _apply_projectile_hit(hit_player_index, direction, int(shot["owner"]), shot, impact_position)
-				if damage_applied:                                                                     # Blood belongs only to a confirmed health-changing hit, never a blocked gameplay path.
-					var killing_shot := not target_was_dying and bool(player_states[hit_player_index].get("is_dying", false)) # Only the hit that actually starts death may leave persistent floor blood.
-					_spawn_blood_splatter(impact_position, direction, hit_player_index, killing_shot)  # Throw blood through the struck body only after the final authority accepts the hit.
-			for view_index in range(player_views.size()):
-				projectile_launch_render_cache.erase("%d:%d" % [view_index, int(shot.get("id", -1))]) # The hit consumes this projectile, so its visual muzzle state must not leak to a future ID.
-			continue                                                                                   # Remove the consumed projectile.
-		shot["position"] = origin + direction * step_distance                                    # Move unhindered shot to its new shared world position.
-		shot["lifetime"] = lifetime                                                               # Save remaining life.
-		remaining_shots.append(shot)                                                              # Retain it for subsequent frames.
-	active_projectiles = remaining_shots                                                        # Replace the active list after safe iteration.
+				projectile_launch_render_cache.erase("%d:%d" % [view_index, int(shot.get("id", -1))])
+		if wave_run_finished:
+			break
+	active_projectiles = remaining_shots
+	_update_fire_crackle()
+	_advance_combat_visuals(delta)
+	_update_combat_hud()                                                                        # Refresh health fills and their split-screen placement.
+
+
+func _advance_combat_visuals(delta: float) -> void:
 	var remaining_muzzle_debug_markers: Array[Dictionary] = []                                 # Age the temporary placement snapshots independently of projectile impacts.
 	for marker in muzzle_anchor_debug_markers:
 		marker["timer"] = float(marker.get("timer", 0.0)) - delta                              # Let both crosses remain readable for a short fixed interval after firing.
@@ -7019,7 +7797,10 @@ func _process_combat(delta: float) -> void:
 			blood["timer"] = float(blood.get("timer", 0.0)) - delta                              # Age flying drops and ordinary wall/floor marks with their short visual lifetime.
 			if float(blood["timer"]) <= 0.0:
 				continue                                                                               # Remove transient blood only after its landing mark has had time to read.
-		if not bool(blood.get("stuck", false)):
+		if bool(blood.get("ember", false)):
+			blood["position"] = Vector2(blood["position"]) + Vector2(blood["horizontal_velocity"]) * delta
+			blood["height"] = float(blood["height"]) + float(blood["vertical_velocity"]) * delta
+		elif not bool(blood.get("stuck", false)):
 			var horizontal_velocity: Vector2 = blood.get("horizontal_velocity", Vector2.ZERO)      # Preserve the blood spray's mostly bullet-forward direction plus small side variation.
 			var horizontal_distance := horizontal_velocity.length() * delta                          # Limit the wall query to this exact physics tick so a droplet cannot tunnel through thin maze edges.
 			if horizontal_distance > 0.000001:
@@ -7055,6 +7836,8 @@ func _process_combat(delta: float) -> void:
 	for debris in active_wall_debris:
 		debris["timer"] = float(debris.get("timer", 0.0)) - delta                                # Let settled chunks fade out after the short requested effect lifetime.
 		if float(debris["timer"]) <= 0.0:
+			if debris.has("pickup_pop_color"):
+				_release_pickup_sprite("wall_debris_%d" % int(debris["id"]))
 			for player_index in range(player_views.size()):
 				wall_debris_color_cache.erase("%d:%d" % [player_index, int(debris.get("id", -1))]) # Discard both split-screen palette entries as soon as this short-lived splinter expires.
 				wall_debris_render_cache.erase("%d:%d" % [player_index, int(debris.get("id", -1))]) # Discard the corresponding stepped projection/visibility entries with the expired particle.
@@ -7157,14 +7940,104 @@ func _process_combat(delta: float) -> void:
 		particle["visual_step_timer"] = visual_step_timer                                         # Retain the per-puff visible-frame clock.
 		remaining_muzzle_smoke_particles.append(particle)                                          # Keep this drifting puff for both local views.
 	active_muzzle_smoke_particles = remaining_muzzle_smoke_particles                            # Drop only fully dissipated puffs.
-	_update_combat_hud()                                                                        # Refresh health fills and their split-screen placement.
 
 
-# _spawn_pistol_shot: Creates one infinite-ammo pistol bullet from a point just ahead of the real player gun.
+func _advance_projectile(shot: Dictionary, delta: float) -> bool:
+	var lifetime := float(shot.get("lifetime", 0.0)) - delta
+	if lifetime <= 0.0:
+		return false
+	shot["lifetime"] = lifetime
+	var owner := int(shot["owner"])
+	var glass_height := float(shot.get("storefront_world_height", -1.0))
+	var remaining_distance := PROJECTILE_SPEED * delta
+	while remaining_distance > 0.0:
+		var origin: Vector2 = shot["position"]
+		var direction: Vector2 = shot["direction"]
+		var crouched := bool(shot.get("crouched", false))
+		var height := float(shot.get("height", 0.72))
+		var hit_distance := _nearest_projectile_wall_distance(origin, direction, remaining_distance, glass_height)
+		var player_hit := _nearest_projectile_player_hit(owner, origin, direction, remaining_distance, crouched, glass_height)
+		var prop_hit := _projectile_cover_hit(origin, direction, remaining_distance, height, crouched, glass_height)
+		var target := -1
+		var hit_prop := false
+		if not player_hit.is_empty() and float(player_hit["distance"]) < hit_distance:
+			hit_distance = float(player_hit["distance"])
+			target = int(player_hit["player_index"])
+		if not prop_hit.is_empty() and float(prop_hit["distance"]) < hit_distance - PROJECTILE_WALL_EPSILON:
+			hit_distance = float(prop_hit["distance"])
+			target = -1
+			hit_prop = true
+		if hit_distance > remaining_distance:
+			shot["position"] = origin + direction * remaining_distance
+			return true
+
+		var impact := origin + direction * maxf(hit_distance, 0.0)
+		var wall_key := _nearest_projectile_wall_edge_key(origin, direction, hit_distance + PROJECTILE_WALL_EPSILON, glass_height) if target < 0 and not hit_prop else ""
+		var cactus_hit := hit_prop and bool(prop_hit.get("cactus", false))
+		var impact_height := minf(height, BARREL_PROJECTILE_HEIGHT) if hit_prop and not cactus_hit else height
+		var bounces := int(shot.get("ricochets_left", 0))
+		var normal := Vector2.ZERO
+		if bounces > 0:
+			if hit_prop:
+				normal = prop_hit.get("normal", Vector2.ZERO)
+			elif target >= 0:
+				normal = (impact - _player_state_world_position(player_states[target])).normalized()
+			else:
+				normal = _projectile_wall_ricochet_normal(wall_key, impact, direction)
+		if not _try_break_storefront_glass(wall_key, impact, direction, glass_height):
+			_spawn_impact(impact, direction, target, wall_key, impact_height, hit_prop, int(prop_hit.get("id", -1)), cactus_hit, glass_height)
+		if hit_prop:
+			var one_shot := owner == 0 and wave_upgrades.rank("prop_one_shot") > 0
+			_damage_barrel(int(prop_hit["id"]), direction, impact, impact_height, owner, one_shot, bool(shot.get("incendiary", false)))
+		if target >= 0 and _apply_projectile_hit(target, direction, owner, shot, impact):
+			_spawn_blood_splatter(impact, direction, target, bool(player_states[target].get("is_dying", false)))
+			if owner == 0:
+				_record_wave_stat(&"hits")
+				shot["damaged_enemy"] = true
+
+		if bounces <= 0 or wave_run_finished:
+			return false
+		if normal == Vector2.ZERO or absf(direction.dot(normal)) < 0.001:
+			normal = -direction
+		if direction.dot(normal) > 0.0:
+			normal = -normal
+		var reflected := direction.bounce(normal).normalized()
+		# Step back onto the incoming side before tracing the new leg.
+		var separation := 2.0 * PROJECTILE_WALL_EPSILON
+		shot["position"] = impact + normal * separation
+		shot["direction"] = reflected
+		shot["ricochets_left"] = bounces - 1
+		shot["ricocheted"] = true
+		shot["visual_target_player_index"] = -1
+		remaining_distance -= maxf(hit_distance, 0.0) + separation
+	return true
+
+
+func _projectile_wall_ricochet_normal(key: String, impact: Vector2, direction: Vector2) -> Vector2:
+	if not key.is_empty():
+		for edge in _all_physical_wall_edges():
+			if String(edge["key"]) == key and _point_to_segment_distance_squared(impact, edge["a"], edge["b"]) <= pow(2.0 * PROJECTILE_WALL_EPSILON, 2):
+				var tangent := Vector2(edge["b"]) - Vector2(edge["a"])
+				return tangent.orthogonal().normalized()
+	var x_gap := absf(impact.x - roundf(impact.x))
+	var y_gap := absf(impact.y - roundf(impact.y))
+	if absf(x_gap - y_gap) <= PROJECTILE_WALL_EPSILON:
+		return -direction
+	return Vector2.RIGHT if x_gap < y_gap else Vector2.DOWN
+
+
+# Fire one round from the current weapon, with extra projectiles for Scattershot.
 func _spawn_pistol_shot(player_index: int) -> void:
 	var state := player_states[player_index]                                                    # Read the completed movement state.
 	var direction := _view_forward_vector_for_state(state).normalized()                         # Shoot directly along the visible camera/player aim heading.
-	var dual_wield_rounds := int(state.get("machine_gun_ammo", 0))                             # Read the optional dual-pistol powerup state once before choosing this shot's muzzle.
+	var dual_wield_rounds := int(state.get("machine_gun_ammo", 0))
+	var permanent_dual := _weapon_upgrade(state, "permanent_dual") > 0
+	var infinite_dual := permanent_dual and _has_infinite_ammo(state)
+	if permanent_dual and not infinite_dual and dual_wield_rounds <= 0:
+		_start_pistol_reload(state)
+		return
+	var dual_wield := permanent_dual or dual_wield_rounds > 0
+	var fire_from_left := bool(state.get("infinite_dual_next_left", true)) if infinite_dual else dual_wield_rounds % 2 == 0
 	var crouched := bool(state.get("character_is_crouching", false))
 	var dual_wield_barrel_sign := 0.0                                                           # Retain the chosen muzzle side so the local screen-space effect can avoid applying a second offset to the right pistol.
 	var muzzle_hand: StringName = &"right"                                                     # Normal single-pistol animations use their right/default authored muzzle.
@@ -7173,9 +8046,9 @@ func _spawn_pistol_shot(player_index: int) -> void:
 	# the player sees, including crouch/strafe poses.  Remote/virtual actors use
 	# the canonical source below because they do not own that private view.
 	var firing_sprite: AnimatedSprite2D = player_views[player_index].get("player_sprite", null) if player_index >= 0 and player_index < player_views.size() else _sync_actor_sprite_view(player_index)
-	if dual_wield_rounds > 0:
+	if dual_wield:
 		var muzzle_side := Vector2(-direction.y, direction.x)                                     # Build a horizontal perpendicular so the two pistols fire from opposite sides of the body.
-		var barrel_sign := -1.0 if dual_wield_rounds % 2 == 0 else 1.0                           # Alternate left and right muzzle origins deterministically across all twelve remaining-round values.
+		var barrel_sign := -1.0 if fire_from_left else 1.0
 		dual_wield_barrel_sign = barrel_sign                                                       # Carry this exact side through to the screen-space shot effect.
 		var dual_crouch_art := firing_sprite != null and (String(firing_sprite.animation).begins_with("CrouchWalkDualRight") or String(firing_sprite.animation).begins_with("CrouchWalkDualLeft") or String(firing_sprite.animation).begins_with("CrouchWalkDual") or String(firing_sprite.animation).begins_with("CrouchIdleDual"))
 		muzzle_hand = &"left" if barrel_sign < 0.0 and (not crouched or dual_crouch_art) else &"right" # Single-pistol crouch poses still use their one visible gun.
@@ -7186,7 +8059,7 @@ func _spawn_pistol_shot(player_index: int) -> void:
 		body_origin = authored_muzzle.get("position", body_origin)                                # Authored anchor replaces the heuristic left/right body offset when available.
 	var muzzle_height := float(authored_muzzle.get("height", 0.72))                            # Carry the PNG vertical location as real raised-effect height for every camera.
 	var projectile_height := maxf(muzzle_height - CROUCH_PROJECTILE_HEIGHT_OFFSET, 0.0) if crouched else muzzle_height # Aim down from the authored muzzle over the existing body-to-projectile launch distance.
-	var glass_height := town_walk_height(_player_state_world_position(state)) + projectile_height * 0.36 if outdoor_town else -1.0
+	var glass_height := town_walk_height(_player_state_world_position(state)) + projectile_height * TOWN_PROJECTILE_HEIGHT_SCALE if outdoor_town else -1.0
 	var desired_muzzle_distance := 0.34                                                          # Preserve the authored visual separation between body and pistol muzzle when the lane is clear.
 	var muzzle_wall_distance := _nearest_projectile_wall_distance(body_origin, direction, desired_muzzle_distance, glass_height) # Check the short body-to-muzzle segment before placing the bullet.
 	var near_barrel := _projectile_cover_hit(body_origin, direction, desired_muzzle_distance, projectile_height, crouched, glass_height)
@@ -7202,23 +8075,39 @@ func _spawn_pistol_shot(player_index: int) -> void:
 	var maximum_distance := PROJECTILE_SPEED * PROJECTILE_LIFETIME                               # Determine a stable visual end point for the complete projectile lifetime.
 	if _music_shot_threatens_enemy(player_index, origin, direction, maximum_distance, projectile_height, glass_height):
 		music_combat_remaining = 8.0
-	var wall_distance := minf(_nearest_projectile_wall_distance(origin, direction, maximum_distance, glass_height), maximum_distance) # Stop the planned visual path at the first static wall, or at max range.
-	var player_hit := _nearest_projectile_player_hit(player_index, origin, direction, maximum_distance, crouched, glass_height)
-	var barrel_hit := _projectile_cover_hit(origin, direction, maximum_distance, projectile_height, crouched, glass_height)
-	var visual_distance := wall_distance                                                           # Prefer the wall endpoint unless a body is closer.
-	var visual_target_player_index := -1                                                         # Preserve a direct incoming-shot relationship for per-camera visibility without changing collision.
-	if not player_hit.is_empty() and float(player_hit.get("distance", maximum_distance)) < visual_distance:
-		visual_distance = float(player_hit["distance"])                                            # End at the nearer target body.
-		visual_target_player_index = int(player_hit.get("player_index", -1))                       # Record the player actually lying at the selected visual/collision endpoint.
-	if not barrel_hit.is_empty() and float(barrel_hit["distance"]) < visual_distance - PROJECTILE_WALL_EPSILON:
-		visual_distance = float(barrel_hit["distance"])
-		visual_target_player_index = -1
-	_spawn_muzzle_smoke_particles(smoke_origin, direction, player_index, dual_wield_barrel_sign, muzzle_hand, muzzle_height) # Emit shared-world black-powder smoke from the same authored map point.
-	var shot := {"id": next_combat_visual_id, "owner": player_index, "position": origin, "spawn_position": origin, "authored_muzzle_position": body_origin, "muzzle_height": muzzle_height, "visual_target_position": origin + direction * visual_distance, "visual_target_player_index": visual_target_player_index, "visual_total_distance": maxf(visual_distance, 0.001), "last_trail_distance": 0.0, "direction": direction, "height": projectile_height, "dual_wield_barrel_sign": dual_wield_barrel_sign, "muzzle_hand": muzzle_hand, "lifetime": PROJECTILE_LIFETIME} # Store one fixed start/end pair and its selected muzzle side so the rendered particle travels in a single straight line.
-	shot["crouched"] = crouched
-	shot["storefront_world_height"] = glass_height
-	next_combat_visual_id += 1                                                                  # Reserve the next unique visual key.
-	active_projectiles.append(shot)                                                            # Add it to shared world simulation.
+	var volley_count := 1 + _weapon_upgrade(state, "spread")
+	if player_index == 0:
+		_record_wave_stat(&"shots", volley_count)
+	var spread_step := minf(7.0, 70.0 / maxf(volley_count - 1, 1))
+	var shot := {}
+	for index in range(volley_count):
+		var angle := (float(index) - float(volley_count - 1) * 0.5) * spread_step
+		var heading := direction.rotated(deg_to_rad(angle))
+		var visual_distance := minf(_nearest_projectile_wall_distance(origin, heading, maximum_distance, glass_height), maximum_distance)
+		var player_hit := _nearest_projectile_player_hit(player_index, origin, heading, maximum_distance, crouched, glass_height)
+		var barrel_hit := _projectile_cover_hit(origin, heading, maximum_distance, projectile_height, crouched, glass_height)
+		var visual_target_player_index := -1
+		if not player_hit.is_empty() and float(player_hit["distance"]) < visual_distance:
+			visual_distance = float(player_hit["distance"])
+			visual_target_player_index = int(player_hit["player_index"])
+		if not barrel_hit.is_empty() and float(barrel_hit["distance"]) < visual_distance - PROJECTILE_WALL_EPSILON:
+			visual_distance = float(barrel_hit["distance"])
+			visual_target_player_index = -1
+		shot = {
+			"id": next_combat_visual_id, "owner": player_index, "position": origin,
+			"spawn_position": origin, "authored_muzzle_position": body_origin, "muzzle_height": muzzle_height,
+			"visual_target_position": origin + heading * visual_distance,
+			"visual_target_player_index": visual_target_player_index,
+			"visual_total_distance": maxf(visual_distance, 0.001), "last_trail_distance": 0.0,
+			"direction": heading, "height": projectile_height, "lifetime": PROJECTILE_LIFETIME,
+			"dual_wield_barrel_sign": dual_wield_barrel_sign, "muzzle_hand": muzzle_hand,
+			"crouched": crouched, "storefront_world_height": glass_height,
+			"incendiary": _weapon_upgrade(state, "fire") > 0,
+			"ricochets_left": _weapon_upgrade(state, "ricochet"),
+		}
+		next_combat_visual_id += 1
+		active_projectiles.append(shot)
+	_spawn_muzzle_smoke_particles(smoke_origin, direction, player_index, dual_wield_barrel_sign, muzzle_hand, muzzle_height)                                                            # Add it to shared world simulation.
 	if _is_bot_controlled_slot(player_index) and bool(bot_brains.get(player_index, {}).get("has_line_of_sight", false)):
 		_request_bot_bark(player_index, "attacking")
 	if _is_human_controlled_slot(player_index):
@@ -7227,23 +8116,21 @@ func _spawn_pistol_shot(player_index: int) -> void:
 	if show_muzzle_anchor_debug:
 		muzzle_anchor_debug_markers.append({"id": int(shot["id"]), "owner": player_index, "authored_muzzle_position": body_origin, "muzzle_height": muzzle_height, "muzzle_hand": muzzle_hand, "timer": MUZZLE_ANCHOR_DEBUG_LINGER_SECONDS}) # Snapshot the spawned shared muzzle so both camera comparisons remain visible after the shot itself is gone.
 	_play_world_gunshot(player_index)
-	if dual_wield_rounds > 0:                                                                   # Consume one alternating pistol round only while the dual-wield pickup remains armed.
-		var hand := "left" if dual_wield_rounds % 2 == 0 else "right"
-		state["ammo_%s_before" % hand] = int(dual_wield_rounds / 2) if hand == "left" else int((dual_wield_rounds + 1) / 2)
-		state["ammo_%s_timer" % hand] = AMMO_SHOT_ANIMATION_SECONDS
-		var remaining_rounds := dual_wield_rounds - 1                                             # Spend one round while retaining the exact amount for a later dropped pickup.
-		state["machine_gun_ammo"] = remaining_rounds
+	if dual_wield:
 		state["fire_cooldown"] = DUAL_WIELD_FIRE_INTERVAL                                        # Apply the requested twice-normal cadence while alternating the two pistol muzzle origins.
-		if remaining_rounds <= 0:
-			machine_gun_respawn_timer = MACHINE_GUN_RESPAWN_SECONDS                                # Respawn a fresh contested gun only after the current magazine is exhausted.
-			state["pistol_ammo"] = 0
-			state["ammo_dual_finish_timer"] = AMMO_SHOT_ANIMATION_SECONDS
-			_start_pistol_reload(state)
+		if infinite_dual:
+			state["infinite_dual_next_left"] = not fire_from_left
+		else:
+			state["machine_gun_ammo"] = dual_wield_rounds - 1
+			if int(state["machine_gun_ammo"]) == 0:
+				if not permanent_dual:
+					machine_gun_respawn_timer = MACHINE_GUN_RESPAWN_SECONDS
+					state["pistol_ammo"] = _pistol_capacity(state) if _weapon_upgrade(state, "infinite") > 0 else 0
+				_start_pistol_reload(state)
 	else:
 		state["fire_cooldown"] = PISTOL_FIRE_INTERVAL
-		state["ammo_single_before"] = int(state.get("pistol_ammo", 6))
-		state["ammo_single_timer"] = AMMO_SHOT_ANIMATION_SECONDS
-		state["pistol_ammo"] = maxi(int(state.get("pistol_ammo", 6)) - 1, 0)
+		if _weapon_upgrade(state, "infinite") == 0:
+			state["pistol_ammo"] = maxi(int(state.get("pistol_ammo", BASE_PISTOL_CAPACITY)) - 1, 0)
 		if int(state["pistol_ammo"]) == 0:
 			_start_pistol_reload(state)
 	if _is_bot_controlled_slot(player_index):
@@ -7332,6 +8219,8 @@ func _projectile_edge_blocks_at_height(edge: Dictionary, world: Vector2, height:
 		return true
 	if height < 0.0:
 		return not edge.get("projectile_only", false)
+	if edge.get("movement_only", false):
+		return false
 	var a: Vector2 = edge["a"]
 	var b: Vector2 = edge["b"]
 	var on_fence := (a.x == b.x and (a.x == 0.0 or a.x == float(MAP_WIDTH))) or (a.y == b.y and (a.y == 0.0 or a.y == float(MAP_HEIGHT)))
@@ -7379,6 +8268,7 @@ func _break_town_window(id: String, world: Vector2, direction: Vector2, height: 
 			return false
 		town_broken_windows[id] = true
 	_spawn_storefront_glass_shards(world, direction, height)
+	_play_world_one_shot(WINDOW_BREAK_STREAM, world, -3.0)
 	return true
 
 
@@ -7388,7 +8278,7 @@ func _spawn_storefront_glass_shards(world: Vector2, direction: Vector2, height: 
 	var start := world - direction * 0.018
 	# Debris heights are in normalized actor units and are projected from the
 	# ground at each shard's world position.
-	var debris_height := maxf(height - town_walk_height(start), 0.0) / 0.36
+	var debris_height := maxf(height - town_walk_height(start), 0.0) / TOWN_PROJECTILE_HEIGHT_SCALE
 	for index in range(10):
 		var velocity := -direction * randf_range(0.10, 0.36) + tangent * randf_range(-0.65, 0.65)
 		active_wall_debris.append({
@@ -7516,47 +8406,82 @@ func _ray_box_distance(origin: Vector2, direction: Vector2, center: Vector2, hal
 
 
 func _projectile_cover_hit(origin: Vector2, direction: Vector2, distance: float, height: float, crouched: bool, world_height: float) -> Dictionary:
-	if crouched:
-		return _nearest_projectile_barrel_hit(origin, direction, distance, height)
-	if outdoor_town and world_height >= 0.0:
-		return _nearest_projectile_barrel_hit(origin, direction, distance, height, world_height)
+	if crouched or (outdoor_town and world_height >= 0.0):
+		return _nearest_projectile_barrel_hit(origin, direction, distance, height, world_height, crouched)
 	return {}
 
 
-func _nearest_projectile_barrel_hit(origin: Vector2, direction: Vector2, maximum_distance: float, height: float, standing_world_height := -1.0) -> Dictionary:
+func _nearest_projectile_barrel_hit(origin: Vector2, direction: Vector2, maximum_distance: float, height: float, world_height := -1.0, crouched := false) -> Dictionary:
 	if height < 0.0:
 		return {}
 	var nearest_distance := maximum_distance + 1.0
-	var nearest_id := -1
+	var nearest := {}
 	for barrel in world_barrels:
 		if bool(barrel.get("movement_only", false)):
 			continue
-		if standing_world_height >= 0.0:
-			if standing_world_height > float(barrel.get("projectile_top_world", -1.0)):
+		var center: Vector2 = barrel["position"]
+		var cactus := bool(barrel.get("cactus_hazard", false))
+		var distance: float
+		var normal := Vector2.ZERO
+		if cactus:
+			var floor_height: float = barrel["floor_height"]
+			var height_above_base := world_height - floor_height if world_height >= 0.0 else height * TOWN_PROJECTILE_HEIGHT_SCALE
+			var yaw: float = barrel["yaw"]
+			if _ray_circle_hit_distance(origin, direction, center, SEMANTIC_CACTUS_SCRIPT.HALF_BOUNDS.length()) < 0.0:
 				continue
-		elif height > float(barrel.get("projectile_height", BARREL_PROJECTILE_HEIGHT + BARREL_PROJECTILE_TOP_MARGIN)):
-			continue
-		var center := Vector2(barrel.get("position", Vector2.ZERO))
-		var distance := _ray_box_distance(origin, direction, center, Vector2(barrel["half_extents"])) if barrel.has("half_extents") else _ray_circle_hit_distance(origin, direction, center, float(barrel.get("projectile_radius", BARREL_PROJECTILE_RADIUS)))
+			distance = SEMANTIC_CACTUS_SCRIPT.projectile_hit_distance(
+				(origin - center).rotated(-yaw), direction.rotated(-yaw), height_above_base)
+		else:
+			if world_height >= 0.0 and barrel.has("projectile_bottom_world"):
+				if world_height < float(barrel["projectile_bottom_world"]) or world_height > float(barrel["projectile_top_world"]):
+					continue
+			elif world_height >= 0.0 and not crouched:
+				if world_height > float(barrel.get("projectile_top_world", -1.0)):
+					continue
+			elif height > float(barrel.get("projectile_height", BARREL_PROJECTILE_HEIGHT + BARREL_PROJECTILE_TOP_MARGIN)):
+				continue
+			if barrel.has("half_extents"):
+				var box_hit := _box_ray_hit(origin, direction, center, barrel["half_extents"])
+				distance = float(box_hit.get("distance", -1.0))
+				normal = box_hit.get("normal", Vector2.ZERO)
+			else:
+				distance = _ray_circle_hit_distance(origin, direction, center, float(barrel.get("projectile_radius", BARREL_PROJECTILE_RADIUS)))
 		if distance >= 0.0 and distance <= maximum_distance and distance < nearest_distance:
 			nearest_distance = distance
-			nearest_id = int(barrel.get("id", -1))
-	return {"distance": nearest_distance, "id": nearest_id} if nearest_id >= 0 else {}
+			if normal == Vector2.ZERO:
+				normal = (origin + direction * distance - center).normalized()
+			nearest = {"distance": distance, "id": barrel["id"], "cactus": cactus, "normal": normal}
+	return nearest
 
 
 # _damage_barrel: Apply each resolved projectile once, then remove the prop and its collision.
-func _damage_barrel(barrel_id: int, direction: Vector2, impact_position: Vector2, impact_height: float) -> void:
+func _damage_barrel(barrel_id: int, direction: Vector2, _impact_position: Vector2, _impact_height: float, owner := -1, force_break := false, incendiary := false, damage := 1) -> void:
 	for index in range(world_barrels.size()):
 		var barrel := world_barrels[index]
 		if int(barrel.get("id", -1)) != barrel_id:
 			continue
-		barrel["hits"] = int(barrel.get("hits", 0)) + 1
+		barrel["hits"] = BARREL_HIT_POINTS if force_break else int(barrel.get("hits", 0)) + damage
 		if int(barrel["hits"]) < BARREL_HIT_POINTS:
-			world_barrels[index] = barrel
+			if incendiary and not barrel.has("burn"):
+				barrel["burn"] = {"tick": PROP_BURN_TICK_SECONDS, "ember": BURN_EMBER_INTERVAL, "owner": owner, "direction": direction}
+				_spawn_prop_burn_embers(barrel)
 			return
+		barrel.erase("burn")
 		var position: Vector2 = barrel["position"]
+		var cactus := bool(barrel.get("cactus_hazard", false))
+		if outdoor_town:
+			broken_town_props.append(barrel)
 		world_barrels.remove_at(index)
 		var footprint_key := String(barrel.get("footprint_key", ""))
+		if owner == 0:
+			if cactus:
+				_record_wave_stat(&"cacti")
+			elif footprint_key.begins_with("crate_") or footprint_key.begins_with("stress_crate_"):
+				_record_wave_stat(&"crates")
+			elif footprint_key.is_empty() or footprint_key.begins_with("barrel_"):
+				_record_wave_stat(&"barrels")
+			else:
+				_record_wave_stat(&"furniture")
 		if not footprint_key.is_empty():
 			for footprint_index in range(semantic_lod_floor_footprints.size() - 1, -1, -1):
 				if String(semantic_lod_floor_footprints[footprint_index].get("id", "")) == footprint_key:
@@ -7572,7 +8497,10 @@ func _damage_barrel(barrel_id: int, direction: Vector2, impact_position: Vector2
 			if int(active_wall_bullet_holes[hole_index].get("barrel_id", -1)) == barrel_id:
 				active_wall_bullet_holes.remove_at(hole_index)
 		_notify_bots_of_prop_break(position)
-		_spawn_barrel_break(position, direction, impact_position, impact_height)
+		var break_stream := CACTUS_SMASH_STREAM if cactus else PROP_BREAK_STREAM
+		var break_volume_db := -3.0 + linear_to_db(CACTUS_SMASH_GAIN) if cactus else -3.0
+		_play_world_one_shot(break_stream, position, break_volume_db)
+		_spawn_barrel_break(position, direction, cactus)
 		_drop_barrel_loot(position)
 		return
 
@@ -7591,10 +8519,10 @@ func _notify_bots_of_prop_break(position: Vector2) -> void:
 
 # Roll a small mix, with a rare empty barrel and rare pistol; spread items around the full circle.
 func _drop_barrel_loot(position: Vector2) -> void:
-	if randf() < 0.03:
+	if randf() < 0.03 and wave_upgrades.rank("prop_gold") == 0 and wave_upgrades.rank("prop_health") == 0 and wave_upgrades.rank("prop_guns") == 0:
 		return
-	var reward := _roll_barrel_loot_reward()
-	var coin_count := int(reward["coins"])
+	var reward := _roll_barrel_loot_reward("prop")
+	var coin_count := int(reward["coins"]) + wave_upgrades.rank("prop_gold")
 	var heart_count := int(reward["hearts"])
 	var gun_count := int(reward["guns"])
 	var kinds: Array[String] = []
@@ -7616,6 +8544,7 @@ func _drop_barrel_loot(position: Vector2) -> void:
 				world_coins.append(item)
 			"heart":
 				item["footprint_kind"] = "heart"
+				item["full_health"] = outdoor_town and randf() < 0.12
 				world_hearts.append(item)
 			"gun":
 				item["footprint_kind"] = "gun"
@@ -7623,11 +8552,15 @@ func _drop_barrel_loot(position: Vector2) -> void:
 		next_combat_visual_id += 1
 
 
-func _roll_barrel_loot_reward() -> Dictionary:
+func _roll_barrel_loot_reward(source := "prop") -> Dictionary:
 	var coin_roll := randf()
 	var coins := 0 if coin_roll < 0.14 else (1 if coin_roll < 0.51 else (2 if coin_roll < 0.81 else 3))
-	var hearts := 1 if randf() < 0.28 else 0
-	var guns := 1 if randf() < GREENSHIRT_GUN_DROP_CHANCE else 0
+	var health_bonus := 0.14 * wave_upgrades.rank(source + "_health")
+	var gun_bonus := 0.10 * wave_upgrades.rank(source + "_guns")
+	var heart_rate := 1.0 - 0.72 * exp(-health_bonus / 0.72)
+	var gun_rate := 1.0 - (1.0 - GREENSHIRT_GUN_DROP_CHANCE) * exp(-gun_bonus / (1.0 - GREENSHIRT_GUN_DROP_CHANCE))
+	var hearts := 1 if randf() < heart_rate else 0
+	var guns := 1 if randf() < gun_rate else 0
 	if coins + hearts + guns == 0:
 		coins = 1
 	return {"coins": coins, "hearts": hearts, "guns": guns}
@@ -7642,6 +8575,9 @@ func _advance_barrel_loot(delta: float) -> void:
 				continue
 			var position: Vector2 = item["position"]
 			var velocity: Vector2 = item["loot_velocity"]
+			var outside := outdoor_town and not _is_open_cell(Vector2i(position.floor()))
+			if outside:
+				velocity = Vector2.ZERO
 			var travel := velocity * delta
 			var distance := travel.length()
 			if distance > 0.00001:
@@ -7652,7 +8588,8 @@ func _advance_barrel_loot(delta: float) -> void:
 				else:
 					position += travel
 			var footprint_kind := String(item.get("footprint_kind", "coin"))
-			item["position"] = _resolve_world_item_placement(_world_item_footprint(footprint_kind, position))
+			if not outside:
+				item["position"] = _resolve_world_item_placement(_world_item_footprint(footprint_kind, position))
 			var vertical_velocity := float(item["loot_vertical_velocity"]) - WALL_DEBRIS_GRAVITY * delta
 			var height := float(item["loot_height"]) + vertical_velocity * delta
 			if height <= 0.0:
@@ -7670,24 +8607,70 @@ func _advance_barrel_loot(delta: float) -> void:
 			item["loot_height"] = height
 
 
-# Reuse the wall's stepped world-space arc, bounce, smoke and fade for larger fragments.
-func _spawn_barrel_break(position: Vector2, direction: Vector2, impact_position: Vector2, impact_height: float) -> void:
+func _age_town_drops(delta: float) -> void:
+	var groups: Array = [world_coins, world_hearts, world_barrel_guns]
+	var prefixes := ["coin", "heart", "barrel_gun"]
+	for group in groups.size():
+		var items: Array[Dictionary] = groups[group]
+		var prefix: String = prefixes[group]
+		for index in range(items.size() - 1, -1, -1):
+			var item := items[index]
+			if item.get("town_map_pickup", false):
+				continue
+			var age := float(item.get("drop_age", 0.0)) + delta
+			if age < TOWN_DROP_LIFETIME:
+				item["drop_age"] = age
+				continue
+			_spawn_pickup_pop(item, prefix)
+			_release_pickup_sprite("%s_%d" % [prefix, int(item.get("id", -1))])
+			items.remove_at(index)
+
+
+func _town_drop_visible(item: Dictionary) -> bool:
+	var warning_time := float(item.get("drop_age", 0.0)) - (TOWN_DROP_LIFETIME - TOWN_DROP_BLINK_SECONDS)
+	# Integrate an increasing flash rate so there is no frequency reset during the warning.
+	return warning_time <= 0.0 or fposmod(warning_time * (0.65 + 0.155 * warning_time), 1.0) < 0.65
+
+
+func _release_pickup_sprite(key: String) -> void:
+	for view in player_views:
+		var nodes: Dictionary = view.get("combat_nodes", {})
+		var sprite: Sprite2D = nodes.get(key)
+		if is_instance_valid(sprite):
+			sprite.hide()
+			sprite.queue_free()
+		nodes.erase(key)
+
+
+func _spawn_pickup_pop(item: Dictionary, prefix: String) -> void:
+	var position: Vector2 = item["position"]
+	var lift := 0.16 if prefix == "coin" else 0.18 if prefix == "heart" else 0.10
+	var color := Color("#ffcc3d") if prefix == "coin" else Color("#ec2941") if prefix == "heart" else Color("#b8c2cb")
+	for spoke in 5:
+		var shade := color
+		if spoke % 3 == 0:
+			shade = Color("#fff1d5") if item.get("full_health", false) else color.lightened(0.36)
+		active_wall_debris.append({
+			"id": next_combat_visual_id, "position": position, "display_position": position,
+			"height": lift, "display_height": lift, "vertical_velocity": 0.75,
+			"horizontal_velocity": Vector2.from_angle(float(spoke) * TAU / 5.0) * 0.65,
+			"timer": 0.30, "shape": "dot", "pickup_pop_color": shade,
+		})
+		next_combat_visual_id += 1
+
+
+# Reuse the wall debris's stepped world-space arc, bounce and fade for larger fragments.
+func _spawn_barrel_break(position: Vector2, direction: Vector2, cactus := false) -> void:
 	var frame_duration := 1.0 / WALL_DEBRIS_NEAR_VISUAL_FPS
 	for chunk_index in range(14):
 		var angle := randf_range(0.0, TAU)
 		var velocity := Vector2(cos(angle), sin(angle)) * randf_range(0.12, 0.55)
 		var metal := chunk_index % 4 == 0
 		var shapes := ["barrel_plank", "barrel_chip", "barrel_hoop"]
-		var shape: String = shapes[2] if metal else shapes[randi() % 2]
+		var shape: String = "barrel_chip" if cactus else (shapes[2] if metal else shapes[randi() % 2])
 		var sample_uv := Vector2(randf_range(0.20, 0.80), randf_range(0.08, 0.92))
 		var height := randf_range(0.12, BARREL_PROJECTILE_HEIGHT * 0.8)
-		active_wall_debris.append({"id": next_combat_visual_id, "position": position, "display_position": position, "horizontal_velocity": velocity, "height": height, "display_height": height, "visual_step_timer": frame_duration, "visual_frame_duration": frame_duration, "visual_frame": 0, "vertical_velocity": randf_range(0.5, 1.5), "rotation": randf_range(-PI, PI), "angular_velocity": randf_range(-14.0, 14.0), "shape": shape, "barrel_fragment": true, "barrel_hit": true, "barrel_sample_uv": sample_uv, "color_sample_index": randi() % 4, "ground_fade_seconds": BARREL_DEBRIS_GROUND_SECONDS, "remaining_bounces": 1, "timer": 2.0, "wall_edge_key": "", "direction": direction})
-		next_combat_visual_id += 1
-	for card in range(5):
-		var angle := randf_range(0.0, TAU)
-		var velocity := Vector2(cos(angle), sin(angle)) * randf_range(0.04, 0.25)
-		var height := randf_range(-0.42, -0.25)
-		active_wall_impact_smokes.append({"id": next_combat_visual_id, "position": position, "display_position": position, "velocity": velocity, "turbulence": Vector2.ZERO, "height": height, "display_height": height, "vertical_velocity": randf_range(0.1, 0.4), "rotation": 0.0, "display_rotation": 0.0, "angular_velocity": randf_range(-6.0, 6.0), "visual_step_timer": MUZZLE_SMOKE_VISUAL_FRAME_DURATION, "visual_frame": 0, "base_scale": randf_range(1.2, 1.7), "cloud_variant": randi() % MUZZLE_SMOKE_CLOUD_VARIANTS, "color_sample_index": randi() % 4, "opacity": 0.85, "direction": direction, "wall_edge_key": "", "sample_position": impact_position, "barrel_center": position, "barrel_impact_height": impact_height, "barrel_hit": true, "timer": WALL_IMPACT_SMOKE_LIFETIME})
+		active_wall_debris.append({"id": next_combat_visual_id, "position": position, "display_position": position, "horizontal_velocity": velocity, "height": height, "display_height": height, "visual_step_timer": frame_duration, "visual_frame_duration": frame_duration, "visual_frame": 0, "vertical_velocity": randf_range(0.5, 1.5), "rotation": randf_range(-PI, PI), "angular_velocity": randf_range(-14.0, 14.0), "shape": shape, "barrel_fragment": true, "barrel_hit": true, "cactus_hit": cactus, "barrel_sample_uv": sample_uv, "color_sample_index": randi() % 4, "ground_fade_seconds": BARREL_DEBRIS_GROUND_SECONDS, "remaining_bounces": 1, "timer": 2.0, "wall_edge_key": "", "direction": direction})
 		next_combat_visual_id += 1
 
 
@@ -7696,6 +8679,8 @@ func _spawn_barrel_break(position: Vector2, direction: Vector2, impact_position:
 func _dive_roll_invulnerable(state: Dictionary) -> bool:
 	if not bool(state.get("dive_active", false)):
 		return false
+	if _weapon_upgrade(state, "roll_invincible") > 0:
+		return true
 	var elapsed := float(state.get("dive_elapsed", 0.0))
 	var frame := int(elapsed * 12.0)
 	return elapsed >= 0.0 and frame >= 3 and frame <= 9
@@ -7782,19 +8767,19 @@ func _spawn_blood_splatter(world_position: Vector2, direction: Vector2, victim_p
 		next_combat_visual_id += 1                                                               # Give each cached red pixel a stable per-view visual key.
 
 # _nearest_joined_player_distance: Returns the closest active viewer in grid-cell world units for shared effect spawn LOD.
-func _nearest_joined_player_distance(world_position: Vector2) -> float:
+func _nearest_joined_player_distance(world_position: Vector2, living_only := false) -> float:
 	var nearest_distance := INF
 	for player_index in range(player_states.size()):
-		if player_index >= player_joined.size() or not player_joined[player_index]:
+		if player_index >= player_joined.size() or not player_joined[player_index] or (living_only and bool(player_states[player_index].get("is_dying", false))):
 			continue                                                                                  # Unjoined slots have spawn positions but no camera that can benefit from a close-impact effect.
 		nearest_distance = minf(nearest_distance, _player_state_world_position(player_states[player_index]).distance_to(world_position))
 	return nearest_distance
 
 
-# _spawn_impact: Emits only wall-strike debris and a decal at an actual shared-world collision point; player hits retain their existing body reaction without a wall effect.
-func _spawn_impact(world_position: Vector2, direction: Vector2, hit_player_index: int, wall_edge_key := "", impact_height := 0.72, barrel_hit := false, barrel_id := -1) -> void:
+# _spawn_impact: Emits impact debris and a decal for solid surfaces, plus dust for wall strikes.
+func _spawn_impact(world_position: Vector2, direction: Vector2, hit_player_index: int, wall_edge_key := "", impact_height := 0.72, barrel_hit := false, barrel_id := -1, cactus := false, town_shot_height := -1.0) -> void:
 	if hit_player_index >= 0 or (wall_edge_key.is_empty() and not barrel_hit):
-		return                                                                                    # A body strike uses its dedicated hit reaction; only a physical wall dislodges wood splinters and receives a decal.
+		return                                                                                    # Body strikes use their dedicated hit reaction.
 	var barrel_center := world_position
 	if barrel_hit:
 		for barrel in world_barrels:
@@ -7802,6 +8787,7 @@ func _spawn_impact(world_position: Vector2, direction: Vector2, hit_player_index
 				barrel_center = Vector2(barrel["position"])
 				break
 	var away_from_wall := -direction.normalized()                                               # Send debris back into the side from which the bullet arrived.
+	var impact_floor_height := town_shot_height - impact_height * TOWN_PROJECTILE_HEIGHT_SCALE if town_shot_height >= 0.0 and not barrel_hit else -1.0
 	var tangent := Vector2(-away_from_wall.y, away_from_wall.x)                                # Spread square chunks along the struck wall as well as straight back from it.
 	var nearest_player_distance := _nearest_joined_player_distance(world_position)               # Pick one shared particle tier from the closest camera so a near split-screen player never receives a reduced impact.
 	var use_far_debris_lod := nearest_player_distance > WALL_DEBRIS_LOD_DISTANCE_CELLS
@@ -7809,13 +8795,14 @@ func _spawn_impact(world_position: Vector2, direction: Vector2, hit_player_index
 	var debris_bounce_count := randi_range(WALL_DEBRIS_FAR_BOUNCE_COUNT_MIN, WALL_DEBRIS_FAR_BOUNCE_COUNT_MAX) if use_far_debris_lod else randi_range(WALL_DEBRIS_NEAR_BOUNCE_COUNT_MIN, WALL_DEBRIS_NEAR_BOUNCE_COUNT_MAX)
 	var debris_visual_frame_duration := 1.0 / (WALL_DEBRIS_FAR_VISUAL_FPS if use_far_debris_lod else WALL_DEBRIS_NEAR_VISUAL_FPS)
 	var debris_ground_fade_seconds := WALL_DEBRIS_FAR_GROUND_FADE_SECONDS if use_far_debris_lod else WALL_DEBRIS_NEAR_GROUND_FADE_SECONDS
-	for smoke_card_index in range(randi_range(WALL_IMPACT_SMOKE_MIN_CARDS, WALL_IMPACT_SMOKE_MAX_CARDS)):
+	var dust_card_count := 0 if barrel_hit else randi_range(WALL_IMPACT_SMOKE_MIN_CARDS, WALL_IMPACT_SMOKE_MAX_CARDS)
+	for smoke_card_index in range(dust_card_count):
 		var dust_position := world_position + away_from_wall * 0.006                              # Separate the card slightly from the wall face so it never appears buried in the texture.
 		var dust_velocity := away_from_wall * randf_range(0.027, 0.120) + tangent * randf_range(-.4, .4) # Spread the three wall cards 50% farther away and sideways so the burst reads as several material puffs rather than one round cloud.
 		var dust_vertical_velocity := randf_range(-.4, .4)                                   # Fill the third dimension: most cards lift from the impact, while a few drop below it like heavier disturbed material.
-		active_wall_impact_smokes.append({"id": next_combat_visual_id, "position": dust_position, "display_position": dust_position, "velocity": dust_velocity, "turbulence": Vector2(randf_range(-0.018, 0.018), randf_range(-0.018, 0.018)), "height": impact_height - 0.72, "display_height": impact_height - 0.72, "vertical_velocity": dust_vertical_velocity, "rotation": float(randi() % 4) * MUZZLE_SMOKE_ROTATION_INCREMENT, "display_rotation": 0.0, "angular_velocity": randf_range(-6.0, 6.0), "visual_step_timer": MUZZLE_SMOKE_VISUAL_FRAME_DURATION, "visual_frame": 0, "base_scale": randf_range(0.90, 1.35), "cloud_variant": randi() % MUZZLE_SMOKE_CLOUD_VARIANTS, "color_sample_index": randi() % 4, "opacity": randf_range(0.72, 0.95), "direction": direction, "wall_edge_key": wall_edge_key, "sample_position": world_position, "barrel_center": barrel_center, "barrel_impact_height": impact_height, "barrel_hit": barrel_hit, "timer": WALL_IMPACT_SMOKE_LIFETIME})
+		active_wall_impact_smokes.append({"id": next_combat_visual_id, "position": dust_position, "display_position": dust_position, "velocity": dust_velocity, "turbulence": Vector2(randf_range(-0.018, 0.018), randf_range(-0.018, 0.018)), "height": impact_height - 0.72, "display_height": impact_height - 0.72, "vertical_velocity": dust_vertical_velocity, "rotation": float(randi() % 4) * MUZZLE_SMOKE_ROTATION_INCREMENT, "display_rotation": 0.0, "angular_velocity": randf_range(-6.0, 6.0), "visual_step_timer": MUZZLE_SMOKE_VISUAL_FRAME_DURATION, "visual_frame": 0, "base_scale": randf_range(0.90, 1.35), "cloud_variant": randi() % MUZZLE_SMOKE_CLOUD_VARIANTS, "color_sample_index": randi() % 4, "opacity": randf_range(0.72, 0.95), "direction": direction, "impact_floor_height": impact_floor_height, "wall_edge_key": wall_edge_key, "sample_position": world_position, "timer": WALL_IMPACT_SMOKE_LIFETIME})
 		next_combat_visual_id += 1                                                                # Give each wall-dust card a stable cache identity.
-	active_wall_bullet_holes.append({"id": next_combat_visual_id, "position": world_position, "direction": direction, "wall_edge_key": wall_edge_key, "height": impact_height, "barrel_hit": barrel_hit, "barrel_id": barrel_id, "timer": WALL_BULLET_HOLE_DURATION})
+	active_wall_bullet_holes.append({"id": next_combat_visual_id, "position": world_position, "direction": direction, "impact_floor_height": impact_floor_height, "wall_edge_key": wall_edge_key, "height": impact_height, "barrel_hit": barrel_hit, "barrel_id": barrel_id, "timer": WALL_BULLET_HOLE_DURATION})
 	next_combat_visual_id += 1                                                                  # Reserve a stable decal key.
 	for chunk_index in range(debris_count):
 		var lateral_spread := randf_range(-0.72, 0.72)                                             # Let some chunks peel strongly sideways along the wall instead of every splinter following the same path.
@@ -7827,7 +8814,7 @@ func _spawn_impact(world_position: Vector2, direction: Vector2, hit_player_index
 		var shape := String(large_shapes[randi() % large_shapes.size()]) if randf() < large_chance else "dot" # Choose a nearby chunk shape or a single-pixel distant splinter.
 		var color_variation := Color.WHITE if barrel_hit else Color(randf_range(0.88, 1.08), randf_range(0.82, 1.02), randf_range(0.74, 0.96), 1.0) # Add a subtle warm brightness/color variation over the sampled wall texel.
 		var initial_position := world_position + away_from_wall * 0.008                            # Start just off the struck wall so every visible splinter begins on its own side of the impact face.
-		active_wall_debris.append({"id": next_combat_visual_id, "position": initial_position, "display_position": initial_position, "horizontal_velocity": horizontal_velocity, "height": impact_height, "display_height": impact_height, "visual_step_timer": debris_visual_frame_duration, "visual_frame_duration": debris_visual_frame_duration, "visual_frame": 0, "vertical_velocity": randf_range(-0.42, 1.55), "rotation": randf_range(-PI, PI), "angular_velocity": randf_range(-14.0, 14.0), "shape": shape, "color_sample_index": randi() % 4, "color_variation": color_variation, "ground_fade_seconds": debris_ground_fade_seconds, "remaining_bounces": debris_bounce_count, "timer": WALL_DEBRIS_LIFETIME, "wall_edge_key": wall_edge_key, "direction": direction, "sample_position": world_position, "barrel_hit": barrel_hit, "barrel_center": barrel_center, "barrel_impact_height": impact_height})
+		active_wall_debris.append({"id": next_combat_visual_id, "position": initial_position, "display_position": initial_position, "horizontal_velocity": horizontal_velocity, "height": impact_height, "display_height": impact_height, "visual_step_timer": debris_visual_frame_duration, "visual_frame_duration": debris_visual_frame_duration, "visual_frame": 0, "vertical_velocity": randf_range(-0.42, 1.55), "rotation": randf_range(-PI, PI), "angular_velocity": randf_range(-14.0, 14.0), "shape": shape, "color_sample_index": randi() % 4, "color_variation": color_variation, "ground_fade_seconds": debris_ground_fade_seconds, "remaining_bounces": debris_bounce_count, "timer": WALL_DEBRIS_LIFETIME, "impact_floor_height": impact_floor_height, "wall_edge_key": wall_edge_key, "direction": direction, "sample_position": world_position, "barrel_hit": barrel_hit, "cactus_hit": cactus, "barrel_center": barrel_center, "barrel_impact_height": impact_height})
 		next_combat_visual_id += 1                                                                # Give every square particle a stable cache identity in both player views.
 
 
@@ -7839,6 +8826,13 @@ func _impact_layer_for_current_view(wall_edge_key: String, projectile_direction:
 	if not is_instance_valid(renderer) or not renderer.has_method("runtime_wall_impact_layer"):
 		return fallback_layer                                                                     # Keep the normal layer until a renderer is available.
 	return int(renderer.call("runtime_wall_impact_layer", wall_edge_key, projectile_direction)) # Let the renderer accept only the struck front face from this camera.
+
+
+func _impact_has_clear_camera_line(impact: Dictionary, world_position: Vector2, display_height: float) -> bool:
+	var floor_height := float(impact.get("impact_floor_height", -1.0))
+	var world_height := maxf(floor_height + display_height * TOWN_PROJECTILE_HEIGHT_SCALE, 0.0) if floor_height >= 0.0 else -1.0
+	var outside_pickup := impact.has("pickup_pop_color") and not _is_open_cell(Vector2i(world_position.floor()))
+	return _world_point_has_clear_camera_line(world_position, false, outside_pickup, world_height)
 
 
 # _wall_impact_colors_for_current_view: Returns four sampled wood colors from the active wall texture around the real contact point.
@@ -7863,6 +8857,9 @@ func _wall_impact_colors_for_current_view(wall_edge_key: String, world_position:
 # Sample the actual directional barrel image. Impact effects use the projected
 # contact on its sprite; break fragments sample individual points across its surface.
 func _barrel_surface_colors_for_current_view(effect: Dictionary) -> Array[Color]:
+	if effect.get("cactus_hit", false):
+		var style: Resource = SEMANTIC_CACTUS_SCRIPT.DEFAULT_STYLE
+		return [style.skin, style.lit_skin, style.shade_skin, style.rib_highlight]
 	var texture := _barrel_texture_for_current_camera()
 	var texture_id := texture.get_instance_id()
 	var image: Image = barrel_source_images.get(texture_id, null)
@@ -7913,16 +8910,23 @@ func _projectile_owner_has_clear_path_to_player(owner_index: int, target_index: 
 		return false                                                                               # Invalid combat actors can never receive damage.
 	var owner_cell: Vector2i = player_states[owner_index].get("grid_position", Vector2i(-1, -1)) # Use the canonical maze cell, not camera-local art offsets that rotate with each player's view.
 	var target_cell: Vector2i = player_states[target_index].get("grid_position", Vector2i(-1, -1)) # Use the target's matching canonical cell ownership.
-	if not _is_open_cell(owner_cell) or not _is_open_cell(target_cell):                         # Treat invalid cell state as blocked rather than permitting a speculative hit.
+	var owner_outside := not _is_open_cell(owner_cell)
+	var target_outside := not _is_open_cell(target_cell)
+	if (owner_outside and not player_states[owner_index].has("wave_entry")) or (target_outside and not player_states[target_index].has("wave_entry")):
 		if record_debug: _set_projectile_hit_debug("P%s %s -> P%s %s  INVALID CELL  BLOCKED" % [owner_index + 1, owner_cell, target_index + 1, target_cell]) # Expose stale player-state cells directly.
 		return false                                                                               # Keep combat contained by the maze footprint.
 	var owner_world := _player_state_world_position(player_states[owner_index])                # Revalidate along the same real in-cell body path used when the projectile initially found this target.
 	var target_world := _player_state_world_position(player_states[target_index])              # Do not replace a visible corner-to-corner shot with a different cell-centre ray.
 	var glass_height := float(shot.get("storefront_world_height", -1.0))
-	if outdoor_town and glass_height >= 0.0:
+	if bool(shot.get("ricocheted", false)):
+		owner_world = shot["position"]
+		target_world = impact_position
+	elif outdoor_town and glass_height >= 0.0:
 		# The real muzzle ray can clear a window that the body-center ray misses.
 		owner_world = shot.get("spawn_position", shot["position"])
 		target_world = impact_position
+	elif owner_outside or target_outside:
+		glass_height = 0.26
 	var path := target_world - owner_world                                                      # Build the top-down segment joining the two actual collision bodies.
 	var path_distance := path.length()                                                          # Preserve its real world length for the cell-edge trace.
 	if path_distance <= 0.000001:                                                               # Only coincident centers have no finite wall path.
@@ -7942,7 +8946,8 @@ func _set_projectile_hit_debug(message: String) -> void:
 	last_projectile_hit_debug = message                                                         # Keep the latest result available after the shot or impact expires.
 	if debug_combat_hit_label != null:                                                          # Update an already-open F3 panel immediately.
 		debug_combat_hit_label.text = "LAST COMBAT LOS\n" + last_projectile_hit_debug           # Prefix the compact evidence consistently.
-	print("[Combat LOS] " + message)                                                           # Mirror the same evidence to the Godot output panel for screenshot-free capture.
+	if log_combat_los and not _public_build():
+		print("[Combat LOS] " + message)
 
 
 # _projectile_path_grazes_wall: Treats physical wall edges as slightly thick only when confirming a player hit.
@@ -8009,11 +9014,12 @@ func _add_camera_blood_for_damage(player_index: int) -> void:
 		return                                                                                    # Safely ignore an editor-reloaded or released HUD layer.
 	var droplets: Array = combat_camera_blood_droplets[player_index]                           # Preserve existing injuries so additional hits visibly build up the overlay.
 	var health := int(player_states[player_index].get("health", PLAYER_STARTING_HEALTH))
-	var maximum_drops := maxi(PLAYER_STARTING_HEALTH - health, 0) * CAMERA_BLOOD_DROPS_PER_HEALTH
+	var maximum_drops := maxi(_enemy_heart_cap(player_states[player_index]) - health, 0) * CAMERA_BLOOD_DROPS_PER_HEALTH
 	for drop_index in range(mini(CAMERA_BLOOD_DROPS_PER_HEALTH, maxi(maximum_drops - droplets.size(), 0))):
 		var droplet := Sprite2D.new()                                                             # Use a native Sprite2D inside the HUD canvas for a literal close-screen pixel blob.
 		droplet.texture = _camera_blood_blob_texture(randi() % CAMERA_BLOOD_SHAPE_VARIANTS)      # Pick an irregular opaque mark rather than a circle or repeated decal.
 		droplet.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST                                # Preserve its hand-pixel silhouette at the enlarged player-view scale.
+		droplet.use_parent_material = true
 		var edge := randi() % 4
 		if edge < 2:
 			droplet.position = Vector2(randf_range(0.0, VIEWPORT_SIZE.x * 0.16) if edge == 0 else randf_range(VIEWPORT_SIZE.x * 0.84, VIEWPORT_SIZE.x), randf_range(0.0, VIEWPORT_SIZE.y)).round()
@@ -8184,14 +9190,125 @@ func _apply_projectile_hit(player_index: int, shot_direction: Vector2, owner_ind
 		return false
 	if owner_index >= 0 and not _projectile_owner_has_clear_path_to_player(owner_index, player_index, true, shot, impact_position):
 		return false                                                                              # Do not permit health, score, death, or body-blood updates through a movement-blocking edge.
-	var state := player_states[player_index]                                                    # Read the target's current state.
+	var applied := _apply_player_damage(player_index, shot_direction, owner_index)
+	var target := player_states[player_index]
+	if applied and owner_index == 0 and player_index > 0 and bool(shot.get("incendiary", false)) and not bool(target["is_dying"]):
+		if int(target.get("burn_ticks", 0)) == 0:
+			target["burn_tick_timer"] = 1.0
+		target["burn_ticks"] = 2
+		target["burn_direction"] = shot_direction
+	return applied
+
+
+func _update_fire_crackle() -> void:
+	if wave_run_finished:
+		fire_crackle_player.stop()
+		return
+	var nearest_distance := INF
+	var source := Vector2.ZERO
+	for prop in world_barrels:
+		if prop.has("burn"):
+			var distance := _world_sound_distance(prop["position"])
+			if distance < nearest_distance:
+				nearest_distance = distance
+				source = prop["position"]
+	for index in player_states.size():
+		if index >= player_joined.size() or not player_joined[index]:
+			continue
+		var state := player_states[index]
+		if not bool(state.get("is_dying", false)) and int(state.get("burn_ticks", 0)) > 0:
+			var position := _player_state_world_position(state)
+			var distance := _world_sound_distance(position)
+			if distance < nearest_distance:
+				nearest_distance = distance
+				source = position
+	if not is_finite(nearest_distance):
+		if fire_crackle_player.playing:
+			fire_crackle_player.stop()
+		return
+	var info := _world_sound_spatial_info_at(source)
+	if not mobile_sample_audio:
+		_update_world_audio_bus("World Fire", info)
+		fire_crackle_player.bus = "World Fire"
+	fire_crackle_player.volume_db = _distance_sound_volume_db(nearest_distance, FIRE_CRACKLE_VOLUME_DB) - _sound_occlusion_loss(info)
+	if not fire_crackle_player.playing:
+		fire_crackle_player.play()
+
+
+func _advance_prop_fires(delta: float) -> void:
+	var pending_damage: Array[Dictionary] = []
+	for prop in world_barrels:
+		if not prop.has("burn"):
+			continue
+		var fire: Dictionary = prop["burn"]
+		fire["tick"] = float(fire["tick"]) - delta
+		if float(fire["tick"]) <= 0.0:
+			var ticks := 1 + floori(-float(fire["tick"]) / PROP_BURN_TICK_SECONDS)
+			fire["tick"] += ticks * PROP_BURN_TICK_SECONDS
+			pending_damage.append({"prop": prop, "owner": fire["owner"], "direction": fire["direction"], "ticks": ticks})
+			if int(prop["hits"]) + ticks >= BARREL_HIT_POINTS:
+				continue
+		fire["ember"] = float(fire["ember"]) - delta
+		if float(fire["ember"]) <= 0.0:
+			fire["ember"] = BURN_EMBER_INTERVAL
+			_spawn_prop_burn_embers(prop)
+	# Destruction can remove collision proxies as well as the damaged prop.
+	for hit in pending_damage:
+		var prop: Dictionary = hit["prop"]
+		_damage_barrel(int(prop["id"]), hit["direction"], prop["position"], 0.0, int(hit["owner"]), false, false, int(hit["ticks"]))
+
+
+func _spawn_prop_burn_embers(prop: Dictionary) -> void:
+	var height := float(prop.get("projectile_height", BARREL_PROJECTILE_HEIGHT)) * 0.7
+	_spawn_burn_embers(prop["position"], height)
+
+
+func _advance_upgrade_effects(index: int, state: Dictionary, delta: float) -> void:
+	if index == 0 and wave_upgrades.rank("regen") > 0:
+		if int(state["health"]) < _enemy_heart_cap(state):
+			wave_regen_elapsed += delta
+			if wave_regen_elapsed >= 10.0:
+				wave_regen_elapsed -= 10.0
+				_heal_combat_actor(0, 1)
+		else:
+			wave_regen_elapsed = 0.0
+	var ticks := int(state.get("burn_ticks", 0))
+	if ticks <= 0:
+		return
+	state["burn_ember_timer"] = float(state.get("burn_ember_timer", 0.0)) - delta
+	if float(state["burn_ember_timer"]) <= 0.0:
+		state["burn_ember_timer"] = BURN_EMBER_INTERVAL
+		_spawn_burn_embers(_player_state_world_position(state))
+	state["burn_tick_timer"] = float(state["burn_tick_timer"]) - delta
+	while float(state["burn_tick_timer"]) <= 0.0 and ticks > 0 and not bool(state["is_dying"]):
+		ticks -= 1
+		state["burn_ticks"] = ticks
+		state["burn_tick_timer"] += 1.0
+		_apply_player_damage(index, state["burn_direction"], 0, true)
+
+
+func _spawn_burn_embers(origin: Vector2, center_height := 0.475) -> void:
+	for ember in range(3):
+		var offset := Vector2(randf_range(-0.12, 0.12), randf_range(-0.12, 0.12))
+		var height := maxf(0.05, center_height + randf_range(-0.225, 0.225))
+		active_blood_splatters.append({
+			"id": next_combat_visual_id, "position": origin + offset,
+			"display_position": origin + offset, "height": height, "display_height": height,
+			"horizontal_velocity": offset * 0.5, "vertical_velocity": randf_range(0.65, 1.1),
+			"timer": randf_range(0.24, 0.5), "ember": true
+		})
+		next_combat_visual_id += 1
+
+
+func _apply_player_damage(player_index: int, impact_direction: Vector2, owner_index := -1, burn_tick := false, death_cause := "") -> bool:
+	var state := player_states[player_index]
 	if _dive_roll_invulnerable(state):
 		return false
 	if bool(state.get("is_dying", false)):                                                     # Ignore stray simultaneous bullets once this player is already down.
 		return false                                                                              # Keep one death sequence and one countdown per defeat.
 	var target_forward := _view_forward_vector_for_state(state).normalized()                   # Use target facing to choose front/side impact art.
 	var target_right := Vector2(-target_forward.y, target_forward.x).normalized()              # Build target-local right.
-	var incoming := -shot_direction                                                             # The impact direction points from bullet toward target.
+	var incoming := -impact_direction
 	var front_dot := incoming.dot(target_forward)                                               # Positive means the shot arrived from the target's front.
 	var side_dot := incoming.dot(target_right)                                                  # Sign chooses left versus right side.
 	state["hit_reaction"] = "front" if front_dot > absf(side_dot) else ("right" if side_dot > 0.0 else "left") # Pick the requested one-frame reaction pose.
@@ -8200,11 +9317,16 @@ func _apply_projectile_hit(player_index: int, shot_direction: Vector2, owner_ind
 		music_combat_remaining = 8.0
 	if _is_bot_controlled_slot(player_index) and owner_index >= 0 and _is_human_controlled_slot(owner_index):
 		bot_combat_started = true
+	if player_index == 0 and owner_index > 0:
+		_record_wave_stat(&"enemy_hits")
 	state["health"] = maxi(int(state.get("health", PLAYER_MAX_HEALTH)) - 1, 0)                # Remove one hatch.
 	player_states[player_index] = state                                                        # Save the immediate hit result.
 	if _is_bot_controlled_slot(player_index) and int(state["health"]) > 0:
-		_request_bot_bark(player_index, "hit")
-		_notify_bot_wounded(player_index, shot_direction, owner_index)
+		if burn_tick:
+			_play_bot_damage_grunt(player_index)
+		else:
+			_request_bot_bark(player_index, "hit")
+		_notify_bot_wounded(player_index, impact_direction, owner_index)
 
 	if owner_index >= 0 and owner_index < player_states.size() and _is_bot_controlled_slot(owner_index) and _is_human_controlled_slot(player_index) and int(state["health"]) > 0:
 		_request_bot_bark(owner_index, "hit_player")
@@ -8226,24 +9348,34 @@ func _apply_projectile_hit(player_index: int, shot_direction: Vector2, owner_ind
 		if owner_index >= 0 and owner_index < player_states.size() and PLAYER_TEAMS[owner_index] != PLAYER_TEAMS[player_index]:
 			var owner := player_states[owner_index]
 			owner["kills"] = int(owner.get("kills", 0)) + 1
+			if owner_index == 0 and town_waves_enabled:
+				var enemy_stat: StringName = WAVE_ENEMY_COUNTS.get(state["enemy_type"], &"")
+				if enemy_stat != &"":
+					_record_wave_stat(enemy_stat)
+					_record_wave_stat(StringName("voice_" + _bot_voice_actor(player_index)))
+				if wave_upgrades.rank("kill_heal") > 0:
+					_heal_combat_actor(0, 1)
+				if wave_upgrades.rank("kill_reload") > 0 and not bool(owner.get("is_dying", false)):
+					_refill_weapon(owner)
 			player_states[owner_index] = owner
 			if _is_bot_controlled_slot(owner_index) and _is_human_controlled_slot(player_index):
 				_request_bot_bark(owner_index, "kill_player")
 			if not clear_the_map_mode:
 				_maybe_drop_heart_for_kill(player_index)                                                # A kill can leave a rare one-health recovery item at the defeat location.
-		_begin_combat_death(player_index)                                                          # Choose a safe corner now while preserving the fallen body at its old location.
+		_begin_combat_death(player_index, owner_index, death_cause)
 	return true                                                                                 # Let the caller render blood only when this exact call changed the target's health.
 
 
 # _begin_combat_death: Stores a safe respawn destination while leaving the defeated body visible at its old location.
-func _begin_combat_death(player_index: int) -> void:
+func _begin_combat_death(player_index: int, owner_index := -1, death_cause := "") -> void:
 	if (clear_the_map_mode or (outdoor_town and town_waves_enabled)) and player_index > 0:
 		_drop_greenshirt_loot(player_index)
 	else:
 		_drop_coins_for_defeat(player_index)                                                        # Transfer a small random share of this player's score into collectable world coins.
 	_drop_machine_gun_for_defeat(player_index)                                                  # Return an equipped machine gun to this exact defeat point with its remaining rounds.
 	var state := player_states[player_index]                                                    # Preserve this player's visible position until the countdown completes.
-	var respawn := _combat_respawn_destination(player_index)                                   # Select a far corner from the other living player.
+	var ending_wave_run := player_index == 0 and town_waves_enabled
+	var respawn := {} if ending_wave_run else _combat_respawn_destination(player_index)
 	state["is_dying"] = true                                                                   # Freeze input, shooting, and further damage immediately.
 	state["death_ground_sound_played"] = false
 	state["death_phase"] = "fall"                                                            # Start the authored Death frames from first to last.
@@ -8253,11 +9385,24 @@ func _begin_combat_death(player_index: int) -> void:
 	state["character_is_moving"] = false                                                      # Stop normal locomotion before the death pose takes over.
 	state["fire_cooldown"] = 0.0                                                              # Ensure no held trigger survives into the respawn moment.
 	state["reload_phase"] = ""
-	state["pistol_ammo"] = 6
-	for timer_key in ["ammo_single_timer", "ammo_left_timer", "ammo_right_timer", "ammo_dual_finish_timer"]:
-		state[timer_key] = 0.0
+	state["pistol_ammo"] = BASE_PISTOL_CAPACITY
 	state["hit_timer"] = 0.0                                                                  # Let the explicit Death frames replace the one-frame hit reaction.
 	player_states[player_index] = state                                                        # Save the staged sequence.
+	if ending_wave_run:
+		if owner_index > 0 and owner_index < player_states.size():
+			var enemy_type := String(player_states[owner_index].get("enemy_type", ""))
+			var color := String(WAVE_ENEMY_COUNTS.get(enemy_type, "")).capitalize()
+			if not color.is_empty():
+				death_cause = "%s %s" % [color, _bot_voice_actor(owner_index).capitalize()]
+		state["death_cause"] = death_cause
+		wave_run_finished = true
+		_begin_post_kill_scene()
+		for index in range(1, player_states.size()):
+			if not player_states[index].has("wave_entry"):
+				player_states[index]["dive_active"] = false
+		wave_choices.clear()
+		held_keycodes.clear()
+		_sync_wave_overlays()
 	if clear_the_map_mode:
 		if player_index == 0:
 			_finish_clear_map(false)
@@ -8396,7 +9541,11 @@ func _advance_combat_death_state(state: Dictionary, delta: float) -> Dictionary:
 		state["death_respawn_facing"] = fresh_respawn["facing"]
 		state["grid_position"] = state.get("death_respawn_cell", state.get("grid_position", Vector2i.ZERO)) # Move only after the countdown is complete.
 		state["local_floor_position"] = HOME_LOCAL_FLOOR_POSITION                               # Restore the normal in-cell resting point.
-		state["facing"] = int(state.get("death_respawn_facing", 0))                            # Restore the intended inward-facing camera.
+		state["facing"] = int(state.get("death_respawn_facing", 0))
+		if town_waves_enabled:
+			state["continuous_camera_yaw"] = float(state["facing"]) * PI * 0.5
+			state["dive_active"] = false
+			state.erase("dive_buffer_direction")
 		state["turn_45_direction"] = 0                                                          # Clear any old turn interpolation data.
 		state["turn_step"] = 0                                                                   # Clear any old turn interpolation data.
 		state["world_position"] = _world_position_from_state_fields(state["grid_position"], state["local_floor_position"], state) # Teleport the actual capsule with the respawning actor, rather than leaving old collision at the corpse.
@@ -8599,7 +9748,7 @@ func _screen_muzzle_anchor_offset(owner: int, muzzle_hand: StringName, baseline_
 	var character := _character_sprite_for_current_view(owner)
 	if not _character_has_muzzle_anchor(character, muzzle_hand):
 		return Vector2.ZERO
-	var anchor: Variant = _muzzle_anchor_for_animation(character.animation, muzzle_hand)
+	var anchor: Variant = _muzzle_anchor_for_animation(character.animation, muzzle_hand, character)
 	var texture := character.sprite_frames.get_frame_texture(character.animation, character.frame)
 	if texture == null:
 		return Vector2.ZERO
@@ -8610,7 +9759,7 @@ func _screen_muzzle_anchor_offset(owner: int, muzzle_hand: StringName, baseline_
 
 # _character_has_muzzle_anchor: Lets authored sprite data replace, rather than stack with, the old local-barrel correction.
 func _character_has_muzzle_anchor(character: AnimatedSprite2D, muzzle_hand: StringName) -> bool:
-	return character != null and character.sprite_frames != null and _muzzle_anchor_for_animation(character.animation, muzzle_hand) is Vector2i
+	return character != null and character.sprite_frames != null and _muzzle_anchor_for_animation(character.animation, muzzle_hand, character) is Vector2i
 
 
 # _actor_sprite_for_world_player: Returns the per-actor authored sprite source
@@ -8641,7 +9790,7 @@ func _sync_actor_sprite_view(player_index: int) -> AnimatedSprite2D:
 		return sprite
 	var animation := _best_opponent_animation_for(run_direction, aim_direction, sprite.sprite_frames) if moving else _idle_animation_for(aim_direction, sprite.sprite_frames)
 	if bool(state.get("character_is_crouching", false)) and sprite.sprite_frames.has_animation(&"CrouchWalkN"):
-		animation = _crouch_walk_animation_for(run_direction, aim_direction, moving, sprite.sprite_frames, int(state.get("machine_gun_ammo", 0)) > 0)
+		animation = _crouch_walk_animation_for(run_direction, aim_direction, moving, sprite.sprite_frames, _uses_dual_pistols(state))
 	if animation != &"" and (sprite.animation != animation or not sprite.is_playing()):
 		sprite.play(animation)
 	return sprite
@@ -8656,7 +9805,7 @@ func _world_muzzle_anchor(owner: int, body_position: Vector2, direction: Vector2
 	if not _character_has_muzzle_anchor(sprite, muzzle_hand):
 		return {"position": body_position, "height": 0.72}
 	var texture := sprite.sprite_frames.get_frame_texture(sprite.animation, sprite.frame)
-	var anchor: Vector2i = _muzzle_anchor_for_animation(sprite.animation, muzzle_hand)
+	var anchor: Vector2i = _muzzle_anchor_for_animation(sprite.animation, muzzle_hand, sprite)
 	if texture == null:
 		return {"position": body_position, "height": 0.72}
 	var lateral_fraction := (float(anchor.x) + 0.5 - texture.get_width() * 0.5) / maxf(float(texture.get_width()), 1.0)
@@ -8670,21 +9819,26 @@ func _world_muzzle_anchor(owner: int, body_position: Vector2, direction: Vector2
 # _muzzle_anchor_for_animation: Normal moving clips use names such as RunN_AimW.
 # Their weapon direction is the Aim suffix, so a matching idle anchor remains a
 # useful authored fallback until that individual run clip gets its own anchor.
-func _muzzle_anchor_for_animation(animation_name: StringName, muzzle_hand: StringName) -> Variant:
-	var direct: Variant = MUZZLE_ANCHORS.get_anchor(animation_name, muzzle_hand)
+func _muzzle_anchor_for_animation(animation_name: StringName, muzzle_hand: StringName, character: AnimatedSprite2D = null) -> Variant:
+	var library: MuzzleAnchorLibrary = MUZZLE_ANCHORS
+	if character != null and bool(character.get_meta("uses_synty_cowboy", false)):
+		var variant := String(character.get_meta("synty_variant", "regular"))
+		library = GREEN_MUZZLE_ANCHORS if variant == "green" else STRONG_MUZZLE_ANCHORS if variant == "strong" else SYNTY_MUZZLE_ANCHORS
+	var frame_index := character.frame if character != null else -1
+	var direct: Variant = library.get_anchor(animation_name, muzzle_hand, frame_index)
 	if direct is Vector2i:
 		return direct
 	var animation_text := String(animation_name)
 	if animation_text.begins_with("CrouchIdle"):
-		return MUZZLE_ANCHORS.get_anchor(StringName("CrouchWalk" + animation_text.trim_prefix("CrouchIdle")), muzzle_hand)
+		return library.get_anchor(StringName("CrouchWalk" + animation_text.trim_prefix("CrouchIdle")), muzzle_hand)
 	if animation_text.begins_with("CrouchWalkRight"):
-		return MUZZLE_ANCHORS.get_anchor(StringName("CrouchWalk" + animation_text.trim_prefix("CrouchWalkRight")), muzzle_hand)
+		return library.get_anchor(StringName("CrouchWalk" + animation_text.trim_prefix("CrouchWalkRight")), muzzle_hand)
 	if animation_text.begins_with("CrouchWalkLeft"):
-		return MUZZLE_ANCHORS.get_anchor(StringName("CrouchWalk" + animation_text.trim_prefix("CrouchWalkLeft")), muzzle_hand)
+		return library.get_anchor(StringName("CrouchWalk" + animation_text.trim_prefix("CrouchWalkLeft")), muzzle_hand)
 	var aim_marker := animation_text.rfind("_Aim")
 	if aim_marker >= 0:
 		var aim_direction := animation_text.substr(aim_marker + 4)
-		return MUZZLE_ANCHORS.get_anchor(StringName("Idle" + aim_direction), muzzle_hand)
+		return library.get_anchor(StringName("Idle" + aim_direction), muzzle_hand)
 	return null
 
 
@@ -8861,6 +10015,28 @@ func _runtime_world_sprite_texel_stride(world_view_depth: float) -> float:
 
 
 # _apply_runtime_world_sprite_style: Gives a world-projected sprite its own GPU material, with no object distance darkening.
+# Switch only when the enemy archetype changes; all variants share animation names.
+func _set_enemy_visual_variant(sprite: Node2D, enemy_type: String) -> void:
+	if not sprite is AnimatedSprite2D or not bool(sprite.get_meta("uses_synty_cowboy", false)):
+		return
+	var character := sprite as AnimatedSprite2D
+	var desired := "green" if enemy_type == "weak" else "strong" if enemy_type == "strong" else "regular"
+	if String(character.get_meta("synty_variant", "")) == desired:
+		return
+	var animation := character.animation
+	var frame := character.frame
+	var progress := character.frame_progress
+	var playing := character.is_playing()
+	character.sprite_frames = GREEN_ENEMY_FRAMES if desired == "green" else STRONG_ENEMY_FRAMES if desired == "strong" else load(TEAM_TWO_FRAMES) as SpriteFrames
+	character.set_meta("synty_variant", desired)
+	if character.sprite_frames.has_animation(animation):
+		if playing:
+			character.play(animation)
+		else:
+			character.animation = animation
+		character.set_frame_and_progress(mini(frame, character.sprite_frames.get_frame_count(animation) - 1), progress)
+
+
 func _apply_runtime_world_sprite_style(sprite: Node2D, sprite_scale: float, team_index := 0, world_view_depth := 0.0, use_texel_lod := true, apply_green_costume_remap := false) -> void:
 	if sprite == null:
 		return
@@ -8872,12 +10048,17 @@ func _apply_runtime_world_sprite_style(sprite: Node2D, sprite_scale: float, team
 		material.shader = expected_shader
 		sprite.material = material
 	sprite.self_modulate = Color.WHITE                                                        # Preserve every authored PNG color before the optional green-costume remap.
-	material.set_shader_parameter("texel_stride", _runtime_world_sprite_texel_stride(world_view_depth) if use_texel_lod else 1.0) # Keep authored coin LOD textures exact while other world sprites retain shader sampling reduction.
+	# The shared viewport rasterizes character PNGs directly; avoid a second fractional source grid.
+	material.set_shader_parameter("texel_stride", _runtime_world_sprite_texel_stride(world_view_depth) if use_texel_lod and not sprite is AnimatedSprite2D else 1.0)
 	material.set_shader_parameter("apply_green_costume_remap", apply_green_costume_remap and resolved_team_index == 1)
 	if resolved_team_index == 1:
 		var enemy_type := String(player_states[team_index].get("enemy_type", "weak")) if team_index >= 0 and team_index < player_states.size() else "weak"
+		_set_enemy_visual_variant(sprite, enemy_type)
+		var authored_green := enemy_type == "weak"
+		material.set_shader_parameter("costume_encoded_luma", not authored_green)
+		material.set_shader_parameter("apply_green_costume_remap", apply_green_costume_remap and not authored_green)
 		var hue := Color(1.0, 0.95, 0.03) if enemy_type == "clever" else Color(0.82, 0.15, 0.12) if enemy_type == "strong" else Color(0.15, 0.80, 0.28)
-		material.set_shader_parameter("costume_luma_boost", 5.0 if enemy_type == "clever" else 1.0)
+		material.set_shader_parameter("costume_luma_boost", 1.5 if enemy_type == "clever" else 1.0)
 		material.set_shader_parameter("costume_hue", hue) # Restrict the value-preserving green remap to Team 2 player fabric; gameplay pickups retain authored color.
 	sprite.position = sprite.position.round()                                                   # Keep every world sprite registered on the 160x120 logical pixel grid.
 
@@ -9032,13 +10213,20 @@ func _update_combat_view() -> void:
 		_render_storefront_grass(used)
 	var coin_frame_index := _coin_animation_frame_index()                                      # Keep every coin on the same authored spin frame while allowing each depth to choose its own authored silhouette.
 	for coin in world_coins:                                                                    # Draw every remaining shared coin through the same camera projection as players and bullets.
+		if not _town_drop_visible(coin):
+			continue
 		var coin_position: Vector2 = coin.get("position", Vector2.ZERO)                         # Read the shared Vector2 directly instead of reconstructing it from a Variant.
 		_render_world_pickup("coin_%d" % int(coin.get("id", -1)), null, coin_position, used, 0.16, 1, true, coin_frame_index, false, 0, float(coin.get("loot_height", 0.0)), "coin") # Use each coin's exact authored LOD frame instead of shader-derived pixel grouping.
 	var heart_frame_index := _heart_animation_frame_index()                                    # Keep every heart on the same authored pulse frame while allowing each depth to choose its own silhouette.
 	for heart in world_hearts:
+		if not _town_drop_visible(heart):
+			continue
 		var heart_position: Vector2 = heart.get("position", Vector2.ZERO)
-		_render_world_pickup("heart_%d" % int(heart.get("id", -1)), null, heart_position, used, 0.18, 1, false, 0, true, heart_frame_index, float(heart.get("loot_height", 0.0)), "heart") # Use each heart's exact authored LOD pulse frame only in the world pickup view.
+		var full_health := bool(heart.get("full_health", false))
+		_render_world_pickup("heart_%d" % int(heart.get("id", -1)), FULL_HEALTH_ICON if full_health else null, heart_position, used, 0.18, 1.0, false, 0, not full_health, heart_frame_index, float(heart.get("loot_height", 0.0)), "heart")
 	for gun in world_barrel_guns:
+		if not _town_drop_visible(gun):
+			continue
 		_render_world_pickup("barrel_gun_%d" % int(gun["id"]), _gun_animation_texture(), Vector2(gun["position"]), used, 0.10, 1, false, 0, false, 0, float(gun.get("loot_height", 0.0)), "gun")
 	if not machine_gun_pickup.is_empty():                                                       # Draw the contested rapid-fire pickup only while it remains unclaimed.
 		var gun_position: Vector2 = machine_gun_pickup.get("position", Vector2.ZERO)            # Read the shared Vector2 directly instead of reconstructing it from a Variant.
@@ -9131,12 +10319,12 @@ func _update_combat_view() -> void:
 		var cached_launch: Variant = projectile_launch_render_cache.get(launch_cache_key, {})       # Retain the original player PNG placement even while the actor moves through the near field.
 		var projectile_height := float(shot.get("height", 0.72))
 		if glass_height >= 0.0:
-			projectile_height = (glass_height - town_walk_height(world_position)) / 0.36
+			projectile_height = (glass_height - town_walk_height(world_position)) / TOWN_PROJECTILE_HEIGHT_SCALE
 		var head_screen_position := Vector2(float(head_projection["screen_x"]), float(head_projection["feet_y"]) - float(head_projection.get("continuous_actor_height", head_projection.get("actor_height", 0.0))) * projectile_height).round() # Project the one shared physical position directly in this camera.
 		var shot_direction: Vector2 = shot.get("direction", Vector2.ZERO)
 		var probe_position := world_position - shot_direction * 0.04
 		var probe_projection := _opponent_projection_from_current_camera(probe_position, true, true)
-		var probe_height := (glass_height - town_walk_height(probe_position)) / 0.36 if glass_height >= 0.0 else projectile_height
+		var probe_height := (glass_height - town_walk_height(probe_position)) / TOWN_PROJECTILE_HEIGHT_SCALE if glass_height >= 0.0 else projectile_height
 		var raw_tail_screen_direction := (_projectile_screen_position_continuous(probe_projection, probe_height) - _projectile_screen_position_continuous(head_projection, projectile_height)).normalized()
 		var projected_height := float(head_projection.get("continuous_actor_height", head_projection.get("actor_height", 0.0))) # Use the same continuous perspective scale that governs world-body apparent size.
 		var tail_length_pixels := clampi(roundi(projected_height / PROJECTILE_TRACER_LENGTH_HEIGHT_DIVISOR), 1, PROJECTILE_TRACER_MAX_LENGTH_PIXELS) # Keep a distant vector to one tail pixel, then lengthen only its aliased screen-space extent as it approaches.
@@ -9163,13 +10351,12 @@ func _update_combat_view() -> void:
 		if reuse_impact_smoke_sample and not bool(cached_impact_smoke_render.get("visible", false)):
 			continue                                                                                   # Preserve the existing stepped occlusion checks for hidden cards.
 		var impact_smoke_world_position: Vector2 = smoke.get("display_position", smoke.get("position", Vector2.ZERO)) # Render the held pixel-animation position rather than sub-frame drift.
-		if not reuse_impact_smoke_sample and (not _world_actor_overlaps_current_camera_fan(impact_smoke_world_position, 0.08) or not _world_point_has_clear_camera_line(impact_smoke_world_position)):
+		var smoke_display_height := float(smoke.get("display_height", smoke.get("height", 0.0)))
+		if not reuse_impact_smoke_sample and (not _world_actor_overlaps_current_camera_fan(impact_smoke_world_position, 0.08) or not _impact_has_clear_camera_line(smoke, impact_smoke_world_position, smoke_display_height + 0.72)):
 			wall_impact_smoke_render_cache[impact_smoke_render_cache_key] = {"visual_frame": impact_smoke_visual_frame, "visible": false}
 			continue                                                                                   # Keep the impact cloud hidden behind real intervening wall geometry.
 		var impact_smoke_projection := _opponent_projection_from_current_camera(impact_smoke_world_position, true, true) # Project the held world sample with the live camera, including near the wall.
 		var impact_smoke_layer := _impact_layer_for_current_view(String(smoke.get("wall_edge_key", "")), Vector2(smoke.get("direction", Vector2.ZERO)), int(impact_smoke_projection.get("z_index", 0)) + 3) # Reject the wall back face and keep the cloud near its contact layer.
-		if bool(smoke.get("barrel_hit", false)):
-			impact_smoke_layer = _world_actor_draw_layer(impact_smoke_world_position) + 3
 		if impact_smoke_layer < 0:
 			if not reuse_impact_smoke_sample:
 				wall_impact_smoke_render_cache[impact_smoke_render_cache_key] = {"visual_frame": impact_smoke_visual_frame, "visible": false}
@@ -9177,7 +10364,7 @@ func _update_combat_view() -> void:
 		var impact_smoke_sprite := _combat_sprite(impact_smoke_key)                                # Cache each procedural impact card independently from muzzle smoke and square particles.
 		if not reuse_impact_smoke_sample:
 			impact_smoke_sprite.texture = _muzzle_smoke_cloud_texture(int(smoke.get("cloud_variant", 0)))
-			var wall_colors := _barrel_surface_colors_for_current_view(smoke) if bool(smoke.get("barrel_hit", false)) else _wall_impact_colors_for_current_view(String(smoke.get("wall_edge_key", "")), Vector2(smoke.get("sample_position", impact_smoke_world_position)))
+			var wall_colors := _wall_impact_colors_for_current_view(String(smoke.get("wall_edge_key", "")), Vector2(smoke.get("sample_position", impact_smoke_world_position)))
 			var dust_color: Color = wall_colors[posmod(int(smoke.get("color_sample_index", 0)), wall_colors.size())]
 			var remaining_fraction := clampf(float(smoke.get("timer", 0.0)) / WALL_IMPACT_SMOKE_LIFETIME, 0.0, 1.0)
 			dust_color.a = minf(float(smoke.get("opacity", 0.84)), remaining_fraction / 0.70)
@@ -9195,7 +10382,7 @@ func _update_combat_view() -> void:
 			impact_smoke_sprite.rotation = float(smoke.get("display_rotation", 0.0))
 		var impact_smoke_height := float(impact_smoke_projection.get("continuous_actor_height", impact_smoke_projection.get("actor_height", 0.0))) # Read continuous perspective scale so the cloud does not snap at the local-cell boundary.
 		var impact_smoke_anchor := _projectile_screen_position(impact_smoke_projection)            # Start from the actual wall-contact projection rather than a floor-space approximation.
-		impact_smoke_sprite.position = (impact_smoke_anchor - Vector2(0.0, impact_smoke_height * float(smoke.get("display_height", smoke.get("height", 0.0))))).round() # Project each card's independent upward/downward burst relative to the real bullet contact.
+		impact_smoke_sprite.position = (impact_smoke_anchor - Vector2(0.0, impact_smoke_height * smoke_display_height)).round() # Project each card's independent upward/downward burst relative to the real bullet contact.
 		impact_smoke_sprite.scale = Vector2.ONE * float(smoke.get("base_scale", 1.12)) * clampf(impact_smoke_height / 42.0, 0.30, 1.0) # Make the three-card burst large enough to read as a violent material poof at distance.
 		impact_smoke_sprite.z_index = impact_smoke_layer                                           # Draw over the struck face but beneath the later square debris motion.
 		impact_smoke_sprite.visible = true                                                         # Reveal this frame of the short impact cloud.
@@ -9205,7 +10392,8 @@ func _update_combat_view() -> void:
 	combat_vfx_render_profile["wall_dust_us"] = Time.get_ticks_usec() - wall_dust_started_us
 	for hole in active_wall_bullet_holes:                                                       # Render the retained one-pixel black mark directly on the struck wall face.
 		var hole_world_position: Vector2 = hole.get("position", Vector2.ZERO)                    # Read the exact collision point saved when the projectile hit the wall.
-		if not _world_actor_overlaps_current_camera_fan(hole_world_position, 0.06) or not _world_point_has_clear_camera_line(hole_world_position):
+		var hole_height := float(hole.get("height", 0.72))
+		if not _world_actor_overlaps_current_camera_fan(hole_world_position, 0.06) or not _impact_has_clear_camera_line(hole, hole_world_position, hole_height):
 			continue                                                                                   # Never leak the decal through a wall that occludes the real physical contact point.
 		var hole_projection := _opponent_projection_from_current_camera(hole_world_position, true, true) # Use the raw world-effect projection so the decal stays registered to its wall while this camera passes through the actor-only protected near zone.
 		if float(hole_projection.get("view_depth", INF)) > WALL_BULLET_HOLE_MAX_VIEW_DEPTH:
@@ -9219,7 +10407,6 @@ func _update_combat_view() -> void:
 		hole_sprite.texture = _projectile_pixel_texture()                                          # Use the same generated neutral texel; no decal image asset is required.
 		hole_sprite.material = null                                                                # Keep the decal a literal opaque black square.
 		hole_sprite.self_modulate = Color.BLACK                                                    # Mark the impact point as the requested one-pixel bullet hole.
-		var hole_height := float(hole.get("height", 0.72))
 		var hole_projected_height := float(hole_projection.get("continuous_actor_height", hole_projection.get("actor_height", 0.0)))
 		hole_sprite.position = Vector2(float(hole_projection["screen_x"]), float(hole_projection["feet_y"]) - hole_projected_height * hole_height).round()
 		hole_sprite.scale = Vector2.ONE                                                           # Keep the decal exactly one logical pixel.
@@ -9241,7 +10428,9 @@ func _update_combat_view() -> void:
 		var blood_height_scale := float(blood_projection.get("continuous_actor_height", blood_projection.get("actor_height", 0.0))) # Use the same continuous perspective scale as all other raised world effects.
 		blood_sprite.texture = _projectile_pixel_texture()                                       # Draw a true one-pixel source; blood uses no splinter, cloud, or texture asset.
 		blood_sprite.material = null                                                              # Preserve the requested literal red color without shader palette adjustments.
-		blood_sprite.self_modulate = Color(0.82, 0.015, 0.015, clampf(float(blood.get("timer", 0.0)) / 0.32, 0.0, 1.0)) # Keep blood solid red until its final short fade from the contacted surface.
+		var tint := Color("#ffdc39") if bool(blood.get("ember", false)) else Color(0.82, 0.015, 0.015)
+		tint.a = clampf(float(blood.get("timer", 0.0)) / 0.32, 0.0, 1.0)
+		blood_sprite.self_modulate = tint
 		blood_sprite.position = Vector2(float(blood_projection["screen_x"]), float(blood_projection["feet_y"]) - blood_height_scale * float(blood.get("display_height", blood.get("height", 0.0)))).round() # Keep airborne blood raised and floor-stuck blood exactly on the projected ground.
 		blood_sprite.scale = Vector2.ONE                                                         # Enforce the requested single-pixel particle size at every stage.
 		blood_sprite.rotation = 0.0                                                              # A one-pixel blood drop needs no rotation or splinter-like shape treatment.
@@ -9268,18 +10457,22 @@ func _update_combat_view() -> void:
 		if debris_layer < 0:
 			wall_debris_render_cache[debris_render_cache_key] = {"visual_frame": debris_visual_frame, "visible": false} # Avoid repeating projection/face testing for this hidden particle until its next visual sample.
 			continue                                                                                   # This camera is behind the struck wall face.
-		if not _world_actor_overlaps_current_camera_fan(debris_world_position, 0.08) or not _world_point_has_clear_camera_line(debris_world_position):
+		var debris_display_height := float(debris.get("display_height", 0.0))
+		if not _world_actor_overlaps_current_camera_fan(debris_world_position, 0.08) or not _impact_has_clear_camera_line(debris, debris_world_position, debris_display_height):
 			wall_debris_render_cache[debris_render_cache_key] = {"visual_frame": debris_visual_frame, "visible": false} # Hold the occluded/off-camera result for the same visibly stepped interval.
 			continue                                                                                   # Keep chunks behind a real intervening wall hidden from this camera.
 		var debris_sprite := _combat_sprite(debris_key)                                            # Cache the image-free square particle by its shared ID.
 		var debris_shape := String(debris.get("shape", "dot"))                                   # Read the near-impact procedural splinter silhouette chosen at spawn.
 		if not bool(debris.get("barrel_fragment", false)) and float(debris_projection.get("view_depth", INF)) > WALL_DEBRIS_LARGE_MAX_VIEW_DEPTH:
 			debris_shape = "dot"                                                                     # Keep all distant splinters to one pixel beyond three grid cells.
-		var small_barrel_hit := bool(debris.get("barrel_hit", false)) and not bool(debris.get("barrel_fragment", false))
+		var small_barrel_hit := bool(debris.get("barrel_hit", false)) and not bool(debris.get("barrel_fragment", false)) \
+			and not bool(debris.get("cactus_hit", false))
 		debris_sprite.texture = _barrel_small_splinter_texture(debris_shape) if small_barrel_hit else _wall_debris_shape_texture(debris_shape)                           # Draw a generated dot, domino, block, or L mask with no authored texture asset.
 		debris_sprite.material = null                                                              # Preserve the sampled wall color exactly.
 		var wood_color := Color.WHITE
-		if debris.get("glass_fragment", false):
+		if debris.has("pickup_pop_color"):
+			wood_color = debris["pickup_pop_color"]
+		elif debris.get("glass_fragment", false):
 			wood_color = Color("#d8edee") if (debris_id + debris_visual_frame) % 3 == 0 else Color("#91aeb1")
 		elif not small_barrel_hit:
 			var debris_color_cache_key := "%d:%d" % [active_player_index, int(debris.get("id", -1))]
@@ -9313,7 +10506,7 @@ func _update_combat_view() -> void:
 			sprite.position = player_sprite.position                                                  # Reuse their visible feet registration.
 			sprite.scale = player_sprite.scale                                                        # Reuse their body scale.
 			sprite.material = null                                                                  # Hit frames are cached independently; clear any prior palette before assigning their owner's shader.
-			_apply_runtime_world_sprite_style(sprite, sprite.scale.x, player_index, 0.0, true, true) # Give the hit body the same selective green costume remap as its owner.
+			_apply_runtime_world_sprite_style(sprite, sprite.scale.x, player_index, 0.0, false, true) # Give the hit body the same selective green costume remap as its owner.
 			sprite.z_index = player_sprite.z_index + 3                                               # Keep reaction above nearby environment art.
 			player_sprite.visible = false                                                            # Prevent the previous run/idle frame from overlapping the hit pose.
 		else:
@@ -9325,7 +10518,7 @@ func _update_combat_view() -> void:
 			sprite.position = Vector2(float(projection["screen_x"]), _sprite_center_y_for_feet(opponent_sprite, float(projection["feet_y"]), scale_value)) # Match their existing body anchor.
 			sprite.scale = Vector2.ONE * scale_value                                                  # Match normal opponent body scale.
 			sprite.material = null                                                                  # Hit frames are cached independently; clear any prior palette before assigning their owner's shader.
-			_apply_runtime_world_sprite_style(sprite, sprite.scale.x, player_index, float(projection.get("view_depth", 0.0)), true, true) # Match the hit body to its owning team's selective costume treatment.
+			_apply_runtime_world_sprite_style(sprite, sprite.scale.x, player_index, float(projection.get("view_depth", 0.0)), false, true) # Match the hit body to its owning team's selective costume treatment.
 			sprite.z_index = int(projection["z_index"]) + 3                                        # Keep hit art readable.
 			var view: Dictionary = player_views[active_player_index] if active_player_index >= 0 and active_player_index < player_views.size() else {}
 			var opponents: Dictionary = view.get("opponent_sprites", {})
@@ -9392,11 +10585,6 @@ func _update_combat_view() -> void:
 	_hide_unused_combat_sprites(used)                                                          # Hide stale bullets, impacts, and hit art.
 	_hide_unused_barrel_lod_labels(barrel_lod_labels_used)
 	_hide_unused_muzzle_anchor_debug_sprites(muzzle_debug_used)                                # Hide only expired diagnostic pixels; regular combat cleanup never touches the overlay.
-
-
-# _coin_hud_texture: Returns the fixed full-detail Blender coin requested for the compact score icon.
-func _coin_hud_texture() -> Texture2D:
-	return COIN_HUD_TEXTURE                                                                     # Keep the HUD independent from the depth-selected world coin LOD assets.
 
 
 # _coin_animation_frame_index: Resolves one shared frame index from the canonical near-coin resource.
@@ -9525,12 +10713,37 @@ func _render_storefront_grass(used: Dictionary) -> void:
 			var offset := Vector2(x, rear) - front_left
 			clumps.append(Vector4(offset.x, offset.y, 0.78, 0.92))
 			floor_rects.append(building.floor_bounds())
+	if generated_town != null:
+		for patch in generated_town.grass_clumps:
+			var offset := Vector2(patch.x, patch.y) - front_left
+			clumps.append(Vector4(offset.x, offset.y, patch.z, patch.w))
+			floor_rects.append(Rect2())
 	if storefront_grass_layout != clumps:
 		storefront_grass_layout = clumps
 		_build_storefront_grass_blades()
 	var eye_height: float = renderer.VIRTUAL_CAMERA_HEIGHT
 	var projection_center: Vector2 = renderer._project_view_point(Vector2(0.0, 1.0), eye_height)
 	var visible_roots: Array[Vector2] = []
+	var prop_bounds: Array[Rect2] = []
+	for prop in world_barrels:
+		if prop.get("dining_navigation_proxy", false):
+			continue
+		var half_extents := Vector2(prop.get("half_extents",
+			Vector2.ONE * float(prop.get("collision_radius", BARREL_COLLISION_RADIUS))))
+		# Leave room for the longest blade to lean without entering the prop.
+		var position: Vector2 = prop["position"]
+		prop_bounds.append(Rect2(position - half_extents, half_extents * 2.0).grow(0.04))
+	var player_view := player_views[active_player_index]
+	var grass_signature: Array = []
+	var grass_used := {}
+	if _public_build():
+		var camera_origin := _runtime_camera_origin_for_visibility()
+		var cutaway: Dictionary = renderer.get_camera_cutaway_debug_data(camera_origin)
+		grass_signature = [renderer.last_signature, camera_origin, _view_forward_vector(),
+			projection_center, cutaway.get("blocked_keys", {}), prop_bounds, clumps]
+		if player_view.get("grass_signature", []) == grass_signature:
+			used.merge(player_view["grass_used"])
+			return
 	for index in storefront_grass_layout.size():
 		var cluster := storefront_grass_layout[index]
 		var floor := floor_rects[index]
@@ -9540,13 +10753,17 @@ func _render_storefront_grass(used: Dictionary) -> void:
 		var view: Dictionary = renderer.runtime_project_world_effect_point_for_current_pose(center)
 		if not view.get("visible", false):
 			continue
-		if not _world_actor_overlaps_current_camera_fan(center, STOREFRONT_GRASS_SPREAD.y * 0.65 * cluster.z):
+		var margin := maxf(STOREFRONT_GRASS_SPREAD.y * 0.65 * cluster.z * float(view["corridor_width"]), 1.0)
+		if float(view["screen_x"]) < -margin or float(view["screen_x"]) > VIEWPORT_SIZE.x + margin:
 			continue
 		var half_size := (STOREFRONT_GRASS_SPREAD * 0.5 + Vector2.ONE * 0.035) * cluster.z
 		var footprint := {"shape": OcclusionFootprintShape.RECTANGLE, "position": center, "half_width": half_size.x, "half_depth": half_size.y}
+		footprint["see_through_town_fence"] = not Rect2(0.0, 0.0, MAP_WIDTH, MAP_HEIGHT).has_point(center)
 		if not _world_footprint_has_visible_camera_span(footprint):
 			continue
 
+		var clump_bounds := Rect2(center - half_size, half_size * 2.0)
+		var nearby_props := prop_bounds.filter(func(bounds: Rect2) -> bool: return bounds.intersects(clump_bounds))
 		var origin: Vector2 = view["camera_origin"]
 		var forward: Vector2 = view["forward"]
 		var right: Vector2 = view["right"]
@@ -9573,7 +10790,8 @@ func _render_storefront_grass(used: Dictionary) -> void:
 			var blade := blades[blade_index]
 			var offset := Vector2(blade.x, blade.y)
 			var root := center + offset
-			if all_town_floors.any(func(rect: Rect2) -> bool: return rect.has_point(root)):
+			if all_town_floors.any(func(rect: Rect2) -> bool: return rect.has_point(root)) \
+					or nearby_props.any(func(rect: Rect2) -> bool: return rect.has_point(root)):
 				continue
 			var lean := Vector2.from_angle(blade.w) * blade.z * 0.30
 			var root_local: Vector2 = renderer._to_view(root, origin, forward, right)
@@ -9642,6 +10860,10 @@ func _render_storefront_grass(used: Dictionary) -> void:
 		sprite.z_index = _world_footprint_draw_layer(footprint)
 		sprite.visible = true
 		used[key] = true
+		grass_used[key] = true
+	if not grass_signature.is_empty():
+		player_view["grass_signature"] = grass_signature
+		player_view["grass_used"] = grass_used
 
 
 func _build_storefront_grass_blades() -> void:
@@ -9679,6 +10901,7 @@ func _render_world_pickup(key: String, texture: Texture2D, world_position: Vecto
 	var footprint := _world_item_footprint(footprint_kind, world_position)
 	if generated_town != null:
 		footprint["see_through_porch_rail"] = true
+		footprint["see_through_town_fence"] = not _is_open_cell(Vector2i(world_position.floor()))
 	if not _world_footprint_has_visible_camera_span(footprint):
 		return                                                                                    # A completely covered visual circle cannot leak through a nearer opaque wall.
 	# Collectibles are fixed points in the map, not protected near-cell bodies.
@@ -9857,8 +11080,12 @@ func _register_semantic_gameplay_prop(footprint: Dictionary) -> void:
 	var is_barrel := key.begins_with("barrel_")
 	var width := float(footprint["side_length"])
 	var depth := float(footprint.get("depth", width))
-	var prop := {"id": next_combat_visual_id, "position": footprint["position"], "hits": 0, "footprint_key": key, "vault_height": footprint["height"], "projectile_height": float(footprint.get("projectile_height", float(footprint["height"]) / 0.36))}
-	if footprint.get("town_cover", false):
+	var prop := {"id": next_combat_visual_id, "position": footprint["position"], "hits": 0, "footprint_key": key, "vault_height": footprint["height"], "projectile_height": float(footprint.get("projectile_height", float(footprint["height"]) / TOWN_PROJECTILE_HEIGHT_SCALE))}
+	if footprint.has("projectile_height_world"):
+		var floor_height := town_walk_height(footprint["position"])
+		prop["projectile_bottom_world"] = floor_height
+		prop["projectile_top_world"] = floor_height + float(footprint["projectile_height_world"])
+	elif footprint.get("town_cover", false):
 		prop["projectile_top_world"] = town_walk_height(footprint["position"]) + float(footprint["height"])
 	if is_barrel:
 		prop["projectile_radius"] = width * 0.6
@@ -9943,6 +11170,11 @@ func _semantic_lod_floor_outline(key: String) -> Node2D:
 		if semantic_lod_outline_creation_disabled:
 			return null
 		var outline_script: Script = _load_legacy_prop_script(SEMANTIC_AUTHORED_VECTOR_BARREL_SCRIPT) if key.begins_with("barrel_authored_vector_source") else (SEMANTIC_VECTOR_WORLD_BARREL_SCRIPT if key.begins_with("barrel_vector_world_prototype") else (SEMANTIC_STOOL_SCRIPT if key.begins_with("chair_semantic_stool") or key.begins_with("chair_semantic_bench") or key.begins_with("chair_semantic_table") else (_load_legacy_prop_script(SEMANTIC_IMPORTED_CHAIR_EDGES_SCRIPT) if key.begins_with("chair_semantic_edges") else (_load_legacy_prop_script(SEMANTIC_IMPORTED_CHAIR_SCRIPT) if key.begins_with("chair_semantic_imported") else (SEMANTIC_GPU_CAGE_CRATE_SCRIPT if key.begins_with("crate_gpu_") else (SEMANTIC_GPU_LATTICE_BARREL_SCRIPT if key.begins_with("barrel_gpu_lattice_instanced") else (_load_legacy_prop_script(SEMANTIC_MESHINSTANCE2D_BARREL_SCRIPT) if key.begins_with("barrel_meshinstance2d_3d_source") else (SEMANTIC_PROJECTED_CANVAS_BARREL_SCRIPT if key.begins_with("barrel_projected_canvas") else (SEMANTIC_GPU_BARREL_SCRIPT if key.begins_with("barrel_ground_gpu_ray_experiment") else (SEMANTIC_LOD_CYLINDER_SCRIPT if key == "semantic_cylinder_test" else _load_legacy_prop_script(SEMANTIC_LOD_FLOOR_OUTLINE_SCRIPT)))))))))))
+		var high_back_bench := key.begins_with(HIGH_BACK_BENCH_PREFIX)
+		if high_back_bench:
+			outline_script = SEMANTIC_BENCH_SCRIPT
+		elif key.begins_with(CACTUS_PREFIX):
+			outline_script = SEMANTIC_CACTUS_SCRIPT
 		if outline_script == null:
 			return null # Legacy-only gallery props are unavailable in public builds.
 		if not outline_script.can_instantiate():
@@ -9963,6 +11195,10 @@ func _semantic_lod_floor_outline(key: String) -> Node2D:
 		node.name = "SemanticBenchNear" if key.begins_with("chair_semantic_stool") else ("SemanticBenchOpposite" if key.begins_with("chair_semantic_bench") else ("SemanticTable" if key.begins_with("chair_semantic_table") else ("SemanticImportedChairEdges" if key.begins_with("chair_semantic_edges") else ("SemanticImportedChair" if key.begins_with("chair_semantic_imported") else ("CrateGpuFragmentRaster" if key.begins_with("crate_gpu_fragment_raster") else ("CrateGpuCage" if key.begins_with("crate_gpu_cage") else "SemanticLodFloorOutline_%s" % key))))))
 		if key.begins_with("chair_semantic_table"):
 			node.set("style_path", "res://resources/semantic_table_style.tres")
+		if high_back_bench:
+			node.name = "SemanticHighBackBench"
+		elif outline_script == SEMANTIC_CACTUS_SCRIPT:
+			node.name = "SemanticCactus"
 		if outdoor_town:
 			if outline_script == SEMANTIC_GPU_CAGE_CRATE_SCRIPT or outline_script == SEMANTIC_GPU_LATTICE_BARREL_SCRIPT:
 				node.set("use_town_lighting", true)
@@ -10195,7 +11431,7 @@ func _migrate_live_room_barrels_to_gpu_cage() -> void:
 		if not bool(footprint.get("typical_spawn", false)) or bool(footprint.get("dining_set_spawn", false)) or bool(footprint.get("flat_faces", false)) or String(footprint.get("id", "")).begins_with("crate_"):
 			continue
 		var old_id := String(footprint.get("id", ""))
-		if old_id.begins_with("barrel_gpu_lattice_instanced_"):
+		if old_id.begins_with("barrel_gpu_lattice_instanced_") or old_id.begins_with(CACTUS_PREFIX):
 			continue
 		# Update an already-running normal match after a script reload.  Gallery
 		# fixtures are excluded above, so only ordinary gameplay barrels change.
@@ -10213,6 +11449,47 @@ func _migrate_live_room_barrels_to_gpu_cage() -> void:
 		if old_outline is Node and is_instance_valid(old_outline):
 			old_outline.queue_free()
 		semantic_lod_floor_outline_nodes.erase(node_key)
+
+
+func _render_semantic_cactus(key: String, center: Vector2, bounds: Vector2, yaw: float) -> void:
+	var outline := _semantic_lod_floor_outline(key)
+	if outline == null:
+		return
+	var footprint := {"shape": OcclusionFootprintShape.RECTANGLE, "position": center,
+		"half_width": bounds.x, "half_depth": bounds.y, "see_through_town_fence": true}
+	var renderer: Node = coordinate_renderers[active_player_index] if active_player_index >= 0 and active_player_index < coordinate_renderers.size() else null
+	outline.visible = is_instance_valid(renderer) and _world_actor_overlaps_current_camera_fan(center, bounds.length()) \
+		and _world_footprint_has_visible_camera_span(footprint)
+	if not outline.visible:
+		return
+	outline.z_index = _world_footprint_draw_layer(footprint)
+	var forward := _view_forward_vector().normalized()
+	var right := _view_right_vector().normalized()
+	var origin: Vector2 = renderer.call("_runtime_camera_origin", forward, right)
+	var depth := maxf((center - origin).dot(forward), 0.0)
+	var haze: float = renderer.town_outdoor_depth(origin, center, depth)
+	var depth_from_player := (center - _current_player_world_position()).dot(forward)
+	outline.call("set_cactus", center, origin, forward, right, _semantic_legacy_projection_offset(renderer),
+		town_walk_height(center), haze, depth_from_player, yaw,
+		_cactus_camera_cutaway(renderer, center, origin, forward, right, yaw))
+
+
+func _cactus_camera_cutaway(renderer: Node, center: Vector2, origin: Vector2, forward: Vector2, right: Vector2, yaw: float) -> Vector4:
+	var cutaway: Dictionary = renderer.get_camera_cutaway_debug_data(origin)
+	if cutaway.is_empty():
+		return Vector4.ZERO
+	var local_right := right.rotated(-yaw).abs()
+	var span := right * local_right.dot(SEMANTIC_CACTUS_SCRIPT.HALF_BOUNDS)
+	if renderer._segment_contact_points_in_cutaway_fan(
+		center - span, center + span, origin, cutaway["fan_left"], cutaway["fan_right"]
+	).is_empty():
+		return Vector4.ZERO
+	var player_offset := Vector2(cutaway["player_world"]) - origin
+	var player_depth := player_offset.dot(forward)
+	var pixels_per_unit: float = renderer.FOCAL_LENGTH / player_depth
+	# Feather over the prop's scale so its outer arms can keep their shape.
+	var core_width := float(cutaway["detection_half_width"]) * pixels_per_unit
+	return Vector4(player_offset.dot(right) * pixels_per_unit, player_depth, core_width, 20.0)
 
 
 # _render_live_semantic_floor_footprints: Projects every physical footprint
@@ -10236,6 +11513,9 @@ func _render_live_semantic_floor_footprints() -> void:
 		var center: Vector2 = footprint.get("position", Vector2.ZERO)
 		var half_side := float(footprint.get("side_length", 0.0)) * 0.5
 		var half_depth := float(footprint.get("depth", half_side * 2.0)) * 0.5
+		if key.begins_with(CACTUS_PREFIX):
+			_render_semantic_cactus(key, center, Vector2(half_side, half_depth), float(footprint.get("yaw", 0.0)))
+			continue
 		if key.begins_with("barrel_ground_gpu_ray_experiment") and (not _world_actor_overlaps_current_camera_fan(center, maxf(half_side, half_depth)) or not _world_footprint_has_visible_camera_span(_world_item_footprint("barrel", center))):
 			_set_semantic_gpu_barrel_screen_active(key, false)
 			continue
@@ -10249,7 +11529,7 @@ func _render_live_semantic_floor_footprints() -> void:
 				continue
 			crate_outline.set("authoring_lod_stage", int(footprint.get("authoring_lod_stage", -1)))
 			crate_outline.set("line_raster_backend", 1 if key.begins_with("crate_gpu_fragment_raster") else 0)
-			var crate_footprint := {"shape": OcclusionFootprintShape.RECTANGLE, "position": center, "half_width": half_side, "half_depth": half_depth}
+			var crate_footprint := {"shape": OcclusionFootprintShape.RECTANGLE, "kind": "crate", "position": center, "half_width": half_side, "half_depth": half_depth}
 			var crate_visible := _world_actor_overlaps_current_camera_fan(center, maxf(half_side, half_depth)) and _world_footprint_has_visible_camera_span(crate_footprint)
 			crate_outline.visible = crate_visible
 			if crate_visible:
@@ -10294,7 +11574,7 @@ func _render_live_semantic_floor_footprints() -> void:
 					var lattice_projection_offset := _semantic_legacy_projection_offset(lattice_renderer)
 					var barrel_haze: float = lattice_renderer.town_outdoor_depth(lattice_camera_origin, center, maxf((center - lattice_camera_origin).dot(lattice_forward), 0.0)) if outdoor_town else 0.0
 					lattice_outline.set("town_haze_depth", barrel_haze)
-					lattice_outline.call("set_barrel", center, half_side, float(footprint.get("height", 0.0)), lattice_camera_origin, lattice_forward, lattice_right, lattice_projection_offset)
+					lattice_outline.call("set_barrel", center, half_side, float(footprint.get("height", 0.0)), lattice_camera_origin, lattice_forward, lattice_right, lattice_projection_offset, town_walk_height(center))
 			continue
 		if bool(footprint.get("cylinder", false)):
 			_render_semantic_cylinder(key, center, half_side, float(footprint.get("height", 0.0)))
@@ -10318,7 +11598,13 @@ func _render_live_semantic_floor_footprints() -> void:
 					stool_renderer = get_node_or_null("CoordinateFrameRuntimeRenderer")
 				var stool_offset := _semantic_legacy_projection_offset(stool_renderer)
 				var stool_origin: Vector2 = stool_renderer.call("_runtime_camera_origin", stool_forward, stool_right) if stool_renderer != null and stool_renderer.has_method("_runtime_camera_origin") else _runtime_camera_origin_for_visibility()
-				outline.call("set_stool", center, stool_origin, stool_forward, stool_right, stool_offset, town_walk_height(center))
+				var floor_height := town_walk_height(center)
+				if key.begins_with(HIGH_BACK_BENCH_PREFIX):
+					var distance := maxf((center - stool_origin).dot(stool_forward), 0.0)
+					var haze: float = stool_renderer.town_outdoor_depth(stool_origin, center, distance) if stool_renderer != null else distance
+					outline.call("set_bench", center, footprint["outward"], stool_origin, stool_forward, stool_right, stool_offset, floor_height, haze, footprint["scale"])
+				else:
+					outline.call("set_stool", center, stool_origin, stool_forward, stool_right, stool_offset, floor_height)
 				outline.visible = true
 			continue
 		var world_corners := [
@@ -10807,8 +12093,9 @@ func _world_footprint_has_visible_camera_span(footprint: Dictionary) -> bool:
 # offscreen edges, through the renderer's existing cutaway-aware ray check.
 func _footprint_cone_has_clear_interval(footprint: Dictionary, origin: Vector2, direction: Vector2, supports: Array) -> bool:
 	var see_through_rail := bool(footprint.get("see_through_porch_rail", false))
+	var see_through_fence := bool(footprint.get("see_through_town_fence", false))
 	var center_distance := _footprint_ray_entry(footprint, origin, direction)
-	if center_distance >= 0.0 and _world_point_has_clear_camera_line(origin + direction * center_distance, see_through_rail):
+	if center_distance >= 0.0 and _world_point_has_clear_camera_line(origin + direction * center_distance, see_through_rail, see_through_fence):
 		return true
 	var angles: Array[float] = []
 	for point in supports:
@@ -10837,7 +12124,7 @@ func _footprint_cone_has_clear_interval(footprint: Dictionary, origin: Vector2, 
 			continue
 		var ray := direction.rotated((angles[index] + angles[index + 1]) * 0.5)
 		var distance := _footprint_ray_entry(footprint, origin, ray)
-		if distance >= 0.0 and _world_point_has_clear_camera_line(origin + ray * distance, see_through_rail):
+		if distance >= 0.0 and _world_point_has_clear_camera_line(origin + ray * distance, see_through_rail, see_through_fence):
 			return true
 	return false
 
@@ -11086,7 +12373,8 @@ func _texture_sequence_from_state(value: Variant) -> Array[Texture2D]:          
 
 
 func _movement_speed_multiplier(is_crouching: bool) -> float:
-	return maxf(crouch_move_speed_multiplier, 0.05) if is_crouching else 1.0
+	var crouch := maxf(crouch_move_speed_multiplier, 0.05) if is_crouching else 1.0
+	return crouch * (1.0 + 0.12 * wave_upgrades.rank("speed")) if active_player_index == 0 else crouch
 
 
 # Integrate the speed curve so displacement is independent of frame time.
@@ -11158,9 +12446,9 @@ func _bot_dive_cover_goal(player_index: int, brain: Dictionary) -> Vector2:
 	return goal
 
 
-func _plan_dive_vault(origin: Vector2, direction: Vector2, remaining_distance: float) -> Dictionary:
+func _plan_dive_vault(origin: Vector2, direction: Vector2, remaining_distance: float, include_props := true) -> Dictionary:
 	var travel := direction * remaining_distance
-	var first_prop := _barrel_sweep_hit(origin, travel)
+	var first_prop := _barrel_sweep_hit(origin, travel) if include_props else {}
 	var vault := _dive_town_edge_vault(origin, direction, remaining_distance) if outdoor_town else {}
 	var clear_distance := float(vault.get("clear_distance", 0.0))
 	var lift := float(vault.get("lift", 0.0))
@@ -11269,13 +12557,18 @@ func _advance_dive_roll(player_index: int, delta: float, bound: bool) -> bool:
 	state["dive_cooldown"] = maxf(0.0, float(state.get("dive_cooldown", 0.0)) - delta)
 	var bot := _is_bot_controlled_slot(player_index)
 	var pressed := false
+	var touch_roll := false
 	var direction := Vector2.ZERO
 	var brain: Dictionary = bot_brains.get(player_index, {})
+	var fence_roll := bot and bool(brain.get("fence_roll", false))
 	if bot:
 		var mode := String(brain.get("tactical_mode", ""))
 		var reaction := String(brain.get("reaction_kind", ""))
 		var reason := mode if mode in ["evade", "reload_cover", "approach_cover", "wall_approach"] else reaction if reaction == "retreat" else ""
-		if not reason.is_empty() and reason != String(state.get("dive_bot_reason", "")):
+		if fence_roll:
+			pressed = not bool(state.get("dive_active", false)) and float(state["dive_cooldown"]) <= 0.0
+			direction = state["wave_entry"]["inward"]
+		elif not reason.is_empty() and reason != String(state.get("dive_bot_reason", "")):
 			var goal := _bot_dive_cover_goal(player_index, brain)
 			if goal.is_finite() and randf() < 0.4:
 				pressed = true
@@ -11287,8 +12580,15 @@ func _advance_dive_roll(player_index: int, delta: float, bound: bool) -> bool:
 		pressed = (player_index == 0 and _is_key_down(KEY_SPACE)) or (joy >= 0 and Input.is_joy_button_pressed(joy, JOY_BUTTON_A))
 		if bound:
 			var local := _read_movement()
+			if player_index == 0 and mobile_controls != null:
+				var swipe_direction: Vector2 = mobile_controls.roll_direction
+				touch_roll = mobile_controls.take_roll()
+				if touch_roll and swipe_direction != Vector2.ZERO:
+					local = swipe_direction
 			direction = _view_right_vector() * local.x - _view_forward_vector() * local.y
-	var newly_pressed := pressed and not bool(state.get("dive_was_pressed", false))
+			if touch_roll and direction.length_squared() <= 0.04:
+				direction = _view_forward_vector()
+	var newly_pressed := touch_roll or (pressed and not bool(state.get("dive_was_pressed", false)))
 	state["dive_was_pressed"] = pressed
 	var was_rolling := bool(state.get("dive_active", false))
 	var elapsed_before_input := float(state.get("dive_elapsed", 0.0))
@@ -11319,8 +12619,22 @@ func _advance_dive_roll(player_index: int, delta: float, bound: bool) -> bool:
 		state["dive_direction"] = direction.normalized()
 		state["dive_elapsed"] = 0.0
 		state.erase("dive_vault")
+		if fence_roll:
+			var entry: Dictionary = state["wave_entry"]
+			var takeoff := _player_state_world_position(state)
+			state["dive_cover_goal"] = entry["landing"]
+			state["dive_vault"] = {"edge": entry["edge"], "origin": takeoff,
+				"crossing": entry["crossing"],
+				"clear_distance": takeoff.distance_to(entry["landing"]) - 0.04, "lift": 0.23}
 		state["dive_active"] = true
 		state["dive_cooldown"] = 1.8 if bot else 0.0
+		if _weapon_upgrade(state, "roll_reload") > 0 and not _has_infinite_ammo(state):
+			var dual_wield := _uses_dual_pistols(state)
+			var ammo := int(state["machine_gun_ammo"]) if dual_wield else int(state["pistol_ammo"])
+			var capacity := _dual_pistol_capacity(state) if dual_wield else _pistol_capacity(state)
+			if ammo < capacity or not String(state["reload_phase"]).is_empty():
+				_refill_weapon(state)
+				_record_wave_stat(&"reloads")
 	if not bool(state.get("dive_active", false)):
 		return false
 	var elapsed := float(state.get("dive_elapsed", 0.0))
@@ -11329,21 +12643,29 @@ func _advance_dive_roll(player_index: int, delta: float, bound: bool) -> bool:
 		return false
 	if bound and not bot and continuous_third_person_camera:
 		_update_continuous_camera_yaw(delta)
-	var duration := minf(delta, 13.0 / 12.0 - elapsed)
+	# Invulnerability and pose selection use the same authored frame clock.
+	var elapsed_step := delta * (1.25 if _weapon_upgrade(state, "roll_speed") > 0 else 1.0)
+	if _weapon_upgrade(state, "roll_recovery") > 0:
+		var time_before_recovery := maxf(10.0 / 12.0 - elapsed, 0.0)
+		elapsed_step += 2.0 * maxf(elapsed_step - time_before_recovery, 0.0)
+	var duration := minf(elapsed_step, 13.0 / 12.0 - elapsed)
 	var origin := _player_state_world_position(state)
-	var distance := _dive_roll_distance_at_time(elapsed + duration) - _dive_roll_distance_at_time(elapsed)
+	var range_scale := 1.25 if _weapon_upgrade(state, "roll_distance") > 0 else 1.0
+	var distance := (_dive_roll_distance_at_time(elapsed + duration) - _dive_roll_distance_at_time(elapsed)) * range_scale
 	if bot and state.has("dive_cover_goal"):
 		distance = minf(distance, origin.distance_to(Vector2(state["dive_cover_goal"])))
 	var roll_direction: Vector2 = state["dive_direction"]
+	var breaks_props := _weapon_upgrade(state, "roll_break") > 0
 	var vault: Dictionary = state.get("dive_vault", {})
 	if not bot and vault.is_empty() and elapsed < 0.42:
-		vault = _plan_dive_vault(origin, roll_direction, _dive_roll_distance_at_time(13.0 / 12.0) - _dive_roll_distance_at_time(elapsed))
+		var remaining_distance := (_dive_roll_distance_at_time(13.0 / 12.0) - _dive_roll_distance_at_time(elapsed)) * range_scale
+		vault = _plan_dive_vault(origin, roll_direction, remaining_distance, not breaks_props)
 		if not vault.is_empty():
 			state["dive_vault"] = vault
 	var crossing := vault
 	if not vault.is_empty() and (origin - Vector2(vault["origin"])).dot(roll_direction) >= float(vault["clear_distance"]):
 		crossing = {}
-	var moved := _move_world_with_wall_slide(origin, roll_direction * distance, "east", "west", "south", "north", true, crossing)
+	var moved := _move_world_with_wall_slide(origin, roll_direction * distance, "east", "west", "south", "north", true, crossing, [], player_index if breaks_props else -1)
 	if vault.has("window_id") and (moved - Vector2(vault["origin"])).dot(roll_direction) >= float(vault["impact_distance"]):
 		var window_id: String = vault["window_id"]
 		if window_id.is_empty():
@@ -11351,7 +12673,7 @@ func _advance_dive_roll(player_index: int, delta: float, bound: bool) -> bool:
 		_break_town_window(window_id, vault["crossing"], roll_direction, 0.33)
 	if bot:
 		moved = _bot_limit_actor_overlap(player_index, origin, moved)
-	state["dive_elapsed"] = elapsed + delta
+	state["dive_elapsed"] = elapsed + duration
 	state["world_position"] = moved
 	state["grid_position"] = Vector2i(floori(moved.x), floori(moved.y))
 	if elapsed < 2.0 / 12.0 and elapsed + duration >= 2.0 / 12.0:
@@ -11533,7 +12855,9 @@ func _process_bot_world_context(delta: float) -> void:
 	# Human movement converts its local half-tile controls through
 	# LOCAL_TILE_WORLD_HALF_EXTENT. Match that world speed exactly; the old bot
 	# path omitted the factor and made greenshirts run twice as fast as Bart.
-	var moved := _move_world_with_wall_slide(origin, desired * LOCAL_TILE_WORLD_HALF_EXTENT * MOVE_UNITS_PER_SECOND * _movement_speed_multiplier(character_is_crouching) * delta, "east", "west", "south", "north", outdoor_town)
+	# The approach crosses off-map cells. Only the dive may cross the fence itself.
+	var approach := {"outside_approach": true} if player_states[active_player_index].has("wave_entry") else {}
+	var moved := _move_world_with_wall_slide(origin, desired * LOCAL_TILE_WORLD_HALF_EXTENT * MOVE_UNITS_PER_SECOND * _movement_speed_multiplier(character_is_crouching) * delta, "east", "west", "south", "north", outdoor_town, approach)
 	moved = _bot_limit_actor_overlap(active_player_index, origin, moved)
 	var actual_delta := moved - origin
 	if actual_delta.length_squared() > 0.00000001:
@@ -11581,7 +12905,8 @@ func _process_virtual_bot_world_context(player_index: int, delta: float) -> void
 		player_states[player_index] = state
 		_sync_actor_sprite_view(player_index)
 		return
-	var moved := _move_world_with_wall_slide(origin, desired.normalized() * LOCAL_TILE_WORLD_HALF_EXTENT * MOVE_UNITS_PER_SECOND * _movement_speed_multiplier(bool(state["character_is_crouching"])) * delta, "east", "west", "south", "north", outdoor_town)
+	var approach := {"outside_approach": true} if state.has("wave_entry") else {}
+	var moved := _move_world_with_wall_slide(origin, desired.normalized() * LOCAL_TILE_WORLD_HALF_EXTENT * MOVE_UNITS_PER_SECOND * _movement_speed_multiplier(bool(state["character_is_crouching"])) * delta, "east", "west", "south", "north", outdoor_town, approach)
 	moved = _bot_limit_actor_overlap(player_index, origin, moved)
 	var actual_delta := moved - origin
 	state["character_is_moving"] = actual_delta.length_squared() > 0.00000001
@@ -11627,14 +12952,39 @@ func _process_continuous_third_person_input(delta: float) -> void:
 		world_run_dir = _direction_string_for_world_vector((right * movement.x - forward * movement.y).normalized())
 		_play_best_animation(true)
 		var world_delta := (right * movement.x - forward * movement.y) * LOCAL_TILE_WORLD_HALF_EXTENT * MOVE_UNITS_PER_SECOND * _movement_speed_multiplier(character_is_crouching) * delta
-		var moved := _move_world_with_wall_slide(player_world_position, world_delta, "right", "left", "back", "front", true) # Resolve one continuous input vector, preserving its tangent instead of repeatedly correcting an ordered X/Y pair at a wall.
-		_set_player_world_position_for_current_view(moved)
+		_move_running_player(world_delta)
 	else:
 		character_is_moving = false
 		run_animation_reversed = false
 		world_run_dir = world_aim_dir
 		_play_idle_animation()
 
+
+
+func _move_running_player(world_delta: Vector2) -> void:
+	var origin := player_world_position
+	var cactus_hits: Array[Dictionary] = []
+	var moved := _move_world_with_wall_slide(origin, world_delta, "right", "left", "back", "front", true, {}, cactus_hits)
+	_set_player_world_position_for_current_view(moved)
+	if active_player_index < 0 or active_player_index >= player_states.size():
+		return
+	var state := player_states[active_player_index]
+	var contacts: Dictionary = state.get("cactus_contacts", {})
+	# Keep contact latched across the tiny separations made by the slide solver.
+	var release_distance := PLAYER_CAPSULE_RADIUS + SEMANTIC_CACTUS_SCRIPT.TRUNK_COLLISION_RADIUS + 0.006
+	for key in contacts.keys():
+		if origin.distance_squared_to(contacts[key]) > release_distance * release_distance:
+			contacts.erase(key)
+	for cactus in cactus_hits:
+		var key: String = cactus["footprint_key"]
+		if contacts.has(key):
+			continue
+		var center: Vector2 = cactus["position"]
+		if _apply_player_damage(active_player_index, (origin - center).normalized(), -1, false, "a cactus"):
+			contacts[key] = center
+		break
+	if not contacts.is_empty() or state.has("cactus_contacts"):
+		state["cactus_contacts"] = contacts
 
 
 # _render_bound_player_context: Redraws the currently bound player's wall view, self sprite, opponent sprite, and map.
@@ -11744,7 +13094,10 @@ func _render_all_player_views() -> void:                                        
 		if player_index >= player_joined.size() or not player_joined[player_index]:
 			continue # Unjoined slots show a join overlay; their world views need no redraw.
 		_bind_player_context(player_index)                                                       # Bind that player's view and state.
-		_play_best_animation(false)                                                               # Put the player in the idle animation after a full redraw.
+		if bool(player_states[player_index].get("is_dying", false)):
+			_play_combat_death_animation(player_sprite, player_states[player_index])
+		else:
+			_play_best_animation(false)
 		_render_bound_player_context()                                                           # Redraw that player's view and map.
 		_save_player_context(player_index)                                                       # Store any renderer-updated debug ids.
 	_bind_player_context(0)                                                                    # Leave player one bound after the all-player redraw.
@@ -11780,19 +13133,26 @@ func _update_scoreboard_shop_input() -> void:
 		var heart_pressed := (joypad_id >= 0 and Input.is_joy_button_pressed(joypad_id, JOY_BUTTON_LEFT_SHOULDER)) or pending_shop_heart.has(event_device)
 		var gun_pressed := (joypad_id >= 0 and Input.is_joy_button_pressed(joypad_id, JOY_BUTTON_RIGHT_SHOULDER)) or pending_shop_gun.has(event_device)
 		if player_index == 0:
-			heart_pressed = heart_pressed or (mobile_controls != null and mobile_controls.pressed("heart")) or _is_key_down(KEY_Q if (_public_build() or outdoor_town) else KEY_1)                                  # Give the primary keyboard player a practical shop fallback while holding Tab.
-			gun_pressed = gun_pressed or (mobile_controls != null and mobile_controls.pressed("gun")) or _is_key_down(KEY_E if (_public_build() or outdoor_town) else KEY_2)
+			var mobile_heart: bool = mobile_controls != null and mobile_controls.take_purchase("heart")
+			var mobile_gun: bool = mobile_controls != null and mobile_controls.take_purchase("gun")
+			heart_pressed = heart_pressed or mobile_heart or _is_key_down(KEY_Q if (_public_build() or outdoor_town) else KEY_1)
+			gun_pressed = gun_pressed or mobile_gun or _is_key_down(KEY_E if (_public_build() or outdoor_town) else KEY_2)
+		if player_index == 0 and wave_choice_blocks_shop:
+			wave_choice_blocks_shop = heart_pressed or gun_pressed
+			was_shop_heart_pressed[0] = heart_pressed
+			was_shop_gun_pressed[0] = gun_pressed
+			continue
 		if player_index < player_joined.size() and player_joined[player_index] and not bool(player_states[player_index].get("is_dying", false)) and not combat_round_complete:
 			var state := player_states[player_index]
 			var coins := int(state.get("coins", 0))
-			if heart_pressed and not was_shop_heart_pressed[player_index] and coins >= 5 and int(state.get("health", 0)) < _enemy_heart_cap(state):
-				state["coins"] = coins - 5
+			if heart_pressed and not was_shop_heart_pressed[player_index] and coins >= HEART_PRICE and int(state.get("health", 0)) < _enemy_heart_cap(state):
+				state["coins"] = coins - HEART_PRICE
 				state["health"] = mini(_enemy_heart_cap(state), int(state.get("health", 0)) + 1)
 				player_states[player_index] = state
 				_clear_camera_blood_for_heart(player_index)                                             # Treat a purchased heart as the same one-health recovery, removing one matching set of close-screen blood drops.
 				_play_pickup_sound(heart_pickup_player, player_index)                                 # Reuse the health cue for a successful controller heart purchase.
-			elif gun_pressed and not was_shop_gun_pressed[player_index] and coins >= 10 and _can_use_dual_pistols(state):
-				state["coins"] = coins - 10
+			elif gun_pressed and not was_shop_gun_pressed[player_index] and coins >= GUN_PRICE and _can_use_dual_pistols(state):
+				state["coins"] = coins - GUN_PRICE
 				state["machine_gun_ammo"] = DUAL_WIELD_AMMO
 				player_states[player_index] = state
 				_play_pickup_sound(machine_gun_pickup_player, player_index)                           # Reuse the weapon cue for a successful controller gun purchase.
@@ -11925,6 +13285,13 @@ func _process_pending_reload_barks() -> void:
 			break
 
 
+func _start_storefront_door_close(door: String, world: Vector2) -> void:
+	if storefront_closing_doors.has(door):
+		return
+	storefront_closing_doors[door] = true
+	_play_world_one_shot(DOOR_CLOSE_STREAM, world, -8.0)
+
+
 func _advance_storefront_doors(delta: float) -> void:
 	for door in storefront_open_doors.keys():
 		var swing := float(storefront_open_doors[door])
@@ -11937,7 +13304,7 @@ func _advance_storefront_doors(delta: float) -> void:
 					doorway_clear = false
 					break
 			if doorway_clear:
-				storefront_closing_doors[door] = true
+				_start_storefront_door_close(door, doorway)
 		var target := 0.0 if storefront_closing_doors.has(door) else signf(swing)
 		var next := move_toward(swing, target, delta / 0.20)
 		if next == swing:
@@ -11950,8 +13317,37 @@ func _advance_storefront_doors(delta: float) -> void:
 		physical_wall_edges_cache_dirty = true
 
 
+func _set_match_paused(paused: bool) -> void:
+	match_paused = paused
+	if mobile_controls != null:
+		mobile_controls.clear_gameplay_input()
+	elif _public_build() or outdoor_town:
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE if paused else Input.MOUSE_MODE_CAPTURED
+	if options_overlay != null:
+		options_overlay.visible = paused
+	if outdoor_town:
+		_sync_wave_overlays()
+	if paused and is_instance_valid(map_display_button):
+		var wave_check := options_overlay.get_node_or_null("PauseBroadside/TownWavesCheck") as CheckBox
+		if is_instance_valid(wave_check):
+			wave_check.grab_focus()
+		else:
+			map_display_button.grab_focus()
+
+
+func _return_to_public_title() -> void:
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	get_tree().change_scene_to_file("res://public_title.tscn")
+
+
 func _process(delta: float) -> void:                                                        # Declare this function.
-	if outdoor_town and not match_paused:
+	if wave_run_finished:
+		fire_crackle_player.stop()
+		active_projectiles.clear()
+		_layout_viewport()
+		_advance_town_waves(delta)
+		return
+	if outdoor_town and not match_paused and wave_choices.is_empty():
 		_advance_storefront_doors(delta)
 	_advance_world_sound_occlusion(delta)
 	if mobile_sample_audio:
@@ -11964,25 +13360,17 @@ func _process(delta: float) -> void:                                            
 	_process_pending_tactical_barks()
 	_process_pending_bark_reply()
 	_layout_viewport()                                                                         # Call a helper function as part of the current controller step.
-	var options_pressed: bool = _is_key_down(KEY_ESCAPE) or (mobile_controls != null and mobile_controls.pressed("pause"))
-	for device_id in Input.get_connected_joypads():
-		options_pressed = options_pressed or Input.is_joy_button_pressed(device_id, JOY_BUTTON_BACK)
-	if options_pressed and not was_options_pressed:
-		match_paused = not match_paused
-		if (_public_build() or outdoor_town) and mobile_controls == null:
-			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE if match_paused else Input.MOUSE_MODE_CAPTURED
-		if options_overlay != null:
-			options_overlay.visible = match_paused
-		if match_paused and is_instance_valid(map_display_button):
-			var wave_check := options_overlay.get_node_or_null("PauseBroadside/TownWavesCheck") as CheckBox if outdoor_town else null
-			if is_instance_valid(wave_check):
-				wave_check.grab_focus()
-			else:
-				map_display_button.grab_focus()
+	var touch_pause: bool = mobile_controls != null and mobile_controls.take_pause()
+	var options_pressed: bool = _is_key_down(KEY_ESCAPE)
+	if not _public_build():
+		for device_id in Input.get_connected_joypads():
+			options_pressed = options_pressed or Input.is_joy_button_pressed(device_id, JOY_BUTTON_BACK)
+	if (touch_pause or public_pause_pending or (options_pressed and not was_options_pressed)) and (mobile_controls == null or not mobile_controls.editing_bindings):
+		_set_match_paused(not match_paused)
+	public_pause_pending = false
 	was_options_pressed = options_pressed
 	if _public_build() and match_paused and (_is_key_down(KEY_M) or (mobile_controls != null and mobile_controls.pressed("menu"))):
-		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-		get_tree().change_scene_to_file("res://public_title.tscn")
+		_return_to_public_title()
 		return
 	# Scoreboard is informational and only appears in the view belonging to the input that requested it.
 	scoreboard_player_index = 0 if _is_key_down(KEY_TAB) else -1
@@ -11991,16 +13379,21 @@ func _process(delta: float) -> void:                                            
 		if player_joypad >= 0 and Input.is_joy_button_pressed(player_joypad, JOY_BUTTON_START):
 			scoreboard_player_index = player_index
 	scoreboard_visible = scoreboard_player_index >= 0
-	if not (clear_the_map_mode and clear_map_waiting_to_start) and not match_paused:
+	if not (clear_the_map_mode and clear_map_waiting_to_start) and not match_paused and wave_choices.is_empty():
 		_update_scoreboard_shop_input()
-	if _read_toggle_debug_menu():
+	if not _public_build() and _read_toggle_debug_menu():
 		_toggle_debug_menu()
 		return
 	if match_paused:
+		fire_crackle_player.stop()
 		_update_combat_hud()
 		return
 	if outdoor_town and town_waves_enabled:
 		_advance_town_waves(delta)
+		if not wave_choices.is_empty():
+			fire_crackle_player.stop()
+			_update_combat_hud()
+			return
 	var next_round_pressed := _read_next_round()                                               # Latch the global replay key even while the round remains active.
 	var finish_was_pending := clear_map_finish_pending
 	if clear_the_map_mode and not clear_map_waiting_to_start and clear_map_banner_timer > 0.0 and not combat_round_complete:
@@ -13033,20 +14426,31 @@ func _layout_match_map(view: Dictionary, camera: Node2D) -> void:
 		return
 	clip.position = camera.position
 	clip.size = VIEWPORT_SIZE * camera.scale
-	if map_display_mode == "minimap":
-		# The map belongs to the camera rectangle, not to fixed desktop pixels.
-		# Limit its footprint on narrow or split-screen views.
-		var map_side := minf(clip.size.y * 0.18, clip.size.x * 0.24)
-		var compact_scale := maxf(map_side / MATCH_MINIMAP_SIZE, 0.25)
-		var margin := maxf(clip.size.y * 0.012, 3.0)
-		map.rotation = 0.0
-		map.scale = Vector2.ONE * compact_scale
-		map.position = Vector2(clip.size.x - MATCH_MINIMAP_SIZE * compact_scale - margin, margin)
-	else:
+	var compass: CombatCompass = clip.get_node("CombatCompass")
+	compass.scale = camera.scale
+	compass.position = Vector2(CombatCompass.MARGIN, VIEWPORT_SIZE.y - CombatCompass.SIZE - CombatCompass.MARGIN) * camera.scale
+	if mobile_controls != null:
+		var map_scale := minf(camera.scale.x, clampf(floorf(clip.size.x / 360.0) + 1.0, 4.0, 5.0))
+		compass.scale = Vector2.ONE * map_scale
+		compass.position = Vector2(12.0, 12.0)
+		mobile_controls.hud_targets["pause"] = Rect2(clip.position + compass.position, Vector2.ONE * CombatCompass.SIZE * map_scale)
+	var blood_mask: ShaderMaterial = view.get("camera_blood_mask")
+	if blood_mask != null:
+		compass.update_blood_mask(blood_mask)
+	if map_display_mode == "fullscreen":
 		map.scale = Vector2.ONE * maxf(camera.scale.x * 1.5, 1.0)
 
 
 # _layout_viewport: Scales and centers the 160x120 playfield crop inside the current Godot window.
+# One logical world pixel occupies a whole square of physical window pixels.
+# Compensate the window's canvas stretch while leaving full-resolution HUD alone.
+func _shared_world_display_scale(available: Vector2, screen_scale: Vector2) -> Vector2:
+	var stretch := Vector2(maxf(absf(screen_scale.x), 0.001), maxf(absf(screen_scale.y), 0.001))
+	var physical_room := available * stretch
+	var zoom := maxf(1.0, floorf(minf(physical_room.x / VIEWPORT_SIZE.x, physical_room.y / VIEWPORT_SIZE.y)))
+	return Vector2(zoom, zoom) / stretch
+
+
 func _layout_viewport() -> void:                                                            # Declare this function.
 	var viewport_size := get_viewport_rect().size                                              # Store mutable runtime state for assets, rendering, movement, or debug output.
 	_layout_debug_menu_panels(viewport_size)
@@ -13114,6 +14518,11 @@ func _layout_viewport() -> void:                                                
 		if solo_camera != null:
 			solo_camera.scale = Vector2.ONE * solo_scale
 			solo_camera.position = (viewport_size - VIEWPORT_SIZE * solo_scale) * 0.5
+			if has_meta("shared_pixel_adapter"):
+				var screen_transform := get_viewport().get_screen_transform()
+				solo_camera.scale = _shared_world_display_scale(viewport_size, screen_transform.get_scale().abs())
+				var centered := (viewport_size - VIEWPORT_SIZE * solo_camera.scale) * 0.5
+				solo_camera.position = screen_transform.affine_inverse() * (screen_transform * centered).round()
 		var solo_map: Node2D = solo_view.get("debug_map_overlay", null)
 		if solo_map != null:
 			solo_map.visible = false
@@ -13180,14 +14589,10 @@ func _setup_match_minimap_overlay() -> void:
 	map_clip.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	canvas_layer.add_child(map_clip)
 	map_clip.add_child(match_minimap_overlay)
-	var map_backing := ColorRect.new()                                                          # Add a translucent field so white topology remains readable over every scene texture.
-	map_backing.name = "Backdrop"                                                              # Keep the readability layer easy to identify in the scene tree.
-	map_backing.position = Vector2.ZERO                                                        # Cover the map from its local upper-left corner.
-	map_backing.size = Vector2(MATCH_MINIMAP_SIZE, MATCH_MINIMAP_SIZE)                         # Match the compact square map footprint exactly.
-	map_backing.color = Color(0.05, 0.05, 0.05, 0.82)                                           # Keep walls legible against patterned scenery.
-	map_backing.mouse_filter = Control.MOUSE_FILTER_IGNORE                                     # Never let the HUD backing intercept game input.
-	map_backing.z_index = -1                                                                   # Draw the backing behind walls and player arrows.
-	match_minimap_overlay.add_child(map_backing)                                               # Put the backdrop under the rest of the map artwork.
+	var compass := CombatCompass.new()
+	compass.name = "CombatCompass"
+	compass.z_index = match_minimap_overlay.z_index
+	map_clip.add_child(compass)
 	match_minimap_static_layer = Node2D.new()                                                  # Retain white wall lines until a new maze is generated.
 	match_minimap_static_layer.name = "Walls"                                                  # Make the only static map element self-explanatory.
 	match_minimap_static_layer.set_meta("map_static_dirty", true)                             # Request the initial thin-line build.
@@ -13215,10 +14620,54 @@ func _add_match_minimap_line(parent: Node2D, start: Vector2, end: Vector2, color
 	parent.add_child(line)                                                                      # Retain it until the wall topology changes.
 
 
+func _update_combat_compass(compass: CombatCompass) -> void:
+	if compass.get_meta("map_static_dirty", true):
+		compass.buildings.clear()
+		if outdoor_town:
+			compass.buildings = town_roof_rects()
+		var walls := PackedVector2Array()
+		if outdoor_town:
+			var corners := PackedVector2Array([Vector2.ZERO, Vector2(MAP_WIDTH, 0), Vector2(MAP_WIDTH, MAP_HEIGHT), Vector2(0, MAP_HEIGHT)])
+			for index in corners.size():
+				walls.append(corners[index])
+				walls.append(corners[(index + 1) % corners.size()])
+		else:
+			for edge in _all_physical_wall_edges():
+				walls.append(edge["a"])
+				walls.append(edge["b"])
+		compass.walls = walls
+		compass.set_meta("map_static_dirty", false)
+	var state := player_states[active_player_index]
+	var enemies := PackedVector2Array()
+	var allies := PackedVector2Array()
+	for index in player_states.size():
+		if index == active_player_index or index >= player_joined.size() or not player_joined[index]:
+			continue
+		var actor := player_states[index]
+		if actor.get("is_dying", false) or int(actor.get("health", 0)) <= 0:
+			continue
+		var world := _player_state_world_position(actor)
+		if PLAYER_TEAMS[index] == PLAYER_TEAMS[active_player_index]:
+			allies.append(world)
+		else:
+			enemies.append(world)
+	compass.refresh(_player_state_world_position(state), _view_forward_vector_for_state(state), enemies, allies)
+
+
 # _update_match_minimap_overlay: Rebuilds thin walls only when needed and keeps two orientation arrows current.
 func _update_match_minimap_overlay() -> void:
 	if not is_instance_valid(match_minimap_overlay) or not is_instance_valid(match_minimap_static_layer) or not is_instance_valid(match_minimap_dynamic_layer):
 		return                                                                                    # Avoid drawing during early scene-tree setup.
+	var fullscreen_map := map_display_mode == "fullscreen"
+	var compass: CombatCompass = match_minimap_overlay.get_parent().get_node("CombatCompass")
+	match_minimap_overlay.visible = fullscreen_map
+	compass.visible = not fullscreen_map or mobile_controls != null
+	if compass.visible:
+		_update_combat_compass(compass)
+	if active_player_index >= 0 and active_player_index < combat_camera_blood_layers.size():
+		compass.update_blood_mask(combat_camera_blood_layers[active_player_index].material as ShaderMaterial)
+	if not fullscreen_map:
+		return
 	if bool(match_minimap_static_layer.get_meta("map_static_dirty", true)):
 		_clear_debug_map_layer(match_minimap_static_layer)                                        # Remove only old white wall lines before a map reroll rebuild.
 		var wall_color := Color(0.94, 0.94, 0.94, 0.96)                                           # Use thin, nearly-white walls with no grid guides.
@@ -13239,19 +14688,15 @@ func _update_match_minimap_overlay() -> void:
 					_add_match_minimap_line(match_minimap_static_layer, top_right, bottom_right, wall_color, 2.0)
 		match_minimap_static_layer.set_meta("map_wall_width", -1.0)
 		match_minimap_static_layer.set_meta("map_static_dirty", false)                          # Retain the maze geometry until its topology changes.
-	var fullscreen_map := map_display_mode == "fullscreen"
-	var backdrop := match_minimap_overlay.get_node_or_null("Backdrop") as ColorRect
-	if backdrop != null:
-		backdrop.visible = not fullscreen_map
-	match_minimap_static_layer.modulate = Color(1.0, 1.0, 1.0, 0.65 if fullscreen_map else 1.0)
+	match_minimap_static_layer.modulate = Color(1.0, 1.0, 1.0, 0.65)
 	var map_scale := maxf(match_minimap_overlay.scale.x, 0.001)
-	var wall_width := 2.0 / map_scale if fullscreen_map else 2.0
+	var wall_width := 2.0 / map_scale
 	if not is_equal_approx(float(match_minimap_static_layer.get_meta("map_wall_width", -1.0)), wall_width):
 		for line in match_minimap_static_layer.get_children():
 			if line is Line2D:
 				line.width = wall_width
 		match_minimap_static_layer.set_meta("map_wall_width", wall_width)
-	if fullscreen_map and active_player_index >= 0 and active_player_index < player_states.size():
+	if active_player_index >= 0 and active_player_index < player_states.size():
 		var forward := _view_forward_vector_for_state(player_states[active_player_index]).normalized()
 		match_minimap_overlay.rotation = -Vector2.UP.angle_to(forward)
 		var clip := match_minimap_overlay.get_parent() as Control
@@ -13272,7 +14717,7 @@ func _update_match_minimap_overlay() -> void:
 		var right := Vector2(-forward.y, forward.x)                                               # Derive a perpendicular arrow base without needing a camera cone.
 		var color := TEAM_ONE_COLOR if PLAYER_TEAMS[player_index] == 0 else TEAM_TWO_COLOR # Match Team 1 pants and Team 2 vests.
 		var arrow := Polygon2D.new()                                                              # Use one tiny filled triangle rather than any view frustum artwork.
-		var marker_scale := (0.24 if player_index == active_player_index else 0.13) if fullscreen_map else 1.0
+		var marker_scale := 0.24 if player_index == active_player_index else 0.13
 		arrow.polygon = PackedVector2Array([center + forward * 7.0 * marker_scale, center - forward * 4.0 * marker_scale + right * 4.0 * marker_scale, center - forward * 4.0 * marker_scale - right * 4.0 * marker_scale]) # Use bolder player arrows that remain legible at a glance.
 		arrow.color = color                                                                       # Apply the player's identifying color.
 		match_minimap_dynamic_layer.add_child(arrow)                                              # Draw it over the white wall network.
@@ -13631,6 +15076,8 @@ func _add_debug_footprint_rectangle(center_world: Vector2, half_width: float, ha
 func _world_occlusion_footprints() -> Array[Dictionary]:
 	var result: Array[Dictionary] = []
 	for barrel in world_barrels:
+		if barrel.get("cactus_hazard", false):
+			continue
 		result.append(_world_item_footprint("barrel", Vector2(barrel.get("position", Vector2.ZERO))))
 	for coin in world_coins:
 		result.append(_world_item_footprint("coin", Vector2(coin.get("position", Vector2.ZERO))))
@@ -14418,31 +15865,43 @@ func _add_debug_arrow_head(tip: Vector2, direction: Vector2, color: Color) -> vo
 
 # _setup_player_animation: Loads the player SpriteFrames resource, injects the idle frame, and prepares animation playback.
 func _setup_player_animation() -> void:                                                     # Declare this function.
-	var frames := load(PLAYER_FRAMES)                                                          # Store mutable runtime state for assets, rendering, movement, or debug output.
-	if frames is SpriteFrames:                                                                 # Run the following block only when this condition is true.
-		player_sprite.sprite_frames = frames.duplicate(true)                                      # Update player sprite rendering or animation state.
-	else:                                                                                      # Run this fallback branch when previous conditions were not met.
-		player_sprite.sprite_frames = SpriteFrames.new()                                          # Update player sprite rendering or animation state.
-
-	_add_dive_roll_animations(player_sprite.sprite_frames)
-	_add_idle_reload_animations(player_sprite.sprite_frames)
-	_add_crouch_idle_reload_animations(player_sprite.sprite_frames)
-	_add_crouch_walk_reload_animations(player_sprite.sprite_frames)
-	_add_run_reload_animations(player_sprite.sprite_frames)
-	_add_idle_animations(player_sprite.sprite_frames)                                          # Add the twelve-frame directional idle clips to the primary player's run resource.
-	_add_crouch_walk_animations(player_sprite.sprite_frames)
-	_add_dual_wield_idle_animations(player_sprite.sprite_frames)                              # Add the dual-pistol idle loops alongside normal idle clips.
-	_add_death_animations(player_sprite.sprite_frames)                                         # Add the preliminary directional death clips to the primary player's run resource.
-	_add_dual_wield_forward_animations(player_sprite.sprite_frames)                            # Add the dual-pistol forward runs alongside the existing animations.
-	_add_dual_wield_left_animations(player_sprite.sprite_frames)                               # Add the dual-pistol left runs alongside the existing animations.
-	_add_dual_wield_right_animations(player_sprite.sprite_frames)                              # Add the dual-pistol right runs alongside the existing animations.
+	player_sprite.sprite_frames = _character_animation_template(0)
+	player_sprite.set_meta("uses_synty_cowboy", false)
 	_cache_animations()                                                                        # Call a helper function as part of the current controller step.
 	player_sprite.centered = true                                                              # Update player sprite rendering or animation state.
 	player_sprite.z_index = 10                                                                 # Update player sprite rendering or animation state.
 
 
 
-# Directional roll art is shared by all players and opponents.
+func _character_animation_template(team_index: int) -> SpriteFrames:
+	if not character_animation_templates.has(team_index):
+		var source := load(TEAM_TWO_FRAMES if team_index == 1 else TEAM_ONE_FRAMES) as SpriteFrames
+		# Copy the animation lists, sharing immutable PNG textures. Playback lives
+		# on AnimatedSprite2D, so all views can use the same completed clip library.
+		var frames := source.duplicate() as SpriteFrames if source != null else SpriteFrames.new()
+		if team_index != 1:
+			_add_original_cowboy_animations(frames)
+		character_animation_templates[team_index] = frames
+	return character_animation_templates[team_index]
+
+
+# Populate the original cowboy's shared movement resource with its extra clips.
+func _add_original_cowboy_animations(frames: SpriteFrames) -> void:
+	_add_dive_roll_animations(frames)
+	_add_idle_reload_animations(frames)
+	_add_crouch_idle_reload_animations(frames)
+	_add_crouch_walk_reload_animations(frames)
+	_add_run_reload_animations(frames)
+	_add_idle_animations(frames)
+	_add_crouch_walk_animations(frames)
+	_add_dual_wield_idle_animations(frames)
+	_add_death_animations(frames)
+	_add_dual_wield_forward_animations(frames)
+	_add_dual_wield_left_animations(frames)
+	_add_dual_wield_right_animations(frames)
+
+
+# Directional roll art for the original cowboy.
 func _add_dive_roll_animations(frames: SpriteFrames) -> void:
 	for side in ["Left", "Right"]:
 		var source := load("res://assets/Characters/Cowboy2_DiveRoll%s_8Dir/Cowboy2_DiveRoll%s_8Dir.tres" % [side, side]) as SpriteFrames
@@ -14553,7 +16012,7 @@ func _show_idle_reload(sprite: AnimatedSprite2D, state: Dictionary, direction: S
 
 
 func _show_reload_animation(sprite: AnimatedSprite2D, state: Dictionary, direction: String, prefix: String, reverse: bool = false) -> bool:
-	if String(state.get("reload_phase", "")).is_empty() or bool(state.get("is_dying", false)) or int(state.get("machine_gun_ammo", 0)) > 0:
+	if String(state.get("reload_phase", "")).is_empty() or bool(state.get("is_dying", false)) or _uses_dual_pistols(state):
 		return false
 	var animation := StringName(prefix + direction)
 	if sprite.sprite_frames == null or not sprite.sprite_frames.has_animation(animation):
@@ -14870,7 +16329,7 @@ func _show_stable() -> void:                                                    
 		playfield.texture = stable_textures[view_name]                                            # Update the captured playfield sprite display.
 		return                                                                                    # Return to the caller without producing a value.
 
-	var fallback_sequence: Array[Texture2D] = phase_textures.get("forward", [])                # Store mutable runtime state for assets, rendering, movement, or debug output.
+	var fallback_sequence: Array = phase_textures.get("forward", [])
 	if not fallback_sequence.is_empty():                                                       # Run the following block only when this condition is true.
 		playfield.visible = true                                                                  # Update the captured playfield sprite display.
 		playfield.texture = fallback_sequence[0]                                                  # Update the captured playfield sprite display.
@@ -15737,27 +17196,45 @@ func _all_physical_wall_edges() -> Array:                                       
 				var opening: float = building.door_half_width()
 				var first := {"a": span[0], "b": center - tangent * opening, "variant_collision_only": true}
 				var last := {"a": center + tangent * opening, "b": span[1], "variant_collision_only": true}
+				var lintel := {
+					"a": center - tangent * opening, "b": center + tangent * opening,
+					"bottom": building.exterior_door_top(), "height": building.eave,
+					"projectile_only": true, "variant_collision_only": true,
+				}
+				if building.blueprint_gable:
+					for piece: Dictionary in [first, last, lintel]:
+						piece["town_shell_span"] = span
 				var pane: Dictionary = town_window_edges.get(_physical_edge_key(span[0], span[1]), {})
 				if not pane.is_empty():
 					var window_side := first if Rect2(pane["rect"]).get_center().x < center[int(pane["axis"])] else last
 					window_side["town_window"] = pane
 				partial_walls.append(first)
 				partial_walls.append(last)
-				partial_walls.append({
-					"a": center - tangent * opening, "b": center + tangent * opening,
-					"bottom": building.exterior_door_top(), "height": building.eave,
-					"projectile_only": true, "variant_collision_only": true,
-				})
+				partial_walls.append(lintel)
 			partial_walls.append_array(building.door_leaf_spans(storefront_open_doors))
 			partial_walls.append_array(building.room_door_spans(storefront_open_doors))
 			if building.porch_depth <= 0.0:
 				continue
+			if building.blueprint_gable:
+				for member in building.porch_members():
+					var guard: bool = member.get("porch_guard", false)
+					if not guard and not member.get("porch_post", false):
+						continue
+					var corners := TownBuildingStyle.porch_timber_corners(member)
+					for index in corners.size():
+						partial_walls.append({
+							"a": corners[index], "b": corners[(index + 1) % corners.size()],
+							"bottom": member["bottom"], "height": member["variant"]["top"],
+							"variant_collision_only": true, "projectile_only": guard,
+						})
 			for rail in building.porch_rail_spans():
 				if Vector2(rail["a"]).is_equal_approx(rail["b"]):
 					continue
 				rail["variant_collision_only"] = true
 				rail["height"] = building.porch_rail_top()
 				rail["porch_rail"] = true
+				# Keep the continuous vault span. Shots use the separate wooden members.
+				rail["movement_only"] = building.blueprint_gable
 				partial_walls.append(rail)
 		for span in partial_walls:
 			var a: Vector2 = span["a"]
@@ -16885,20 +18362,24 @@ func _wall_endpoint_sweep_hit(world_position: Vector2, world_delta: Vector2, vau
 func _player_edge_blocks_vault(cell: Vector2i, delta: Vector2i, vault: Dictionary) -> bool:
 	if _can_player_cross_edge(cell, delta):
 		return false
+	if vault.get("outside_approach", false) and not _is_open_cell(cell) and not _is_open_cell(cell + delta):
+		return false
 	if vault.has("edge"):
 		var segment := _physical_cell_edge_segment(cell, delta)
 		return _physical_edge_key(segment[0], segment[1]) != vault["edge"]
 	return true
 
 
-func _move_world_with_wall_slide(world_position: Vector2, world_delta: Vector2, positive_x_label: String, negative_x_label: String, positive_y_label: String, negative_y_label: String, can_push_door := false, vault: Dictionary = {}) -> Vector2:
+func _move_world_with_wall_slide(world_position: Vector2, world_delta: Vector2, positive_x_label: String, negative_x_label: String, positive_y_label: String, negative_y_label: String, can_push_door := false, vault: Dictionary = {}, cactus_hits: Array[Dictionary] = [], roll_breaker := -1) -> Vector2:
 	if walk_through_walls_cheat or world_delta.length_squared() <= 0.00000001:
 		return world_position + world_delta
 	var position := world_position
 	var remaining := world_delta
 	last_blocked_direction = ""
 	# Two walls plus a prop can meet at a corner, so retain one extra tangent pass.
-	for _slide_pass in range(3):
+	var slide_pass := 0
+	while slide_pass < 3:
+		slide_pass += 1
 		if remaining.length_squared() <= 0.00000001:
 			break
 		var hit_time := 1.0
@@ -16950,11 +18431,14 @@ func _move_world_with_wall_slide(world_position: Vector2, world_delta: Vector2, 
 				var current_swing := float(storefront_open_doors.get(open_leaf, 0.0))
 				var torque := Vector2(endpoint_hit.get("leaf_direction", Vector2.ZERO)).cross(remaining)
 				if (rotation_sign != 0.0 and torque * current_swing * rotation_sign < -0.00001) or (rotation_sign == 0.0 and remaining.x * hinge_side < 0.0 and contact_normal.x * hinge_side > 0.5):
-					storefront_closing_doors[open_leaf] = true
+					var contact := position + remaining * float(endpoint_hit["time"]) - contact_normal * PLAYER_CAPSULE_RADIUS
+					_start_storefront_door_close(open_leaf, contact)
 			if can_push_door and not door.is_empty() and absf(remaining.dot(contact_normal)) > 0.00001:
 				var normal_component := contact_normal.y if absf(contact_normal.y) > absf(contact_normal.x) else -contact_normal.x
 				storefront_closing_doors.erase(door)
 				storefront_open_doors[door] = 0.05 * signf(-normal_component)
+				var contact := position + remaining * float(endpoint_hit["time"]) - contact_normal * PLAYER_CAPSULE_RADIUS
+				_play_world_one_shot(DOOR_OPEN_STREAM, contact, 0.0)
 				physical_wall_edges_cache_dirty = true
 				# Re-sweep this displacement against the leaf in its open position.
 				continue
@@ -16975,6 +18459,13 @@ func _move_world_with_wall_slide(world_position: Vector2, world_delta: Vector2, 
 			last_blocked_direction = "corner"
 			continue
 		if hit_barrel:
+			var prop: Dictionary = barrel_hit["prop"]
+			if roll_breaker >= 0 and not bool(prop.get("movement_only", false)):
+				_damage_barrel(int(prop["id"]), world_delta.normalized(), position, 0.0, roll_breaker, true)
+				slide_pass -= 1
+				continue
+			if prop.get("cactus_hazard", false):
+				cactus_hits.append(prop)
 			var barrel_normal := Vector2(barrel_hit.get("normal", Vector2.ZERO))
 			if barrel_normal == Vector2.ZERO:
 				barrel_normal = position - Vector2(barrel_hit["center"])
@@ -17171,7 +18662,7 @@ func _position_player() -> void:                                                
 		var truth_screen_x := float(truth_projection.get("screen_x", VIEWPORT_SIZE.x * 0.5))   # Keep the actual projected world X; do not pin the player to a screen edge.
 		var truth_feet_y := float(truth_projection.get("feet_y", VIEWPORT_SIZE.y))
 		if active_player_index < player_states.size():
-			truth_feet_y -= _dive_vault_lift(player_states[active_player_index]) * projected_height / 0.36              # Let the elevated-camera projection continue beneath the player instead of holding their feet at the bottom.
+			truth_feet_y -= _dive_vault_lift(player_states[active_player_index]) * projected_height / TOWN_PROJECTILE_HEIGHT_SCALE              # Let the elevated-camera projection continue beneath the player instead of holding their feet at the bottom.
 		player_sprite.scale = Vector2.ONE * truth_scale
 		var truth_center := Vector2(truth_screen_x, _sprite_center_y_for_feet(player_sprite, truth_feet_y, truth_scale)) # Build the unmodified billboard location from real world truth.
 		player_sprite.position = _near_view_retained_sprite_center(player_sprite, truth_center, truth_scale) # Optionally retain a small top/edge strip only after natural viewport travel would fully remove it.
@@ -17181,7 +18672,7 @@ func _position_player() -> void:                                                
 	if _is_turn_45_view() and not use_near_cell_motion_envelope:                              # Retain this raw diagonal fallback only when the near-cell envelope is deliberately disabled.
 		var diagonal_renderer: Node = coordinate_renderers[active_player_index] if active_player_index >= 0 and active_player_index < coordinate_renderers.size() else null
 		if diagonal_renderer != null and diagonal_renderer.has_method("runtime_project_world_point_for_current_pose"):
-			var diagonal_projection: Variant = diagonal_renderer.call("runtime_project_world_point_for_current_pose", _current_player_world_position(), 0.36, true)
+			var diagonal_projection: Variant = diagonal_renderer.call("runtime_project_world_point_for_current_pose", _current_player_world_position(), TOWN_PROJECTILE_HEIGHT_SCALE, true)
 			if diagonal_projection is Dictionary and bool(diagonal_projection.get("visible", false)):
 				var diagonal_height := float(diagonal_projection.get("actor_height", near_actor_height_pixels))
 				var diagonal_source_height := _standard_actor_body_height()                          # Retain one camera-distance scale across every authored clip in this alternate projector too.
@@ -17209,7 +18700,7 @@ func _position_player() -> void:                                                
 func _self_world_truth_projection() -> Dictionary:
 	var renderer: Node = coordinate_renderers[active_player_index] if active_player_index >= 0 and active_player_index < coordinate_renderers.size() else null
 	if renderer != null and renderer.has_method("runtime_project_world_point_for_current_pose"):
-		var result: Variant = renderer.call("runtime_project_world_point_for_current_pose", _current_player_world_position(), 0.36, true, false)
+		var result: Variant = renderer.call("runtime_project_world_point_for_current_pose", _current_player_world_position(), TOWN_PROJECTILE_HEIGHT_SCALE, true, false)
 		if result is Dictionary:
 			return result
 	return _opponent_projection_from_current_camera(_current_player_world_position(), true, true) # Keep a safe world-oriented fallback during early renderer setup.
@@ -17274,7 +18765,7 @@ func _position_one_opponent_sprite(target_index: int) -> void:                  
 	var target_in_viewer_near_cell := use_near_cell_motion_envelope and not use_continuous_world_projection_for_near_actors and _world_position_is_in_active_player_cell(target_world) # Preserve the old envelope only when deliberately comparing it; Option 1 gives every same-cell actor the shared continuous point projection.
 	var projection := _near_cell_motion_projection(_near_cell_local_position_for_world(target_world)) if target_in_viewer_near_cell else _opponent_projection_from_current_camera(target_world, true, use_continuous_world_projection_for_near_actors) # Option 1 selects the unclamped effect projector for same-cell opponents, matching bullets and smoke exactly.
 	var screen_x := float(projection["screen_x"])                                               # Read the projected opponent x coordinate.
-	var feet_y := float(projection["feet_y"]) - _dive_vault_lift(other_state) * float(projection.get("continuous_actor_height", projection["actor_height"])) / 0.36
+	var feet_y := float(projection["feet_y"]) - _dive_vault_lift(other_state) * float(projection.get("continuous_actor_height", projection["actor_height"])) / TOWN_PROJECTILE_HEIGHT_SCALE
 	# NPCs use the same continuous world-perspective height as props and effects;
 	# never apply the retired protected-near actor scale band.
 	var actor_height := float(projection.get("continuous_actor_height", projection["actor_height"]))
@@ -17291,6 +18782,7 @@ func _position_one_opponent_sprite(target_index: int) -> void:                  
 	var opponent_footprint := {"shape": OcclusionFootprintShape.CIRCLE, "position": target_world, "radius": PLAYER_CAPSULE_RADIUS}
 	if generated_town != null:
 		opponent_footprint["see_through_porch_rail"] = true
+		opponent_footprint["see_through_town_fence"] = other_state.has("wave_entry")
 	if not _world_footprint_has_visible_camera_span(opponent_footprint):
 		opponent_sprite.visible = false
 		return
@@ -17495,7 +18987,7 @@ func _near_cell_motion_projection(local_position: Vector2) -> Dictionary:
 	return {
 		"screen_x": lerpf(left_x, right_x, side_ratio),                                      # Interpolate the real local side position across the extended rear trapezoid.
 		"feet_y": float(base_projection["feet_y"]) + near_rear_exit_pixels * rear_amount, # Let the camera-side feet leave beneath the crop instead of pinning the sprite.
-		"actor_height": maxf(float(scale_projection["actor_height"]), 48.0) * near_self_scale_multiplier, # Preserve monotonic local perspective while never falling below the opponent's shared nearest-cell size.
+		"actor_height": maxf(float(scale_projection["actor_height"]), DEFAULT_NEAREST_ACTOR_LOD_HEIGHT) * near_self_scale_multiplier, # Preserve monotonic local perspective while never falling below the opponent's shared nearest-cell size.
 	}
 
 
@@ -17686,6 +19178,21 @@ func _wall_is_adjacent_behind_footprint(a: Vector2, b: Vector2, footprint: Dicti
 
 # Keep wall layers intact. The footprint cone determines which overlapping
 # walls lie in front of the prop and which lie behind its first surface.
+# The cutaway's zero-coverage core is a convex capsule around a contact span.
+# If both endpoints are inside, the whole clipped wall span is invisible and
+# must not impose a painter constraint on a prop seen through that opening.
+func _wall_contact_span_is_cut_away(entry: Dictionary, contacts: Array) -> bool:
+	if contacts.size() < 2 or not bool(entry.get("camera_cutaway_fade", false)):
+		return false
+	var a := Vector2(entry.get("camera_cutaway_contact_a", Vector2.ZERO))
+	var b := Vector2(entry.get("camera_cutaway_contact_b", a))
+	var radius := float(entry.get("camera_cutaway_inner_radius", 0.0))
+	for endpoint: Vector2 in [contacts.front(), contacts.back()]:
+		if endpoint.distance_to(Geometry2D.get_closest_point_to_segment(endpoint, a, b)) > radius:
+			return false
+	return true
+
+
 func _world_footprint_draw_layer(footprint: Dictionary) -> int:
 	var center := Vector2(footprint.get("position", Vector2.ZERO))
 	var layer := _world_footprint_near_draw_layer(footprint)
@@ -17748,23 +19255,33 @@ func _world_footprint_draw_layer(footprint: Dictionary) -> int:
 			if near_bounds and _wall_is_adjacent_behind_footprint(a, b, footprint, origin):
 				background_limit = maxi(background_limit, wall_layer + 1)
 			continue
+		if _wall_contact_span_is_cut_away(entry, contacts):
+			continue
 		if _wall_span_precedes_footprint(contacts, footprint, origin):
 			foreground_limit = mini(foreground_limit, wall_layer - 1)
 		else:
 			background_limit = maxi(background_limit, wall_layer + 1)
-	if outdoor_town and footprint.get("kind", "") == "dining_furniture":
+	var footprint_kind: String = footprint.get("kind", "")
+	if outdoor_town and footprint_kind in ["dining_furniture", "crate", "barrel"]:
 		var player := _current_player_world_position()
 		if center.distance_squared_to(player) < 0.64:
 			var forward := _view_forward_vector().normalized()
-			var extents := Vector2(float(footprint["half_width"]), float(footprint["half_depth"]))
 			var player_depth := (player - origin).dot(forward)
-			var near_depth := offset.dot(forward) - forward.abs().dot(extents)
+			# The nearest edge can be beside the body rather than in front of
+			# it. Use centre depth for side overlap, and the physical surface
+			# when the camera-to-player ray intersects the footprint below.
+			var near_depth := offset.dot(forward)
 			var player_ray := player - origin
 			if player_depth > 0.0 and player_ray.length_squared() > 0.000001:
-				# Use the visible table depth on the player's anchor ray when
+				# Use the visible surface depth on the player's anchor ray when
 				# they overlap. Grid-cell ownership can flip during a turn.
 				var ray := player_ray.normalized()
-				var hit := _ray_box_distance(origin, ray, center, extents)
+				var hit := -1.0
+				if int(footprint.get("shape", OcclusionFootprintShape.CIRCLE)) == OcclusionFootprintShape.RECTANGLE:
+					var extents := Vector2(float(footprint["half_width"]), float(footprint["half_depth"]))
+					hit = _ray_box_distance(origin, ray, center, extents)
+				else:
+					hit = _ray_circle_hit_distance(origin, ray, center, float(footprint.get("radius", 0.0)))
 				if hit >= 0.0:
 					near_depth = hit * ray.dot(forward)
 				var player_layer := _world_actor_draw_layer(player)
@@ -17862,19 +19379,20 @@ func _projectile_has_clear_camera_line(target_world: Vector2, projectile_height:
 
 
 # Point effects use the camera's exact ray instead of an actor's visibility fan.
-func _world_point_has_clear_camera_line(target_world: Vector2, see_through_porch_rail := false) -> bool:
+func _world_point_has_clear_camera_line(target_world: Vector2, see_through_porch_rail := false, see_through_town_fence := false, target_height := -1.0) -> bool:
 	# The third-person renderer may deliberately hide the single wall face between
 	# its rear camera and owning cowboy. Ask that exact renderer to apply the same
 	# exception here; bullets and muzzle smoke must not disappear behind a face
 	# which this view is no longer drawing. Other physical walls still occlude.
-	if continuous_third_person_camera:
+	if continuous_third_person_camera or see_through_town_fence or target_height >= 0.0:
 		var coordinate_renderer: Node = null
 		if active_player_index >= 0 and active_player_index < coordinate_renderers.size():
 			var candidate_renderer := coordinate_renderers[active_player_index]
 			if is_instance_valid(candidate_renderer) and candidate_renderer.has_method("runtime_world_point_has_clear_camera_line_for_current_pose"):
 				coordinate_renderer = candidate_renderer
 		if coordinate_renderer != null:
-			return bool(coordinate_renderer.call("runtime_world_point_has_clear_camera_line_for_current_pose", target_world, see_through_porch_rail))
+			return bool(coordinate_renderer.call("runtime_world_point_has_clear_camera_line_for_current_pose",
+				target_world, see_through_porch_rail, target_height, see_through_town_fence))
 	var origin := _runtime_camera_origin_for_visibility()
 	var to_target := target_world - origin
 	var target_distance := to_target.length()
@@ -17963,7 +19481,7 @@ func _current_player_texture_height() -> float:                                 
 # _standard_actor_body_height: Uses the idle body span as a stable perspective reference for special sheets such as Death.
 func _standard_actor_body_height() -> float:
 	var texture := load(PLAYER_IDLE_TEXTURE) as Texture2D                                      # Ask Godot's resource cache for the ordinary standing sprite.
-	return _texture_body_height_to_foot(texture) if texture != null else 41.0                  # Keep Death frames at normal player scale even when their alpha bounds are unusually small.
+	return _texture_body_height_to_foot(texture) if texture != null else CHARACTER_RENDER_METRICS.NATIVE_BODY_HEIGHT                  # Keep Death frames at normal player scale even when their alpha bounds are unusually small.
 
 
 
@@ -18277,15 +19795,15 @@ func _apply_opponent_animation(other_state: Dictionary) -> void:                
 		var backward_forward_animation := StringName("Run%s_Aim%s" % [relative_aim, relative_aim]) # Use this viewer's forward-facing normal clip as the source for reverse playback.
 		if opponent_sprite.sprite_frames.has_animation(backward_forward_animation):
 			animation = backward_forward_animation
-		if int(other_state.get("machine_gun_ammo", 0)) > 0:
+		if _uses_dual_pistols(other_state):
 			var dual_wield_backward_animation := _dual_wield_forward_animation_for(relative_aim, relative_aim, opponent_sprite.sprite_frames) # Reuse the matching dual forward clip backwards while the powerup is armed.
 			if dual_wield_backward_animation != &"":
 				animation = dual_wield_backward_animation
-	if not moving and int(other_state.get("machine_gun_ammo", 0)) > 0:
+	if not moving and _uses_dual_pistols(other_state):
 		var dual_wield_idle := _dual_wield_idle_animation_for(relative_aim, opponent_sprite.sprite_frames) # Use the separately authored powered-up idle in this viewer's relative body direction.
 		if dual_wield_idle != &"":
 			animation = dual_wield_idle
-	if moving and not moving_backward and int(other_state.get("machine_gun_ammo", 0)) > 0:
+	if moving and not moving_backward and _uses_dual_pistols(other_state):
 		var dual_wield_animation := _dual_wield_forward_animation_for(relative_run, relative_aim, opponent_sprite.sprite_frames) # Replace only a forward run with the available dual-pistol view; unsupported strafe/idle art stays normal.
 		if dual_wield_animation == &"":
 			dual_wield_animation = _dual_wield_left_animation_for(relative_run, relative_aim, opponent_sprite.sprite_frames) # Use the separately authored left-strafe view when this opponent's motion matches that routing.
@@ -18294,7 +19812,7 @@ func _apply_opponent_animation(other_state: Dictionary) -> void:                
 		if dual_wield_animation != &"":
 			animation = dual_wield_animation
 	if bool(other_state.get("character_is_crouching", false)):
-		var crouch_animation := _crouch_walk_animation_for(relative_run, relative_aim, moving, opponent_sprite.sprite_frames, int(other_state.get("machine_gun_ammo", 0)) > 0)
+		var crouch_animation := _crouch_walk_animation_for(relative_run, relative_aim, moving, opponent_sprite.sprite_frames, _uses_dual_pistols(other_state))
 		if opponent_sprite.sprite_frames.has_animation(crouch_animation):
 			animation = crouch_animation
 	if animation == &"":                                                                       # Skip if no usable animation exists.
@@ -18436,7 +19954,7 @@ func _play_best_animation(is_moving: bool) -> void:                             
 		last_animation_reversed = false
 		return
 	var normal_animation := &"RunN_AimN" if run_animation_reversed else _best_animation_for(run_dir, aim_dir, is_moving) # Reuse forward art backwards for straight local-backward movement.
-	var dual_wield_armed := active_player_index >= 0 and active_player_index < player_states.size() and int(player_states[active_player_index].get("machine_gun_ammo", 0)) > 0 # Read the current player's held powerup without changing its round count.
+	var dual_wield_armed := active_player_index >= 0 and active_player_index < player_states.size() and _uses_dual_pistols(player_states[active_player_index])
 	var dual_wield_animation := _dual_wield_forward_animation_for(DIR_N, DIR_N, player_sprite.sprite_frames) if run_animation_reversed else _dual_wield_forward_animation_for(run_dir, aim_dir, player_sprite.sprite_frames) # Backward movement reuses the available forward dual-pistol run in reverse; strafes fall back to normal until their art exists.
 	if dual_wield_animation == &"" and not run_animation_reversed:
 		dual_wield_animation = _dual_wield_left_animation_for(run_dir, aim_dir, player_sprite.sprite_frames) # Switch only the authored left strafe to dual wield; the unavailable right strafe stays normal.
@@ -18469,7 +19987,7 @@ func _play_idle_animation() -> void:
 		last_animation_reversed = false
 		return
 	if character_is_crouching and player_sprite.sprite_frames.has_animation(&"CrouchIdleN"):
-		var crouch_dual_wield_armed := active_player_index >= 0 and active_player_index < player_states.size() and int(player_states[active_player_index].get("machine_gun_ammo", 0)) > 0
+		var crouch_dual_wield_armed := active_player_index >= 0 and active_player_index < player_states.size() and _uses_dual_pistols(player_states[active_player_index])
 		var crouch_idle_animation := &"CrouchIdleDualN" if crouch_dual_wield_armed and player_sprite.sprite_frames.has_animation(&"CrouchIdleDualN") else &"CrouchIdleN"
 		player_sprite.speed_scale = 1.0
 		if player_sprite.animation != crouch_idle_animation or not player_sprite.is_playing():
@@ -18487,7 +20005,7 @@ func _play_idle_animation() -> void:
 		last_animation_reversed = false
 		return
 	var idle_animation := _idle_animation_for(DIR_N, player_sprite.sprite_frames)
-	var dual_wield_armed := active_player_index >= 0 and active_player_index < player_states.size() and int(player_states[active_player_index].get("machine_gun_ammo", 0)) > 0 # Select the dual-pistol idle only while this player retains powerup rounds.
+	var dual_wield_armed := active_player_index >= 0 and active_player_index < player_states.size() and _uses_dual_pistols(player_states[active_player_index])
 	if dual_wield_armed:
 		var dual_wield_idle := _dual_wield_idle_animation_for(DIR_N, player_sprite.sprite_frames)
 		if dual_wield_idle != &"":
@@ -19154,7 +20672,12 @@ func _build_fixed_reference_maze_wall_edges() -> void:                          
 
 
 # _regenerate_runtime_map: Rerolls the 4x4 thin-wall maze during play and redraws every dependent view.
-func _regenerate_runtime_map(restart_round_music := false) -> void:                         # Declare this function.
+func _regenerate_runtime_map(restart_round_music := false) -> void:
+	if town_waves_enabled:
+		_set_town_waves_enabled(false)
+		var check := options_overlay.get_node_or_null("PauseBroadside/TownWavesCheck") as CheckBox
+		if check != null:
+			check.set_pressed_no_signal(false)
 	if clear_the_map_mode:
 		clear_map_waiting_to_start = true
 		match_started = false
@@ -19224,6 +20747,10 @@ func _mark_debug_map_static_layers_dirty() -> void:
 		var minimap_layer: Variant = view.get("match_minimap_static_layer", null)                # Read the compact retained wall layer for this same player.
 		if minimap_layer is Node2D and is_instance_valid(minimap_layer):                          # Ignore maps that are still being constructed.
 			minimap_layer.set_meta("map_static_dirty", true)                                      # Rebuild minimalist white edges after the topology changes.
+
+		var map: Node2D = view.get("match_minimap_overlay", null)
+		if is_instance_valid(map):
+			map.get_parent().get_node("CombatCompass").set_meta("map_static_dirty", true)
 
 
 

@@ -188,7 +188,7 @@ func _unhandled_key_input(event: InputEvent) -> void:
 		_cycle_selection(keyboard_id, 1)
 		get_viewport().set_input_as_handled()
 
-func _start_match() -> void:
+func _start_match(scene_path := GAME_SCENE) -> void:
 	# SceneTree survives the scene replacement. Keep an immutable match-start
 	# roster here as well as in the autoload, so controller ownership cannot be
 	# reset by a scene reload or a hot-reloaded autoload script.
@@ -196,7 +196,7 @@ func _start_match() -> void:
 	if session != null:
 		get_tree().set_meta("grudge_match_human_slots", session.get("human_slots").duplicate())
 		get_tree().set_meta("grudge_match_device_ids", session.get("slot_device_ids").duplicate())
-	get_tree().change_scene_to_file(GAME_SCENE)
+	get_tree().change_scene_to_file(scene_path)
 
 func _refresh_slots() -> void:
 	var session := get_node_or_null("/root/GrudgeSession")

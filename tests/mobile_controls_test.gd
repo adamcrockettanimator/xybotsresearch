@@ -15,6 +15,8 @@ func _initialize() -> void:
 	root.add_child.call_deferred(game)
 	var controls = load("res://scripts/mobile_controls.gd").new()
 	controls.game = game
+	controls.layout_path = "user://mobile_control_layout_test.cfg"
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(controls.layout_path))
 	root.add_child.call_deferred(controls)
 	await process_frame
 	controls.size = Vector2(960, 720)
@@ -52,7 +54,19 @@ func _initialize() -> void:
 	assert(is_equal_approx(float(game.player_states[0]["continuous_camera_yaw"]), 0.15))
 	assert(not controls.take_fire())
 	look.pressed = false
+	look.position = look_drag.position
 	controls._input(look)
+	assert(not controls.take_fire())
+	look.index = 12
+	look.pressed = true
+	controls._input(look)
+	assert(not controls.take_fire())
+	look.pressed = false
+	controls._input(look)
+	assert(controls.take_fire() and not controls.take_fire())
+	# Clearing the gesture assignments brings back the button-only controls.
+	controls.bindings["Tap"] = ""
+	controls.bindings["Swipe down"] = ""
 	var fire := InputEventScreenTouch.new()
 	fire.index = 2
 	fire.position = points.fire
@@ -160,7 +174,6 @@ func _initialize() -> void:
 	assert(controls.take_continue())
 	game.combat_round_complete = false
 	game.match_paused = true
-	controls.layout_path = "user://mobile_control_layout_test.cfg"
 	var layout_tap := InputEventScreenTouch.new()
 	layout_tap.index = 7
 	layout_tap.position = controls._layout().layout
@@ -191,6 +204,7 @@ func _initialize() -> void:
 	restored.size = Vector2(960, 720)
 	restored._load_layout()
 	assert(restored._layout().fire.distance_to(Vector2(650, 420)) < 0.1)
+	assert(restored.bindings["Tap"] == "" and restored.bindings["Swipe up"] == "crouch_off")
 	restored.size = Vector2(480, 360)
 	assert(restored._layout().fire.distance_to(Vector2(325, 210)) < 0.1)
 	restored.free()
@@ -202,6 +216,44 @@ func _initialize() -> void:
 	controls._input(reset_touch)
 	assert(controls.saved_positions.is_empty())
 	assert(controls._layout().fire.distance_to(points.fire) < 0.1)
+	controls._finish_editing()
+	var bindings_tap := InputEventScreenTouch.new()
+	bindings_tap.pressed = true
+	bindings_tap.position = controls._layout().bindings
+	controls._input(bindings_tap)
+	assert(controls.editing_bindings)
+	bindings_tap.position = controls._binding_rect(1).get_center() + Vector2(80, 0)
+	controls._input(bindings_tap)
+	assert(controls.draft_bindings["Hold"] == "fire" and controls.bindings["Hold"] == "")
+	bindings_tap.position = controls._binding_rect(controls.GESTURES.size() + 1).get_center() - Vector2(200, 0)
+	controls._input(bindings_tap)
+	assert(not controls.editing_bindings and controls.bindings["Hold"] == "")
+	bindings_tap.position = controls._layout().bindings
+	controls._input(bindings_tap)
+	bindings_tap.position = controls._binding_rect(1).get_center() + Vector2(80, 0)
+	controls._input(bindings_tap)
+	var track: Rect2 = controls._sensitivity_track()
+	bindings_tap.position = track.get_center()
+	controls._input(bindings_tap)
+	bindings_tap.pressed = false
+	controls._input(bindings_tap)
+	assert(is_equal_approx(controls.draft_sensitivity, 1.25))
+	bindings_tap.pressed = true
+	bindings_tap.position = controls._binding_rect(controls.GESTURES.size() + 1).get_center() + Vector2(200, 0)
+	controls._input(bindings_tap)
+	assert(not controls.editing_bindings and controls.bindings["Hold"] == "fire")
+	controls._load_layout()
+	assert(controls.bindings["Hold"] == "fire")
+	assert(is_equal_approx(controls.aim_sensitivity, 1.25))
+	game.match_paused = false
+	look.pressed = true
+	controls._input(look)
+	controls.gesture_touches[look.index].started -= controls.HOLD_MS
+	controls._process(0.0)
+	assert(controls.holding_fire() and controls.take_fire())
+	look.pressed = false
+	controls._input(look)
+	assert(not controls.holding_fire() and not controls.take_fire())
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(controls.layout_path))
 	print("Mobile controls, multitouch, layout editing and persistence passed")
 	controls.queue_free()

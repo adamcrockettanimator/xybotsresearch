@@ -164,6 +164,7 @@ vec3 semantic_plane_distance_contrast(vec3 material_color, vec3 material_average
 }
 
 #include "res://scripts/coordinate_frame_daylight.gdshaderinc"
+#include "res://scripts/town_dirt.gdshaderinc"
 
 uniform float far_depth = 5.5;
 uniform bool use_town_dirt = false;
@@ -203,15 +204,8 @@ void fragment() {
 	vec4 result;
 	bool in_foundation_shadow = false;
 	if (use_town_dirt) {
-		vec2 texel = floor((cell_world + source_uv) * 64.0);
-		float fleck = fract(sin(dot(texel, vec2(127.1, 311.7))) * 43758.5453);
-		float grain = (floor(fleck * 4.0) - 1.5) * 0.014 / (1.0 + depth * 0.25);
-		result = vec4(vec3(0.74, 0.55, 0.29) + grain, 1.0);
 		vec2 ground_point = cell_world + source_uv;
-		// Compacted dirt through the middle, with rougher shoulders near the lots.
-		float shoulder = abs(ground_point.y - town_street_y) + fleck * 0.28;
-		float worn = 1.0 - smoothstep(1.05, 2.40, shoulder);
-		result.rgb = mix(result.rgb, result.rgb * vec3(0.95, 0.94, 0.90), worn);
+		result = vec4(town_dirt_color(ground_point, depth, town_street_y), 1.0);
 		float shade = 0.0;
 		for (int i = 0; i < TOWN_ROOF_LIMIT; i++) {
 			vec4 body = town_roof_bounds[i];

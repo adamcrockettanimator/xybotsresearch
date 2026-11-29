@@ -7,9 +7,10 @@ func _initialize() -> void:
 func run() -> void:
 	var wrapper: Node = load("res://coordinate_frame_navigation.tscn").instantiate()
 	root.add_child(wrapper)
-	await process_frame
-	await process_frame
 	var game = wrapper.get_node("CoordinateFrameGame")
+	game.single_player_combat_view = false # Attach both test cameras during the wrapper's deferred renderer setup.
+	await process_frame
+	await process_frame
 	game.set_process(false)
 	game.set_physics_process(false)
 	game.wall_edges.clear()

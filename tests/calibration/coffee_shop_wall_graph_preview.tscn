@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://e8qq4ir480cn"]
+
+[ext_resource type="PackedScene" path="res://gable_coffee_recording.tscn" id="1"]
+[ext_resource type="Script" uid="uid://dwjhpf6w7or8e" path="res://tests/calibration/coffee_shop_wall_graph_preview.gd" id="2"]
+
+[node name="CoffeeShopWallGraphPreview" unique_id=1720210259 instance=ExtResource("1")]
+script = ExtResource("2")
+outdoor_town_music_enabled = false
+show_floor_grid = false

@@ -20,16 +20,19 @@ func _run() -> void:
 	assert(state["reload_phase"] == "open")
 	game.held_keycodes[KEY_F] = true
 	game._process_combat(0.01)
-	assert(String(state["reload_phase"]).is_empty())
-	assert(state["pistol_ammo"] == 2)
+	assert(state["reload_phase"] == "open" and state["pistol_ammo"] == 3)
 	game.held_keycodes[KEY_F] = false
-	game._process_combat(0.01)
-	game._process_combat(0.4)
-	assert(state["pistol_ammo"] == 2 and String(state["reload_phase"]).is_empty())
+	game._process_combat(2.0)
+	assert(state["pistol_ammo"] == 6 and String(state["reload_phase"]).is_empty())
+	game.wave_upgrades.ranks["interrupt"] = 1
+	state["pistol_ammo"] = 3
 	game.held_keycodes[KEY_R] = true
 	game._process_combat(0.01)
 	assert(not String(state["reload_phase"]).is_empty())
 	game.held_keycodes[KEY_R] = false
+	game.held_keycodes[KEY_F] = true
+	game._process_combat(0.01)
+	assert(String(state["reload_phase"]).is_empty() and state["pistol_ammo"] == 2)
 	# The final round starts automatic reload. Holding fire must not cancel it
 	# when its first new round enters the cylinder.
 	state["reload_phase"] = ""
@@ -49,6 +52,6 @@ func _run() -> void:
 	game.held_keycodes[KEY_F] = true
 	game._process_combat(0.01)
 	assert(String(state["reload_phase"]).is_empty() or int(state["pistol_ammo"]) == 0)
-	print("Fire interrupts a loaded reload; empty auto-reload survives held fire")
+	print("Reload locks fire by default and allows fresh fire presses with Quick Draw")
 	game.queue_free()
 	quit()

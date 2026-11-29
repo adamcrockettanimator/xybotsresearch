@@ -90,16 +90,17 @@ const FLOOR_LIGHT_DITHER_FAR_HALF_WIDTH_PIXELS := 1.0
 const FLOOR_LIGHT_DITHER_STEPS := 4
 const TEMPLATE_CAMERA_REAR_OFFSET := 0.49
 # World-projected actors are intentionally shorter than a wall.  This value was
-# calibrated against the old corridor sprite sizes at useful mid-range depths,
+# calibrated against the native 64-pixel character art at useful mid-range depths,
 # but is now evaluated by the same perspective equation as the environment.
-const WORLD_ACTOR_HEIGHT := 0.36
+const CHARACTER_RENDER_METRICS = preload("res://scripts/character_render_metrics.gd")
+const WORLD_ACTOR_HEIGHT := CHARACTER_RENDER_METRICS.WORLD_BODY_HEIGHT
 # Bottom rail offset, rail spacing, plank height, and post height.
-const TOWN_FENCE_HEIGHTS := Vector4(0.12, 0.308, 0.0, 0.55) * WORLD_ACTOR_HEIGHT
+const TOWN_FENCE_HEIGHTS := Vector4(0.12, 0.308, 0.0, 0.55) * 0.36
 # Character height comes directly from the camera perspective, except that the
 # current camera square is capped at this largest safe display height. This
 # prevents same-cell blowups without introducing visible LOD-size jumps.
 const WORLD_ACTOR_NEAREST_CELL_DEPTH := 0.96
-const WORLD_ACTOR_LOD_MAX_HEIGHT := 48.0
+const WORLD_ACTOR_LOD_MAX_HEIGHT := CHARACTER_RENDER_METRICS.NATIVE_BODY_HEIGHT
 # A player can physically stand slightly behind the rear-biased camera origin
 # while still sharing its current cell. Keep that close body visible and draw
 # it from the protected nearest-cell display depth instead of clipping it.
@@ -160,6 +161,7 @@ var window_frame_top_texture: Texture2D
 var window_glass_middle_texture: Texture2D
 var window_shadow_bottom_texture: Texture2D
 var gpu_wall_shader: Shader
+var web_town_wall_shaders: Dictionary[String, Shader] = {}
 var gpu_wall_dummy_texture: ImageTexture
 var gpu_wall_base_mip_texture: Texture2D
 var gpu_wall_layer1_mip_texture: Texture2D
@@ -200,6 +202,7 @@ var floor_texture_index := 4
 var last_wall_entries: Array[Dictionary] = []
 var storefront_footprint_faces: Array[Dictionary] = []
 var storefront_physical_face_indices: Dictionary = {}
+var town_impact_surfaces: Dictionary = {}
 var view_cutaway_cache_enabled := false
 var view_cutaway_cache_origin := Vector2.INF
 var view_cutaway_cache: Dictionary = {}
@@ -328,6 +331,7 @@ var initialized := false
 var profile_pending_legacy_us := 0
 var profile_pending_player_us := 0
 var profile_pending_opponents_us := 0
+var profile_capture_enabled := false
 var profile_pending_combat_us := 0
 var profile_pending_map_us := 0
 var profile_pending_vfx_muzzle_smoke_us := 0
@@ -368,6 +372,8 @@ var profile_muzzle_smoke_count_sum := 0
 var profile_wall_dust_count_sum := 0
 var profile_debris_count_sum := 0
 var profile_blood_count_sum := 0
+var profile_pickup_count_sum := 0
+var profile_peak_frame_ms := 0.0
 var profile_vfx_muzzle_smoke_sum_us := 0
 var profile_vfx_trails_sum_us := 0
 var profile_vfx_trail_smoke_sum_us := 0
@@ -388,10 +394,12 @@ func _initialize() -> void:
 	if target_player_index < 0 or target_player_index >= controller.player_views.size():
 		push_error("Coordinate-frame renderer was attached before player %d exists." % target_player_index)
 		return
-	if not (OS.has_feature("web") or bool(get_tree().get_meta("grudge_public_build", false))):
+	profile_capture_enabled = "--profile-coordinate-runtime" in OS.get_cmdline_user_args() \
+		and not OS.has_feature("web")
+	if profile_capture_enabled:
 		RenderingServer.viewport_set_measure_render_time(get_viewport().get_viewport_rid(), true)
-	if target_player_index == 0 and not (OS.has_feature("web") or bool(get_tree().get_meta("grudge_public_build", false))):
-		_reset_profile_log()
+		if target_player_index == 0:
+			_reset_profile_log()
 	show_quad_outlines = false
 	show_projection_points = false
 	# All construction below deliberately uses the controller's currently-bound
@@ -449,6 +457,9 @@ func _initialize() -> void:
 		sky_material.set_shader_parameter("canvas_size", VIEW_SIZE)
 		sky_material.set_shader_parameter("focal_length", FOCAL_LENGTH)
 		sky_material.set_shader_parameter("camera_height", VIRTUAL_CAMERA_HEIGHT)
+		sky_material.set_shader_parameter("textured_exterior_ground",
+			controller.generated_town != null and controller.generated_town.textured_exterior_ground)
+		sky_material.set_shader_parameter("town_street_y", controller.TOWN_STREET_Y)
 		_set_town_lighting(sky_material)
 		runtime_black_backdrop.material = sky_material
 	coordinate_background = Sprite2D.new()
@@ -651,14 +662,14 @@ func _reset_profile_log() -> void:
 	if file == null:
 		push_warning("Could not create coordinate runtime profile log: %s" % ProjectSettings.globalize_path(PROFILE_LOG_PATH))
 		return
-	file.store_line("elapsed_s,player,samples,avg_total_ms,peak_total_ms,avg_legacy_ms,avg_player_ms,avg_opponents_ms,avg_combat_ms,avg_map_ms,avg_background_ms,avg_floor_ms,avg_ceiling_ms,avg_wall_ms,avg_upload_ms,avg_rebuild_ms,peak_rebuild_ms,avg_render_cpu_ms,avg_render_gpu_ms,avg_frame_setup_cpu_ms,avg_projectiles,avg_trails,avg_muzzle_smoke,avg_wall_dust,avg_debris,avg_blood,avg_vfx_muzzle_smoke_ms,avg_vfx_trails_ms,avg_vfx_trail_smoke_ms,avg_vfx_projectile_hot_ms,avg_vfx_wall_dust_ms,avg_vfx_blood_ms,avg_vfx_debris_ms")
+	file.store_line("elapsed_s,player,samples,avg_total_ms,peak_total_ms,avg_legacy_ms,avg_player_ms,avg_opponents_ms,avg_combat_ms,avg_map_ms,avg_background_ms,avg_floor_ms,avg_ceiling_ms,avg_wall_ms,avg_upload_ms,avg_rebuild_ms,peak_rebuild_ms,avg_render_cpu_ms,avg_render_gpu_ms,avg_frame_setup_cpu_ms,avg_projectiles,avg_trails,avg_muzzle_smoke,avg_wall_dust,avg_debris,avg_blood,avg_vfx_muzzle_smoke_ms,avg_vfx_trails_ms,avg_vfx_trail_smoke_ms,avg_vfx_projectile_hot_ms,avg_vfx_wall_dust_ms,avg_vfx_blood_ms,avg_vfx_debris_ms,wave,enemies,avg_pickups,engine_fps,peak_frame_ms")
 	file.close()
 	print("Coordinate runtime profile log: %s" % ProjectSettings.globalize_path(PROFILE_LOG_PATH))
 
 
 # _profile_record_frame: Adds one renderer frame to a one-second rolling sample.
 func _profile_record_frame(total_us: int) -> void:
-	if OS.has_feature("web") or bool(get_tree().get_meta("grudge_public_build", false)):
+	if not profile_capture_enabled:
 		return
 	var now_us := Time.get_ticks_usec()
 	if profile_window_start_us == 0:
@@ -688,6 +699,8 @@ func _profile_record_frame(total_us: int) -> void:
 	profile_wall_dust_count_sum += controller.active_wall_impact_smokes.size()
 	profile_debris_count_sum += controller.active_wall_debris.size()
 	profile_blood_count_sum += controller.active_blood_splatters.size()
+	profile_pickup_count_sum += controller.world_coins.size() + controller.world_hearts.size() + controller.world_barrel_guns.size() + int(not controller.machine_gun_pickup.is_empty())
+	profile_peak_frame_ms = maxf(profile_peak_frame_ms, controller.get_process_delta_time() * 1000.0)
 	profile_vfx_muzzle_smoke_sum_us += profile_pending_vfx_muzzle_smoke_us
 	profile_vfx_trails_sum_us += profile_pending_vfx_trails_us
 	profile_vfx_trail_smoke_sum_us += profile_pending_vfx_trail_smoke_us
@@ -723,6 +736,8 @@ func _profile_record_frame(total_us: int) -> void:
 	profile_wall_dust_count_sum = 0
 	profile_debris_count_sum = 0
 	profile_blood_count_sum = 0
+	profile_pickup_count_sum = 0
+	profile_peak_frame_ms = 0.0
 	profile_vfx_muzzle_smoke_sum_us = 0
 	profile_vfx_trails_sum_us = 0
 	profile_vfx_trail_smoke_sum_us = 0
@@ -734,8 +749,6 @@ func _profile_record_frame(total_us: int) -> void:
 
 # _append_profile_sample: Writes averages and spikes so quiet and moving poses are both diagnosable.
 func _append_profile_sample(elapsed_seconds: float) -> void:
-	if OS.has_feature("web") or bool(get_tree().get_meta("grudge_public_build", false)):
-		return
 	if profile_sample_count <= 0:
 		return
 	var divisor := float(profile_sample_count) * 1000.0
@@ -744,7 +757,9 @@ func _append_profile_sample(elapsed_seconds: float) -> void:
 		return
 	file.seek_end()
 	var sample_divisor := float(profile_sample_count)
-	file.store_line("%.3f,%d,%d,%.3f,%.3f,%.3f,%.3f,%.3f,%.3f,%.3f,%.3f,%.3f,%.3f,%.3f,%.3f,%.3f,%.3f,%.3f,%.3f,%.3f,%.2f,%.2f,%.2f,%.2f,%.2f,%.2f,%.3f,%.3f,%.3f,%.3f,%.3f,%.3f,%.3f" % [elapsed_seconds, target_player_index + 1, profile_sample_count, profile_total_sum_us / divisor, float(profile_total_peak_us) / 1000.0, profile_legacy_sum_us / divisor, profile_player_sum_us / divisor, profile_opponents_sum_us / divisor, profile_combat_sum_us / divisor, profile_map_sum_us / divisor, profile_background_sum_us / divisor, profile_floor_sum_us / divisor, profile_ceiling_sum_us / divisor, profile_wall_sum_us / divisor, profile_upload_sum_us / divisor, profile_rebuild_sum_us / divisor, float(profile_rebuild_peak_us) / 1000.0, profile_render_cpu_sum_ms / sample_divisor, profile_render_gpu_sum_ms / sample_divisor, profile_frame_setup_cpu_sum_ms / sample_divisor, float(profile_projectile_count_sum) / sample_divisor, float(profile_trail_count_sum) / sample_divisor, float(profile_muzzle_smoke_count_sum) / sample_divisor, float(profile_wall_dust_count_sum) / sample_divisor, float(profile_debris_count_sum) / sample_divisor, float(profile_blood_count_sum) / sample_divisor, profile_vfx_muzzle_smoke_sum_us / divisor, profile_vfx_trails_sum_us / divisor, profile_vfx_trail_smoke_sum_us / divisor, profile_vfx_projectile_hot_sum_us / divisor, profile_vfx_wall_dust_sum_us / divisor, profile_vfx_blood_sum_us / divisor, profile_vfx_debris_sum_us / divisor])
+	var row := "%.3f,%d,%d,%.3f,%.3f,%.3f,%.3f,%.3f,%.3f,%.3f,%.3f,%.3f,%.3f,%.3f,%.3f,%.3f,%.3f,%.3f,%.3f,%.3f,%.2f,%.2f,%.2f,%.2f,%.2f,%.2f,%.3f,%.3f,%.3f,%.3f,%.3f,%.3f,%.3f" % [elapsed_seconds, target_player_index + 1, profile_sample_count, profile_total_sum_us / divisor, float(profile_total_peak_us) / 1000.0, profile_legacy_sum_us / divisor, profile_player_sum_us / divisor, profile_opponents_sum_us / divisor, profile_combat_sum_us / divisor, profile_map_sum_us / divisor, profile_background_sum_us / divisor, profile_floor_sum_us / divisor, profile_ceiling_sum_us / divisor, profile_wall_sum_us / divisor, profile_upload_sum_us / divisor, profile_rebuild_sum_us / divisor, float(profile_rebuild_peak_us) / 1000.0, profile_render_cpu_sum_ms / sample_divisor, profile_render_gpu_sum_ms / sample_divisor, profile_frame_setup_cpu_sum_ms / sample_divisor, float(profile_projectile_count_sum) / sample_divisor, float(profile_trail_count_sum) / sample_divisor, float(profile_muzzle_smoke_count_sum) / sample_divisor, float(profile_wall_dust_count_sum) / sample_divisor, float(profile_debris_count_sum) / sample_divisor, float(profile_blood_count_sum) / sample_divisor, profile_vfx_muzzle_smoke_sum_us / divisor, profile_vfx_trails_sum_us / divisor, profile_vfx_trail_smoke_sum_us / divisor, profile_vfx_projectile_hot_sum_us / divisor, profile_vfx_wall_dust_sum_us / divisor, profile_vfx_blood_sum_us / divisor, profile_vfx_debris_sum_us / divisor]
+	row += ",%d,%d,%.2f,%d,%.3f" % [controller.town_wave_number, controller._living_enemy_count(), float(profile_pickup_count_sum) / sample_divisor, Engine.get_frames_per_second(), profile_peak_frame_ms]
+	file.store_line(row)
 	file.close()
 
 func _input(event: InputEvent) -> void:
@@ -989,6 +1004,15 @@ func _initialize_gpu_wall_renderer() -> void:
 	_rebuild_gpu_wall_sampling_textures()
 
 
+func _web_town_wall_shader(define: String) -> Shader:
+	if not web_town_wall_shaders.has(define):
+		# Bound the HLSL compiled on WebGL's first draw to the material in use.
+		var shader := Shader.new()
+		shader.code = gpu_wall_shader.code.replace("shader_type canvas_item;", "shader_type canvas_item;\n#define " + define)
+		web_town_wall_shaders[define] = shader
+	return web_town_wall_shaders[define]
+
+
 # _can_use_gpu_wall_renderer: Integer UV snapping is now a GPU shader option.
 # Only the optional multi-tap EWA experiment uses the CPU fallback for now.
 func _can_use_gpu_wall_renderer() -> bool:
@@ -1092,10 +1116,20 @@ func _rebuild_gpu_wall_surfaces(entries: Array[Dictionary]) -> int:
 			_bind_town_timber_batch(material, entry, batch, index, porch_runs[entry["variant"]["style"]])
 			sprite.z_index = entry["wall_draw_layer"]
 			continue
-		if material.shader != gpu_wall_shader:
-			material.shader = gpu_wall_shader
 		var variant: Dictionary = entry.get("variant", {})
-		material.set_shader_parameter("town_variant_role", int(variant.get("role", 0)))
+		var variant_role := int(variant.get("role", 0))
+		var wall_shader := gpu_wall_shader
+		if OS.has_feature("web") and town:
+			if fence:
+				wall_shader = _web_town_wall_shader("TOWN_WALL_FENCE_ONLY")
+			elif variant_role > 0:
+				var building: TownBuildingStyle = variant["style"]
+				wall_shader = _web_town_wall_shader("TOWN_WALL_GABLE_ONLY" if building.blueprint_gable else "TOWN_WALL_BUILDING_ONLY")
+			elif entry["generated_door"] and int(entry["storefront_paint"]) == 3:
+				wall_shader = _web_town_wall_shader("TOWN_WALL_DOOR_ONLY")
+		if material.shader != wall_shader:
+			material.shader = wall_shader
+		material.set_shader_parameter("town_variant_role", variant_role)
 		material.set_shader_parameter("town_wallpaper_enabled", not variant.is_empty())
 		if not variant.is_empty():
 			_bind_town_building_wall(material, variant["style"], entry)
@@ -1813,18 +1847,21 @@ func get_local_player_fan_draw_order_debug_entries() -> Array[Dictionary]:
 # blocks shots from both directions, but its impact art is not visible through
 # the opposite/back face.
 func _entry_matches_physical_edge(entry: Dictionary, edge_key: String) -> bool:
+	var surface: Dictionary = town_impact_surfaces.get(edge_key, {})
 	var shell_face := int(entry.get("storefront_footprint_face", -1))
-	return entry.get("edge_key", "") == edge_key or (shell_face >= 0 and storefront_physical_face_indices.get(edge_key, -1) == shell_face)
+	var render_key: String = entry.get("edge_key", "")
+	return render_key == edge_key or render_key == surface.get("render_key", null) or (shell_face >= 0 and storefront_physical_face_indices.get(edge_key, -1) == shell_face)
 
 
 func runtime_wall_impact_layer(edge_key: String, projectile_direction: Vector2) -> int:
 	if controller == null or projectile_direction.length_squared() <= 0.000001:
 		return -1
+	var surface: Dictionary = town_impact_surfaces.get(edge_key, {})
 	for entry in last_wall_entries:
 		if not _entry_matches_physical_edge(entry, edge_key):
 			continue
-		var world_a: Vector2 = entry.get("world_a", Vector2.ZERO)
-		var world_b: Vector2 = entry.get("world_b", Vector2.ZERO)
+		var world_a: Vector2 = surface.get("a", entry["world_a"])
+		var world_b: Vector2 = surface.get("b", entry["world_b"])
 		var edge_direction := world_b - world_a
 		if edge_direction.length_squared() <= 0.000001:
 			return -1
@@ -1834,6 +1871,8 @@ func runtime_wall_impact_layer(edge_key: String, projectile_direction: Vector2) 
 		var impact_side := -projectile_direction.normalized().dot(normal)
 		if viewer_side * impact_side <= 0.0001:
 			return -1
+		if not surface.is_empty():
+			return int(entry["wall_draw_layer"]) + 3
 		var depth := float(entry.get("depth", 0.0))
 		return controller._character_layer_for_view_depth(float(entry.get("cell_draw_depth", depth))) + 4
 	return -1
@@ -2000,6 +2039,68 @@ func _order_town_porch_against_facade(entries: Array[Dictionary], origin: Vector
 		for wall: Dictionary in frontages[building]:
 			if bounds.intersects(wall["quad_bounds"]):
 				wall["wall_draw_layer"] = mini(wall["wall_draw_layer"], timber["wall_draw_layer"] - 1)
+
+
+# A door hinged on the shell cannot cross a shell face within its swing.
+# Within the projected overlap, the wall is in front exactly when its plane
+# separates the camera from the leaf. Keep the wall's own apertures and
+# cutaway coverage by compositing the original carriers in that order.
+func _order_gable_doors_against_shell(entries: Array[Dictionary], origin: Vector2) -> void:
+	var leaves: Array[Dictionary] = []
+	for entry in entries:
+		if entry["storefront_open_leaf"] and entry["gable_door_building"] != null:
+			leaves.append(entry)
+	for leaf in leaves:
+		var building: TownBuildingStyle = leaf["gable_door_building"]
+		var center: Vector2 = (leaf["world_a"] + leaf["world_b"]) * 0.5
+		var bounds: Rect2 = leaf["quad_bounds"]
+		var count := entries.size()
+		var leaf_index := entries.find(leaf)
+		# Canvas orders by layer first, then by carrier submission order.
+		var leaf_order := int(leaf["wall_draw_layer"]) * count + leaf_index
+		var foreground_index := -1
+		var foreground_order := leaf_order
+		var background_index := -1
+		var background_order := leaf_order
+		var foreground_limit := 4096
+		var background_limit := -4096
+		for index in count:
+			var wall := entries[index]
+			var variant: Dictionary = wall["variant"]
+			if variant.get("style") != building or variant.get("role") not in [1, 2, 3]:
+				continue
+			if not bounds.intersects(wall["quad_bounds"]) or not _wall_quads_overlap(leaf["quad"], wall["quad"]):
+				continue
+			var wall_start: Vector2 = wall["world_a"]
+			var span: Vector2 = wall["world_b"] - wall_start
+			var leaf_side := span.cross(center - wall_start)
+			var camera_side := span.cross(origin - wall_start)
+			if is_zero_approx(leaf_side) or is_zero_approx(camera_side):
+				continue
+			var wall_layer: int = wall["wall_draw_layer"]
+			var order := wall_layer * count + index
+			if leaf_side * camera_side < 0.0:
+				foreground_limit = mini(foreground_limit, wall_layer - 2)
+				if order < foreground_order:
+					foreground_index = index
+					foreground_order = order
+			else:
+				background_limit = maxi(background_limit, wall_layer + 2)
+				if order > background_order:
+					background_index = index
+					background_order = order
+		# Reserve a layer for world props between the leaf and the shell.
+		# If there is no room, retain the wall-to-wall submission-order fallback.
+		if background_limit <= foreground_limit:
+			leaf["wall_draw_layer"] = clampi(leaf["wall_draw_layer"], background_limit, foreground_limit)
+			continue
+		var anchor := foreground_index if foreground_index >= 0 else background_index
+		if anchor < 0:
+			continue
+		leaf["wall_draw_layer"] = entries[anchor]["wall_draw_layer"]
+		entries.remove_at(leaf_index)
+		var insertion := anchor - int(leaf_index < anchor) + int(foreground_index < 0)
+		entries.insert(insertion, leaf)
 
 
 func _project_town_timber_bounds(lower: Vector3, upper: Vector3, origin: Vector2, forward: Vector2, right: Vector2) -> PackedVector2Array:
@@ -2811,6 +2912,10 @@ func _town_lintel_key(a: Vector2, b: Vector2) -> String:
 
 
 func _initialize_town_building_walls(physical: Array) -> void:
+	for edge: Dictionary in physical:
+		if edge.has("town_shell_span"):
+			var span: PackedVector2Array = edge["town_shell_span"]
+			town_impact_surfaces[edge["key"]] = {"a": edge["a"], "b": edge["b"], "render_key": _town_lintel_key(span[0], span[1])}
 	for definition in controller.TOWN_BUILDINGS:
 		var building: TownBuildingStyle = definition
 		var roof_top := building.eave + building.rise
@@ -2901,10 +3006,17 @@ func _append_town_timber_batches(building: TownBuildingStyle) -> void:
 			continue
 		var count := group.size()
 		assert(count <= 48)
+		var render_key := "town_timber_run_%d" % town_variant_porch_faces.size()
 		var group_min := Vector3.INF
 		var group_max := -Vector3.INF
 		for index in count:
 			var member: Dictionary = group[index]
+			if member.get("porch_post", false) or member.get("porch_guard", false):
+				var corners := TownBuildingStyle.porch_timber_corners(member)
+				for side in corners.size():
+					var start := corners[side]
+					var end := corners[(side + 1) % corners.size()]
+					town_impact_surfaces[controller._physical_edge_key(start, end)] = {"a": start, "b": end, "render_key": render_key}
 			var a: Vector2 = member["a"]
 			var b: Vector2 = member["b"]
 			var padding := (b - a).orthogonal().normalized().abs() * float(member["thickness"]) * 0.5
@@ -2930,12 +3042,11 @@ func _append_town_timber_batches(building: TownBuildingStyle) -> void:
 		minimums[group_index] = group_min
 		maximums[group_index] = group_max
 		counts[group_index] = count
-		var index := town_variant_porch_faces.size()
 		var across := group_index < 2
 		var a := Vector2(group_min.x, edge) if across else Vector2((group_min.x + group_max.x) * 0.5, group_min.y)
 		var b := Vector2(group_max.x, edge) if across else Vector2(a.x, group_max.y)
 		town_variant_porch_faces.append({
-			"key": "town_timber_run_%d" % index, "a": a, "b": b,
+			"key": render_key, "a": a, "b": b,
 			"variant": {"style": building, "role": 9, "top": group_max.z},
 			"timber_batch": {"geometry": geometry, "run": group_index, "count": count, "minimum": group_min, "maximum": group_max},
 		})
@@ -3077,6 +3188,7 @@ func _visible_wall_entries() -> Array[Dictionary]:
 			"storefront_open_leaf": bool(edge.get("open_leaf", false)),
 			"storefront_style": edge.get("storefront_style", controller.STOREFRONT_STYLE),
 			"generated_door": bool(edge.get("generated_door", false)),
+			"gable_door_building": edge.get("gable_door_building"),
 			"gable_door_kit": edge.get("gable_door_kit"),
 			"gable_knob_uv": edge.get("gable_knob_uv", Vector2.ZERO),
 			"gable_knob_normal": edge.get("gable_knob_normal", Vector2.ZERO),
@@ -3150,6 +3262,8 @@ func _visible_wall_entries() -> Array[Dictionary]:
 			var b: Vector2 = entry["world_b"]
 			if camera_origin.y < front and int(entry["storefront_paint"]) in [1, 3] and is_equal_approx(a.y, front) and is_equal_approx(b.y, front) and not entry["local_player_fan_contact"]:
 				entry["wall_draw_layer"] -= 2
+		if _can_use_gpu_wall_renderer():
+			_order_gable_doors_against_shell(result, camera_origin)
 	return result
 
 
@@ -3427,7 +3541,8 @@ func _point_to_segment_distance_squared(point: Vector2, a: Vector2, b: Vector2) 
 # cutaway-wall decision as this renderer's wall pass. Combat VFX calls this
 # instead of independently treating a locally hidden camera obstruction as
 # opaque, while every other real wall remains a visual blocker.
-func runtime_world_point_has_clear_camera_line_for_current_pose(target_world: Vector2, see_through_porch_rail := false, projectile_height := -1.0) -> bool:
+func runtime_world_point_has_clear_camera_line_for_current_pose(target_world: Vector2,
+		see_through_porch_rail := false, projectile_height := -1.0, see_through_town_fence := false) -> bool:
 	var forward: Vector2 = controller._view_forward_vector().normalized()
 	var right: Vector2 = controller._view_right_vector().normalized()
 	var camera_origin := _runtime_camera_origin(forward, right)
@@ -3448,6 +3563,8 @@ func runtime_world_point_has_clear_camera_line_for_current_pose(target_world: Ve
 		if projectile_height < 0.0 and edge.get("projectile_only", false):
 			continue
 		if ignored_obstruction_keys.has(String(edge["key"])) or (see_through_porch_rail and edge.get("porch_rail", false)):
+			continue
+		if see_through_town_fence and controller.outdoor_town and _is_exterior_wall_entry({"world_a": a, "world_b": b}):
 			continue
 		var hit_distance: float = controller._ray_segment_hit_distance_limited(camera_origin, direction, Vector2(edge["a"]), Vector2(edge["b"]), maximum_distance)
 		if hit_distance >= 0.0 and hit_distance < target_distance - 0.002:

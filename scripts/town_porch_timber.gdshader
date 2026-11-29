@@ -32,6 +32,12 @@ uniform bool gable_porch_behind_wall = false;
 uniform vec4 gable_porch_wall;
 uniform vec4 outline_color : source_color;
 
+int timber_run_member_count(int run) {
+	if (run == 0) return member_count.x;
+	if (run == 1) return member_count.y;
+	return run == 2 ? member_count.z : member_count.w;
+}
+
 float timber_screen_x(vec2 world) {
 	vec2 offset = world - camera_origin;
 	return projection_center.x + dot(offset, camera_right) * focal_length / max(dot(offset, camera_forward), 0.005);
@@ -102,7 +108,7 @@ float timber_joint_shadow(vec3 point, int receiver, float face, bool header, flo
 	for (int run = 0; run < 4; run++) {
 		if (any(lessThan(point, group_lower[run] - reach)) ||
 				any(greaterThan(point, group_upper[run] + reach))) continue;
-		for (int i = 0; i < member_count[run]; i++) {
+		for (int i = 0; i < timber_run_member_count(run); i++) {
 			int index = run * 48 + i;
 			if (index == receiver) continue;
 			vec4 lower = member_lower[index];
@@ -119,11 +125,11 @@ float timber_joint_shadow(vec3 point, int receiver, float face, bool header, flo
 					axis == 1 && rafter);
 			if (!attaches) continue;
 			vec3 center = (lower.xyz + upper.xyz) * 0.5;
-			if (axis < 2 && (center[axis] - receiver_center[axis]) * sign(face) <= 0.0) continue;
+			if (axis < 2 && (town_axis_component(center, axis) - town_axis_component(receiver_center, axis)) * sign(face) <= 0.0) continue;
 			vec3 local = vec3(point.xy, point.z - dot(point.xy - lower.xy, slope));
 			vec3 clearance = max(max(lower.xyz - local, local - upper.xyz), vec3(0.0));
 			if (brace) clearance.z = max(clearance.z, point.z - (eave_height - 0.037));
-			if (axis < 2 && clearance[axis] > 0.002) continue;
+			if (axis < 2 && town_axis_component(clearance, axis) > 0.002) continue;
 			nearest = min(nearest, length(clearance));
 		}
 	}
@@ -164,7 +170,7 @@ void fragment() {
 	vec3 member_upper_bound;
 	vec2 member_slope;
 	float post_ink = 0.0;
-	for (int i = 0; i < member_count[run_index]; i++) {
+	for (int i = 0; i < timber_run_member_count(run_index); i++) {
 		int index = run_index * 48 + i;
 		vec3 lower = member_lower[index].xyz;
 		vec3 upper = member_upper[index].xyz;
@@ -216,7 +222,7 @@ void fragment() {
 	for (int run = 0; run < 4; run++) {
 		if ((occluding_runs & (1 << run)) == 0) continue;
 		if (town_wood_box_hit(eye, ray, group_lower[run], group_upper[run]).x < 0.0) continue;
-		for (int i = 0; i < member_count[run]; i++) {
+		for (int i = 0; i < timber_run_member_count(run); i++) {
 			vec3 local;
 			float other = timber_hit(run * 48 + i, eye, ray, local).x;
 			if (other >= 0.075 && other < depth - 0.0008 &&
@@ -245,15 +251,16 @@ void fragment() {
 			// A post's leading corner belongs to just one face. Transfer its
 			// highlight between faces as the view turns around the corner.
 			vec2 toward_eye = normalize(member_to_eye);
-			float apparent_width = abs(toward_eye[axis]) * size[across];
-			float other_width = abs(toward_eye[across]) * size[axis];
+			float apparent_width = abs(town_axis_component(toward_eye, axis)) * town_axis_component(size, across);
+			float other_width = abs(town_axis_component(toward_eye, across)) * town_axis_component(size, axis);
 			float ownership = smoothstep(0.42, 0.58, apparent_width / max(apparent_width + other_width, 0.0001));
 			// Project the corner and pick the first pixel centre inside this face.
 			// A world-width strip can otherwise fall between adjacent columns.
-			vec2 corner = point.xy;
-			corner[across] = toward_eye[across] > 0.0 ? member_upper_bound[across] : member_lower_bound[across];
-			vec2 inner = corner;
-			inner[across] = toward_eye[across] > 0.0 ? member_lower_bound[across] : member_upper_bound[across];
+			bool upper_corner = town_axis_component(toward_eye, across) > 0.0;
+			float upper = town_axis_component(member_upper_bound, across);
+			float lower = town_axis_component(member_lower_bound, across);
+			vec2 corner = town_with_axis_component(point, across, upper_corner ? upper : lower).xy;
+			vec2 inner = town_with_axis_component(point, across, upper_corner ? lower : upper).xy;
 			vec2 corner_delta = corner - camera_origin;
 			vec2 inner_delta = inner - camera_origin;
 			float corner_depth = dot(corner_delta, camera_forward);
@@ -262,9 +269,9 @@ void fragment() {
 			float inner_x = projection_center.x + dot(inner_delta, camera_right) * focal_length / max(inner_depth, 0.0001);
 			float edge_column = inner_x >= edge_x ? ceil(edge_x - 0.5) : floor(edge_x - 0.5);
 			rim = float(floor(pixel.x) == edge_column) * ownership *
-				smoothstep(0.05, 0.26, abs(toward_eye[across])) *
+				smoothstep(0.05, 0.26, abs(town_axis_component(toward_eye, across))) *
 				smoothstep(1.5, 3.5, apparent_width / pixel_world);
-		} else if (size[across] >= size[axis]) {
+		} else if (town_axis_component(size, across) >= town_axis_component(size, axis)) {
 			// Select a logical row on the face at each column, including
 			// sloped braces, rather than sampling a subpixel world band.
 			float edge_y = pixel.y - from_upper.z / pixel_world;

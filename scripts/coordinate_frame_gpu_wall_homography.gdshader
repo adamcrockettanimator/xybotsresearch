@@ -1,6 +1,8 @@
 shader_type canvas_item;
 render_mode unshaded;
 
+#include "res://scripts/coordinate_frame_bayer2.gdshaderinc"
+
 // One canvas item per visible wall. The fragment shader intersects a camera
 // ray with the wall span and evaluates its materials on the logical pixel grid.
 
@@ -135,16 +137,6 @@ bool wall_ray_uv(vec2 pixel, out vec2 source_uv, out float depth) {
 	if (world_height < face_bottom || world_height > top) return false;
 	source_uv = vec2(segment_u, (top - world_height) / (top - face_bottom));
 	return true;
-}
-
-float bayer2(vec2 pixel) {
-	float x = mod(floor(pixel.x), 2.0);
-	float y = mod(floor(pixel.y), 2.0);
-	return 2.0 * x + 3.0 * y - 4.0 * x * y;
-}
-
-float bayer2_threshold(vec2 pixel) {
-	return (bayer2(pixel) + 0.5) / 4.0;
 }
 
 float bayer4_threshold(vec2 pixel) {
@@ -1319,6 +1311,9 @@ void fragment() {
 	if (quantize_logical_pixels) {
 		pixel = floor(pixel) + vec2(0.5);
 	}
+#ifdef TOWN_WALL_FENCE_ONLY
+	COLOR = town_fence_pixel(pixel);
+#else
 	float eye_slope = (pixel.y - horizon_y - projection_offset.y) / focal_length;
 	vec2 cap_ray = vec2(0.0);
 	float cap_depth = -1.0;
@@ -1403,10 +1398,18 @@ void fragment() {
 		bool vaulted_lining = inward_vault && world_height <= crown_height;
 		if (vaulted_wall) room_wall = use_town_room_shading && vaulted_lining;
 		bool exterior_light = (use_daylight || exposed_facade) && !room_wall && !vaulted_lining;
+#ifdef TOWN_WALL_DOOR_ONLY
+		result = storefront_door_surface(source_uv, uv_x, pixel, ray_depth, glint);
+		result.rgb *= exterior_light ? 1.0 : 0.72;
+#else
 		if ((town_variant_role >= 4 && town_variant_role <= 7) || town_variant_role == 10) {
 			result = town_porch_paint(wall_world_position, world_height, source_uv);
 			result.rgb *= storefront_sunlight();
+#if defined(TOWN_WALL_BUILDING_ONLY) || defined(TOWN_WALL_GABLE_ONLY)
+		} else {
+#else
 		} else if (town_variant_role > 0) {
+#endif
 			float width = length(wall_world_b - wall_world_a);
 			float world_pixel = abs(uv_x.x - source_uv.x) * width;
 			bool lined = vaulted_wall ? vaulted_lining : town_variant_role == 8 || ((!use_daylight || room_wall) && world_height < town_ceiling_height);
@@ -1426,6 +1429,7 @@ void fragment() {
 			}
 			result = town_variant_role == 8 ? lining : town_building_paint(wall_world_position, pixel, world_height,
 				ray_depth, world_pixel, use_daylight, lining, structural_outline, contact_shadow);
+#if !defined(TOWN_WALL_BUILDING_ONLY) && !defined(TOWN_WALL_GABLE_ONLY)
 		} else if (corner_post) {
 			vec3 timber = storefront_corner_timber(wall_world_position, pixel, ray_depth,
 				storefront_footprint, storefront_construction.x, storefront_trim.rgb, false);
@@ -1465,7 +1469,9 @@ void fragment() {
 			result.a = top.a + bottom.a * (1.0 - top.a);
 		} else {
 			result = nearest_sample(base_texture, source_uv, base_texture_size, false, mip_level);
+#endif
 		}
+#endif
 		if (storefront_paint == 1) result = storefront_door_casing(result, source_uv, ray_depth);
 		if (storefront_paint != 0) {
 			if (exterior_light) result.rgb *= storefront_sunlight();
@@ -1523,4 +1529,5 @@ void fragment() {
 			COLOR = vec4(mix(shaded, vec3(1.0), glint), result.a * cutaway_opacity);
 		}
 	}
+#endif
 }

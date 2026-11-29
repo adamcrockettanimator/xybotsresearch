@@ -1,14 +1,14 @@
-[gd_resource type="Resource" script_class="TownLevelRecipe" load_steps=5 format=3]
+[gd_resource type="Resource" script_class="TownLevelRecipe" format=3 uid="uid://cy67pxeuv7pjw"]
 
-[ext_resource type="Script" path="res://scripts/town_level_recipe.gd" id="1"]
-[ext_resource type="Script" path="res://scripts/town_lot_recipe.gd" id="2"]
+[ext_resource type="Script" uid="uid://dk8htetkqqx4w" path="res://scripts/town_level_recipe.gd" id="1"]
+[ext_resource type="Script" uid="uid://c3kr8dlcd3xqm" path="res://scripts/town_lot_recipe.gd" id="2"]
 [ext_resource type="Resource" path="res://resources/town_coffee_kit.tres" id="3"]
 
 [sub_resource type="Resource" id="RecordingShop"]
 script = ExtResource("2")
-sign_text = "COFFEE"
 blueprint_gable = true
 prototype_yard = true
+high_back_bench = true
 
 [resource]
 script = ExtResource("1")
@@ -18,4 +18,9 @@ include_prototypes = false
 populate_pickups = false
 square_bounds = true
 alley_cells = 2
-street_cells = 2
+textured_exterior_ground = true
+cactus_positions = PackedVector2Array(4.22, 1.60, 0.52, 0.55, 6.42, 0.52, 0.48, 6.47, 6.48, 6.48, 1.60, -0.90, 5.85, -1.80, -1.20, 2.65, -2.20, 5.80, 7.92, 1.90, 8.50, 5.25, 2.35, 8.20, 5.30, 9.40)
+cover_crates = PackedVector2Array(1.34, 1.13, 0.97, 3.74, 2.16, 5.52, 5.44, 0.91, 5.1, 3.46, 4.82, 5.85)
+cover_barrels = PackedVector2Array(1.56, 1.26, 1.19, 3.61, 5.66, 1.04, 5.25, 3.675, 5.04, 5.77, 3.42, 4.58)
+cover_walkways = PackedVector4Array(2.55, 3.84, 2.89, 3.84, 4.80, 4.38, 4.12, 4.38, 3.0, 5.70, 3.0, 5.11)
+grass_clumps = PackedVector4Array(0.27, 0.30, 0.98, 0.93, 0.95, 0.19, 0.75, 0.79, 1.18, 0.23, 0.97, 1.1, 2.43, 0.21, 1.15, 1.2, 3.81, 0.28, 0.84, 0.9, 4.07, 0.18, 1.03, 1.15, 5.42, 0.21, 0.87, 0.91, 6.72, 0.27, 1.09, 1.13, 6.81, 1.29, 0.83, 0.87, 6.71, 1.65, 1.16, 1.22, 6.79, 3.06, 0.97, 1.08, 6.69, 4.31, 0.88, 0.87, 6.76, 4.63, 1.16, 1.16, 6.78, 6.16, 0.92, 1.06, 6.21, 6.73, 0.91, 0.89, 4.63, 6.77, 1.14, 1.18, 4.35, 6.74, 0.95, 0.88, 2.83, 6.78, 0.93, 1.0, 1.73, 6.72, 1.01, 1.13, 0.19, 6.21, 1.09, 1.23, 0.27, 4.92, 0.77, 0.88, 0.22, 4.63, 0.97, 1.12, 0.19, 3.33, 1.12, 1.16, 0.28, 1.84, 1.02, 0.91, 0.19, 1.57, 0.90, 1.02, -0.23, 1.48, 0.84, 0.90, -0.35, 3.76, 0.94, 1.04, -0.22, 5.92, 0.78, 0.92, 1.74, 7.24, 0.89, 0.98, 4.08, 7.28, 0.94, 1.06, 7.24, 4.68, 0.88, 1.0, 7.31, 2.18, 0.81, 0.96, 4.82, -0.23, 0.87, 1.02, 2.08, -0.31, 0.81, 0.91)

@@ -59,7 +59,7 @@ func _ready() -> void:
 	actions.add_child(save)
 	add_child(actions)
 	var hint := Label.new()
-	hint.text = "Click the actual barrel tip. Blue=right, orange=left, magenta=currently placing. Anchors are animation defaults; frame overrides can be added later."
+	hint.text = "Click the actual barrel tip for the selected frame. Blue=right, orange=left, magenta=currently placing. Clearing a frame override restores the animation default."
 	hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	add_child(hint)
 	_load_frames()
@@ -137,14 +137,14 @@ func _select_hand(hand: StringName) -> void:
 
 func _on_anchor_placed(hand: StringName, pixel: Vector2i) -> void:
 	_ensure_library()
-	library.set_anchor(animation_name, hand, pixel)
+	library.set_anchor(animation_name, hand, pixel, int(frame_slider.value))
 	_refresh_canvas()
 
 
 func _clear_selected_anchor() -> void:
 	if library == null:
 		return
-	library.clear_anchor(animation_name, canvas.selected_hand)
+	library.clear_anchor(animation_name, canvas.selected_hand, int(frame_slider.value))
 	_refresh_canvas()
 
 
@@ -163,7 +163,7 @@ func _refresh_canvas() -> void:
 	var frame_anchors: Dictionary = {}
 	if library != null:
 		for hand in [&"right", &"left"]:
-			var point: Variant = library.get_anchor(animation_name, hand)
+			var point: Variant = library.get_anchor(animation_name, hand, frame_index)
 			if point is Vector2i:
 				frame_anchors[String(hand)] = point
 	canvas.set_frame(frame_texture, frame_anchors)

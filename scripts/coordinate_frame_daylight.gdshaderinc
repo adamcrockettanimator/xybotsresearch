@@ -34,11 +34,14 @@ float town_outdoor_depth(vec2 origin, vec2 target, float depth) {
 		float enter = 0.0;
 		float exit = 1.0;
 		for (int axis = 0; axis < 2; axis++) {
-			if (abs(delta[axis]) < 0.00001) {
-				if (origin[axis] <= room_bounds[axis] || origin[axis] >= room_bounds[axis + 2]) exit = 0.0;
+			float start = axis == 0 ? origin.x : origin.y;
+			float step = axis == 0 ? delta.x : delta.y;
+			vec2 bounds = axis == 0 ? room_bounds.xz : room_bounds.yw;
+			if (abs(step) < 0.00001) {
+				if (start <= bounds.x || start >= bounds.y) exit = 0.0;
 			} else {
-				float a = (room_bounds[axis] - origin[axis]) / delta[axis];
-				float b = (room_bounds[axis + 2] - origin[axis]) / delta[axis];
+				float a = (bounds.x - start) / step;
+				float b = (bounds.y - start) / step;
 				enter = max(enter, min(a, b));
 				exit = min(exit, max(a, b));
 			}

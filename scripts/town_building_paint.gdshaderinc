@@ -13,7 +13,11 @@ uniform bool town_variant_outside;
 uniform vec2 town_variant_opening;
 uniform bool town_variant_shed_roof = false;
 uniform bool town_variant_generated = false;
+#ifdef TOWN_WALL_GABLE_ONLY
+const bool town_gable_blueprint = true;
+#else
 uniform bool town_gable_blueprint = false;
+#endif
 uniform vec4 town_gable_outline : source_color;
 uniform vec4 town_gable_roof_metal : source_color;
 uniform bool town_gable_room_view = false;
@@ -337,19 +341,54 @@ float town_gable_post_ink(vec2 world, vec2 pixel, bool end_wall, float inset_wid
 	return 1.0 - smoothstep(1.0, 2.3, width);
 }
 
+// Paint the Coffee Shop's overlapping exterior boards. The wall shader calls
+// this for each fragment (a candidate pixel on the projected wall). Its inputs
+// here describe the point where the camera ray meets the wall:
+//   wood         - the base red, green, and blue values (a vec3).
+//   height       - the hit point's height in game world units.
+//   pixel_height - how much wall height one logical game pixel covers there.
+//   detail       - 0 for plain wood, 1 for the full siding treatment.
+// The result is a color. The caller handles openings, trim, and lighting.
 vec3 town_gable_cladding(vec3 wood, float height, float pixel_height, float detail) {
+	// A course is a horizontal row of siding. The profile holds the first
+	// course's height (x), the spacing (y), and the lap thickness (z).
+	// Subtract the starting height and divide by the spacing to count boards.
+	// If course is 3.25, floor(course) is board 3 and fract(course) is 0.25,
+	// one quarter of the way up that board. The pattern repeats each course.
 	float course = (height - town_gable_siding_profile.x) / town_gable_siding_profile.y;
 	float phase = fract(course);
 	float lip = town_gable_siding_profile.z / town_gable_siding_profile.y;
+
+	// smoothstep(a, b, x) eases from 0 to 1 as x goes from a to b. Subtract
+	// it from 1 to reverse the fade. The lap fades when the whole building's
+	// detail setting is low OR when a pixel covers too much of a board.
+	// Broad board bands survive to a larger pixel height than the thin lap.
 	float near_detail = smoothstep(0.25, 0.80, storefront_siding_detail)
 		* (1.0 - smoothstep(0.023, 0.044, pixel_height));
 	float course_blocks = 1.0 - smoothstep(0.047, 0.085, pixel_height);
+
+	// Give each course a stable value between 0 and 1. Every pixel in the
+	// same board starts with the same whole board number, so the variation
+	// stays on the boards as the camera moves. mix(a, b, t) blends from a
+	// at t = 0 to b at t = 1. Here it picks a tone between two endpoints.
+	// 0.92 is the plain-wood multiplier. Below 1 darkens the base color.
 	float variance = fract(floor(course) * 0.618);
 	float flat_tone = 0.92 * mix(storefront_siding_distant_variation.x, storefront_siding_distant_variation.y, variance);
 	float flat_board = mix(0.92, flat_tone, 0.68 * course_blocks);
+
+	// Close up, the board face shades from lighter low on the board to
+	// darker near the top. The projecting lap casts a darker strip at the
+	// bottom of each course. Try changing 0.57 to 0.75 to lighten that strip.
+	// pixel_height / spacing expresses one pixel as a fraction of a board.
+	// Use that to help the lap stay visible, capped at 34% of the board for
+	// the pixel-driven widening. max() preserves the physical lap thickness.
 	float face = mix(1.13, 0.91, smoothstep(lip, 1.0, phase));
 	float underside = max(lip, min(pixel_height / town_gable_siding_profile.y, 0.34));
 	float beveled = phase < underside ? 0.57 : face;
+
+	// Start with the beveled board plus a little color variation. Blend it
+	// toward flat boards as near_detail falls, then toward plain wood as
+	// detail falls. Multiply all three RGB channels by that final brightness.
 	return wood * mix(0.92, mix(flat_board, mix(0.97, 1.025, variance) * beveled, near_detail), detail);
 }
 
@@ -403,7 +442,9 @@ float town_gable_lining_top(vec2 world) {
 bool town_gable_room_face(vec2 world) {
 	vec2 center = (town_variant_bounds.xy + town_variant_bounds.zw) * 0.5;
 	int axis = town_variant_role == 3 ? 0 : 1;
-	return (world[axis] - center[axis]) * (town_camera_origin[axis] - world[axis]) < 0.0;
+	vec2 from_center = world - center;
+	vec2 toward_camera = town_camera_origin - world;
+	return (axis == 0 ? from_center.x * toward_camera.x : from_center.y * toward_camera.y) < 0.0;
 }
 
 vec4 town_building_paint(vec2 world, vec2 pixel, float height, float depth, float across_per_pixel,

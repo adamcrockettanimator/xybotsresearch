@@ -1,82 +1,64 @@
 [gd_resource type="SpriteFrames" load_steps=49 format=3]
 
-[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_CrouchWalkReload_8Dir/N/N_001.png" id="N_001"]
-[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_CrouchWalkReload_8Dir/N/N_002.png" id="N_002"]
-[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_CrouchWalkReload_8Dir/N/N_003.png" id="N_003"]
-[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_CrouchWalkReload_8Dir/N/N_004.png" id="N_004"]
-[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_CrouchWalkReload_8Dir/N/N_005.png" id="N_005"]
-[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_CrouchWalkReload_8Dir/N/N_006.png" id="N_006"]
-[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_CrouchWalkReload_8Dir/NE/NE_001.png" id="NE_001"]
-[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_CrouchWalkReload_8Dir/NE/NE_002.png" id="NE_002"]
-[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_CrouchWalkReload_8Dir/NE/NE_003.png" id="NE_003"]
-[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_CrouchWalkReload_8Dir/NE/NE_004.png" id="NE_004"]
-[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_CrouchWalkReload_8Dir/NE/NE_005.png" id="NE_005"]
-[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_CrouchWalkReload_8Dir/NE/NE_006.png" id="NE_006"]
-[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_CrouchWalkReload_8Dir/E/E_001.png" id="E_001"]
-[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_CrouchWalkReload_8Dir/E/E_002.png" id="E_002"]
-[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_CrouchWalkReload_8Dir/E/E_003.png" id="E_003"]
-[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_CrouchWalkReload_8Dir/E/E_004.png" id="E_004"]
-[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_CrouchWalkReload_8Dir/E/E_005.png" id="E_005"]
-[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_CrouchWalkReload_8Dir/E/E_006.png" id="E_006"]
-[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_CrouchWalkReload_8Dir/SE/SE_001.png" id="SE_001"]
-[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_CrouchWalkReload_8Dir/SE/SE_002.png" id="SE_002"]
-[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_CrouchWalkReload_8Dir/SE/SE_003.png" id="SE_003"]
-[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_CrouchWalkReload_8Dir/SE/SE_004.png" id="SE_004"]
-[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_CrouchWalkReload_8Dir/SE/SE_005.png" id="SE_005"]
-[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_CrouchWalkReload_8Dir/SE/SE_006.png" id="SE_006"]
-[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_CrouchWalkReload_8Dir/S/S_001.png" id="S_001"]
-[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_CrouchWalkReload_8Dir/S/S_002.png" id="S_002"]
-[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_CrouchWalkReload_8Dir/S/S_003.png" id="S_003"]
-[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_CrouchWalkReload_8Dir/S/S_004.png" id="S_004"]
-[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_CrouchWalkReload_8Dir/S/S_005.png" id="S_005"]
-[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_CrouchWalkReload_8Dir/S/S_006.png" id="S_006"]
-[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_CrouchWalkReload_8Dir/SW/SW_001.png" id="SW_001"]
-[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_CrouchWalkReload_8Dir/SW/SW_002.png" id="SW_002"]
-[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_CrouchWalkReload_8Dir/SW/SW_003.png" id="SW_003"]
-[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_CrouchWalkReload_8Dir/SW/SW_004.png" id="SW_004"]
-[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_CrouchWalkReload_8Dir/SW/SW_005.png" id="SW_005"]
-[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_CrouchWalkReload_8Dir/SW/SW_006.png" id="SW_006"]
-[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_CrouchWalkReload_8Dir/W/W_001.png" id="W_001"]
-[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_CrouchWalkReload_8Dir/W/W_002.png" id="W_002"]
-[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_CrouchWalkReload_8Dir/W/W_003.png" id="W_003"]
-[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_CrouchWalkReload_8Dir/W/W_004.png" id="W_004"]
-[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_CrouchWalkReload_8Dir/W/W_005.png" id="W_005"]
-[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_CrouchWalkReload_8Dir/W/W_006.png" id="W_006"]
-[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_CrouchWalkReload_8Dir/NW/NW_001.png" id="NW_001"]
-[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_CrouchWalkReload_8Dir/NW/NW_002.png" id="NW_002"]
-[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_CrouchWalkReload_8Dir/NW/NW_003.png" id="NW_003"]
-[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_CrouchWalkReload_8Dir/NW/NW_004.png" id="NW_004"]
-[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_CrouchWalkReload_8Dir/NW/NW_005.png" id="NW_005"]
-[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_CrouchWalkReload_8Dir/NW/NW_006.png" id="NW_006"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_CrouchWalkReload_8Dir/N/N_001.png" id="t_0"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_CrouchWalkReload_8Dir/N/N_002.png" id="t_1"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_CrouchWalkReload_8Dir/N/N_003.png" id="t_2"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_CrouchWalkReload_8Dir/N/N_004.png" id="t_3"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_CrouchWalkReload_8Dir/N/N_005.png" id="t_4"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_CrouchWalkReload_8Dir/N/N_006.png" id="t_5"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_CrouchWalkReload_8Dir/NE/NE_001.png" id="t_6"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_CrouchWalkReload_8Dir/NE/NE_002.png" id="t_7"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_CrouchWalkReload_8Dir/NE/NE_003.png" id="t_8"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_CrouchWalkReload_8Dir/NE/NE_004.png" id="t_9"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_CrouchWalkReload_8Dir/NE/NE_005.png" id="t_10"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_CrouchWalkReload_8Dir/NE/NE_006.png" id="t_11"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_CrouchWalkReload_8Dir/E/E_001.png" id="t_12"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_CrouchWalkReload_8Dir/E/E_002.png" id="t_13"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_CrouchWalkReload_8Dir/E/E_003.png" id="t_14"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_CrouchWalkReload_8Dir/E/E_004.png" id="t_15"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_CrouchWalkReload_8Dir/E/E_005.png" id="t_16"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_CrouchWalkReload_8Dir/E/E_006.png" id="t_17"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_CrouchWalkReload_8Dir/SE/SE_001.png" id="t_18"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_CrouchWalkReload_8Dir/SE/SE_002.png" id="t_19"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_CrouchWalkReload_8Dir/SE/SE_003.png" id="t_20"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_CrouchWalkReload_8Dir/SE/SE_004.png" id="t_21"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_CrouchWalkReload_8Dir/SE/SE_005.png" id="t_22"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_CrouchWalkReload_8Dir/SE/SE_006.png" id="t_23"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_CrouchWalkReload_8Dir/S/S_001.png" id="t_24"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_CrouchWalkReload_8Dir/S/S_002.png" id="t_25"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_CrouchWalkReload_8Dir/S/S_003.png" id="t_26"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_CrouchWalkReload_8Dir/S/S_004.png" id="t_27"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_CrouchWalkReload_8Dir/S/S_005.png" id="t_28"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_CrouchWalkReload_8Dir/S/S_006.png" id="t_29"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_CrouchWalkReload_8Dir/SW/SW_001.png" id="t_30"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_CrouchWalkReload_8Dir/SW/SW_002.png" id="t_31"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_CrouchWalkReload_8Dir/SW/SW_003.png" id="t_32"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_CrouchWalkReload_8Dir/SW/SW_004.png" id="t_33"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_CrouchWalkReload_8Dir/SW/SW_005.png" id="t_34"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_CrouchWalkReload_8Dir/SW/SW_006.png" id="t_35"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_CrouchWalkReload_8Dir/W/W_001.png" id="t_36"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_CrouchWalkReload_8Dir/W/W_002.png" id="t_37"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_CrouchWalkReload_8Dir/W/W_003.png" id="t_38"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_CrouchWalkReload_8Dir/W/W_004.png" id="t_39"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_CrouchWalkReload_8Dir/W/W_005.png" id="t_40"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_CrouchWalkReload_8Dir/W/W_006.png" id="t_41"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_CrouchWalkReload_8Dir/NW/NW_001.png" id="t_42"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_CrouchWalkReload_8Dir/NW/NW_002.png" id="t_43"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_CrouchWalkReload_8Dir/NW/NW_003.png" id="t_44"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_CrouchWalkReload_8Dir/NW/NW_004.png" id="t_45"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_CrouchWalkReload_8Dir/NW/NW_005.png" id="t_46"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_CrouchWalkReload_8Dir/NW/NW_006.png" id="t_47"]
 
 [resource]
 animations = [
 {
 "frames": [
-{
-"duration": 1.0,
-"texture": ExtResource("N_001")
-},
-{
-"duration": 1.0,
-"texture": ExtResource("N_002")
-},
-{
-"duration": 1.0,
-"texture": ExtResource("N_003")
-},
-{
-"duration": 1.0,
-"texture": ExtResource("N_004")
-},
-{
-"duration": 1.0,
-"texture": ExtResource("N_005")
-},
-{
-"duration": 1.0,
-"texture": ExtResource("N_006")
-}
+{"duration": 1.0, "texture": ExtResource("t_0")},
+{"duration": 1.0, "texture": ExtResource("t_1")},
+{"duration": 1.0, "texture": ExtResource("t_2")},
+{"duration": 1.0, "texture": ExtResource("t_3")},
+{"duration": 1.0, "texture": ExtResource("t_4")},
+{"duration": 1.0, "texture": ExtResource("t_5")}
 ],
 "loop": true,
 "name": &"CrouchWalkReloadN",
@@ -84,30 +66,12 @@ animations = [
 },
 {
 "frames": [
-{
-"duration": 1.0,
-"texture": ExtResource("NE_001")
-},
-{
-"duration": 1.0,
-"texture": ExtResource("NE_002")
-},
-{
-"duration": 1.0,
-"texture": ExtResource("NE_003")
-},
-{
-"duration": 1.0,
-"texture": ExtResource("NE_004")
-},
-{
-"duration": 1.0,
-"texture": ExtResource("NE_005")
-},
-{
-"duration": 1.0,
-"texture": ExtResource("NE_006")
-}
+{"duration": 1.0, "texture": ExtResource("t_6")},
+{"duration": 1.0, "texture": ExtResource("t_7")},
+{"duration": 1.0, "texture": ExtResource("t_8")},
+{"duration": 1.0, "texture": ExtResource("t_9")},
+{"duration": 1.0, "texture": ExtResource("t_10")},
+{"duration": 1.0, "texture": ExtResource("t_11")}
 ],
 "loop": true,
 "name": &"CrouchWalkReloadNE",
@@ -115,30 +79,12 @@ animations = [
 },
 {
 "frames": [
-{
-"duration": 1.0,
-"texture": ExtResource("E_001")
-},
-{
-"duration": 1.0,
-"texture": ExtResource("E_002")
-},
-{
-"duration": 1.0,
-"texture": ExtResource("E_003")
-},
-{
-"duration": 1.0,
-"texture": ExtResource("E_004")
-},
-{
-"duration": 1.0,
-"texture": ExtResource("E_005")
-},
-{
-"duration": 1.0,
-"texture": ExtResource("E_006")
-}
+{"duration": 1.0, "texture": ExtResource("t_12")},
+{"duration": 1.0, "texture": ExtResource("t_13")},
+{"duration": 1.0, "texture": ExtResource("t_14")},
+{"duration": 1.0, "texture": ExtResource("t_15")},
+{"duration": 1.0, "texture": ExtResource("t_16")},
+{"duration": 1.0, "texture": ExtResource("t_17")}
 ],
 "loop": true,
 "name": &"CrouchWalkReloadE",
@@ -146,30 +92,12 @@ animations = [
 },
 {
 "frames": [
-{
-"duration": 1.0,
-"texture": ExtResource("SE_001")
-},
-{
-"duration": 1.0,
-"texture": ExtResource("SE_002")
-},
-{
-"duration": 1.0,
-"texture": ExtResource("SE_003")
-},
-{
-"duration": 1.0,
-"texture": ExtResource("SE_004")
-},
-{
-"duration": 1.0,
-"texture": ExtResource("SE_005")
-},
-{
-"duration": 1.0,
-"texture": ExtResource("SE_006")
-}
+{"duration": 1.0, "texture": ExtResource("t_18")},
+{"duration": 1.0, "texture": ExtResource("t_19")},
+{"duration": 1.0, "texture": ExtResource("t_20")},
+{"duration": 1.0, "texture": ExtResource("t_21")},
+{"duration": 1.0, "texture": ExtResource("t_22")},
+{"duration": 1.0, "texture": ExtResource("t_23")}
 ],
 "loop": true,
 "name": &"CrouchWalkReloadSE",
@@ -177,30 +105,12 @@ animations = [
 },
 {
 "frames": [
-{
-"duration": 1.0,
-"texture": ExtResource("S_001")
-},
-{
-"duration": 1.0,
-"texture": ExtResource("S_002")
-},
-{
-"duration": 1.0,
-"texture": ExtResource("S_003")
-},
-{
-"duration": 1.0,
-"texture": ExtResource("S_004")
-},
-{
-"duration": 1.0,
-"texture": ExtResource("S_005")
-},
-{
-"duration": 1.0,
-"texture": ExtResource("S_006")
-}
+{"duration": 1.0, "texture": ExtResource("t_24")},
+{"duration": 1.0, "texture": ExtResource("t_25")},
+{"duration": 1.0, "texture": ExtResource("t_26")},
+{"duration": 1.0, "texture": ExtResource("t_27")},
+{"duration": 1.0, "texture": ExtResource("t_28")},
+{"duration": 1.0, "texture": ExtResource("t_29")}
 ],
 "loop": true,
 "name": &"CrouchWalkReloadS",
@@ -208,30 +118,12 @@ animations = [
 },
 {
 "frames": [
-{
-"duration": 1.0,
-"texture": ExtResource("SW_001")
-},
-{
-"duration": 1.0,
-"texture": ExtResource("SW_002")
-},
-{
-"duration": 1.0,
-"texture": ExtResource("SW_003")
-},
-{
-"duration": 1.0,
-"texture": ExtResource("SW_004")
-},
-{
-"duration": 1.0,
-"texture": ExtResource("SW_005")
-},
-{
-"duration": 1.0,
-"texture": ExtResource("SW_006")
-}
+{"duration": 1.0, "texture": ExtResource("t_30")},
+{"duration": 1.0, "texture": ExtResource("t_31")},
+{"duration": 1.0, "texture": ExtResource("t_32")},
+{"duration": 1.0, "texture": ExtResource("t_33")},
+{"duration": 1.0, "texture": ExtResource("t_34")},
+{"duration": 1.0, "texture": ExtResource("t_35")}
 ],
 "loop": true,
 "name": &"CrouchWalkReloadSW",
@@ -239,30 +131,12 @@ animations = [
 },
 {
 "frames": [
-{
-"duration": 1.0,
-"texture": ExtResource("W_001")
-},
-{
-"duration": 1.0,
-"texture": ExtResource("W_002")
-},
-{
-"duration": 1.0,
-"texture": ExtResource("W_003")
-},
-{
-"duration": 1.0,
-"texture": ExtResource("W_004")
-},
-{
-"duration": 1.0,
-"texture": ExtResource("W_005")
-},
-{
-"duration": 1.0,
-"texture": ExtResource("W_006")
-}
+{"duration": 1.0, "texture": ExtResource("t_36")},
+{"duration": 1.0, "texture": ExtResource("t_37")},
+{"duration": 1.0, "texture": ExtResource("t_38")},
+{"duration": 1.0, "texture": ExtResource("t_39")},
+{"duration": 1.0, "texture": ExtResource("t_40")},
+{"duration": 1.0, "texture": ExtResource("t_41")}
 ],
 "loop": true,
 "name": &"CrouchWalkReloadW",
@@ -270,30 +144,12 @@ animations = [
 },
 {
 "frames": [
-{
-"duration": 1.0,
-"texture": ExtResource("NW_001")
-},
-{
-"duration": 1.0,
-"texture": ExtResource("NW_002")
-},
-{
-"duration": 1.0,
-"texture": ExtResource("NW_003")
-},
-{
-"duration": 1.0,
-"texture": ExtResource("NW_004")
-},
-{
-"duration": 1.0,
-"texture": ExtResource("NW_005")
-},
-{
-"duration": 1.0,
-"texture": ExtResource("NW_006")
-}
+{"duration": 1.0, "texture": ExtResource("t_42")},
+{"duration": 1.0, "texture": ExtResource("t_43")},
+{"duration": 1.0, "texture": ExtResource("t_44")},
+{"duration": 1.0, "texture": ExtResource("t_45")},
+{"duration": 1.0, "texture": ExtResource("t_46")},
+{"duration": 1.0, "texture": ExtResource("t_47")}
 ],
 "loop": true,
 "name": &"CrouchWalkReloadNW",

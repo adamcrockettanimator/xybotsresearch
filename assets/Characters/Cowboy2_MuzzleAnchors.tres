@@ -4,413 +4,6126 @@
 
 [resource]
 script = ExtResource("1_muzzle")
-sprite_frames_path = "res://assets/Characters/Cowboy2_CrouchWalkFwdDualWield_8Dir/Cowboy2_CrouchWalkFwdDualWield_8Dir.tres"
+sprite_frames_path = "res://assets/Characters/SyntyEnemyGreen/SyntyEnemyGreenAnimations.tres"
 anchors = {
 "CrouchIdleDualE": {
-"left": Vector2i(3, 20),
-"right": Vector2i(2, 20)
+"frames": {
+0: {
+"left": Vector2i(6, 46),
+"right": Vector2i(7, 46)
+},
+1: {
+"left": Vector2i(6, 46),
+"right": Vector2i(7, 46)
+},
+2: {
+"left": Vector2i(6, 46),
+"right": Vector2i(7, 47)
+},
+3: {
+"left": Vector2i(6, 47),
+"right": Vector2i(7, 47)
+},
+4: {
+"left": Vector2i(6, 47),
+"right": Vector2i(7, 48)
+},
+5: {
+"left": Vector2i(6, 47),
+"right": Vector2i(7, 48)
+},
+6: {
+"left": Vector2i(6, 47),
+"right": Vector2i(7, 48)
+},
+7: {
+"left": Vector2i(7, 47),
+"right": Vector2i(6, 48)
+},
+8: {
+"left": Vector2i(7, 47),
+"right": Vector2i(6, 48)
+},
+9: {
+"left": Vector2i(7, 47),
+"right": Vector2i(7, 47)
+},
+10: {
+"left": Vector2i(7, 46),
+"right": Vector2i(7, 46)
+},
+11: {
+"left": Vector2i(7, 46),
+"right": Vector2i(7, 45)
+}
+},
+"left": Vector2i(6, 47),
+"right": Vector2i(7, 47)
 },
 "CrouchIdleDualN": {
-"left": Vector2i(16, 20),
-"right": Vector2i(26, 20)
+"frames": {
+0: {
+"left": Vector2i(37, 46),
+"right": Vector2i(53, 46)
+},
+1: {
+"left": Vector2i(37, 46),
+"right": Vector2i(53, 46)
+},
+2: {
+"left": Vector2i(37, 46),
+"right": Vector2i(52, 47)
+},
+3: {
+"left": Vector2i(37, 47),
+"right": Vector2i(52, 47)
+},
+4: {
+"left": Vector2i(37, 47),
+"right": Vector2i(52, 48)
+},
+5: {
+"left": Vector2i(37, 47),
+"right": Vector2i(52, 48)
+},
+6: {
+"left": Vector2i(37, 47),
+"right": Vector2i(52, 48)
+},
+7: {
+"left": Vector2i(37, 47),
+"right": Vector2i(52, 48)
+},
+8: {
+"left": Vector2i(37, 47),
+"right": Vector2i(52, 48)
+},
+9: {
+"left": Vector2i(37, 47),
+"right": Vector2i(52, 47)
+},
+10: {
+"left": Vector2i(37, 46),
+"right": Vector2i(53, 46)
+},
+11: {
+"left": Vector2i(37, 46),
+"right": Vector2i(53, 45)
+}
+},
+"left": Vector2i(37, 47),
+"right": Vector2i(52, 47)
 },
 "CrouchIdleDualNE": {
-"left": Vector2i(2, 20),
-"right": Vector2i(10, 20)
+"frames": {
+0: {
+"left": Vector2i(12, 49),
+"right": Vector2i(21, 51)
+},
+1: {
+"left": Vector2i(11, 46),
+"right": Vector2i(23, 46)
+},
+2: {
+"left": Vector2i(11, 46),
+"right": Vector2i(22, 47)
+},
+3: {
+"left": Vector2i(11, 47),
+"right": Vector2i(22, 47)
+},
+4: {
+"left": Vector2i(10, 47),
+"right": Vector2i(22, 48)
+},
+5: {
+"left": Vector2i(11, 47),
+"right": Vector2i(22, 48)
+},
+6: {
+"left": Vector2i(11, 47),
+"right": Vector2i(22, 48)
+},
+7: {
+"left": Vector2i(11, 47),
+"right": Vector2i(22, 48)
+},
+8: {
+"left": Vector2i(11, 47),
+"right": Vector2i(22, 48)
+},
+9: {
+"left": Vector2i(11, 47),
+"right": Vector2i(22, 47)
+},
+10: {
+"left": Vector2i(11, 46),
+"right": Vector2i(22, 46)
+},
+11: {
+"left": Vector2i(12, 46),
+"right": Vector2i(23, 45)
+}
+},
+"left": Vector2i(11, 47),
+"right": Vector2i(22, 47)
 },
 "CrouchIdleDualNW": {
-"left": Vector2i(33, 20),
-"right": Vector2i(41, 20)
+"frames": {
+0: {
+"left": Vector2i(70, 50),
+"right": Vector2i(81, 50)
+},
+1: {
+"left": Vector2i(69, 46),
+"right": Vector2i(80, 46)
+},
+2: {
+"left": Vector2i(69, 46),
+"right": Vector2i(80, 47)
+},
+3: {
+"left": Vector2i(69, 47),
+"right": Vector2i(80, 47)
+},
+4: {
+"left": Vector2i(69, 47),
+"right": Vector2i(80, 48)
+},
+5: {
+"left": Vector2i(69, 47),
+"right": Vector2i(80, 48)
+},
+6: {
+"left": Vector2i(69, 47),
+"right": Vector2i(80, 48)
+},
+7: {
+"left": Vector2i(69, 47),
+"right": Vector2i(80, 48)
+},
+8: {
+"left": Vector2i(69, 47),
+"right": Vector2i(80, 48)
+},
+9: {
+"left": Vector2i(68, 47),
+"right": Vector2i(80, 47)
+},
+10: {
+"left": Vector2i(69, 46),
+"right": Vector2i(80, 46)
+},
+11: {
+"left": Vector2i(69, 46),
+"right": Vector2i(80, 45)
+}
+},
+"left": Vector2i(69, 47),
+"right": Vector2i(80, 47)
 },
 "CrouchIdleDualS": {
-"left": Vector2i(31, 20),
-"right": Vector2i(21, 21)
+"frames": {
+0: {
+"left": Vector2i(58, 51),
+"right": Vector2i(44, 52)
+},
+1: {
+"left": Vector2i(58, 46),
+"right": Vector2i(42, 46)
+},
+2: {
+"left": Vector2i(58, 46),
+"right": Vector2i(43, 47)
+},
+3: {
+"left": Vector2i(58, 47),
+"right": Vector2i(43, 47)
+},
+4: {
+"left": Vector2i(58, 47),
+"right": Vector2i(43, 48)
+},
+5: {
+"left": Vector2i(58, 47),
+"right": Vector2i(43, 48)
+},
+6: {
+"left": Vector2i(58, 47),
+"right": Vector2i(43, 48)
+},
+7: {
+"left": Vector2i(58, 47),
+"right": Vector2i(43, 48)
+},
+8: {
+"left": Vector2i(58, 47),
+"right": Vector2i(43, 48)
+},
+9: {
+"left": Vector2i(58, 47),
+"right": Vector2i(43, 47)
+},
+10: {
+"left": Vector2i(58, 46),
+"right": Vector2i(42, 46)
+},
+11: {
+"left": Vector2i(58, 46),
+"right": Vector2i(42, 45)
+}
+},
+"left": Vector2i(58, 47),
+"right": Vector2i(43, 47)
 },
 "CrouchIdleDualSE": {
-"left": Vector2i(14, 21),
-"right": Vector2i(6, 21)
+"frames": {
+0: {
+"left": Vector2i(26, 46),
+"right": Vector2i(15, 46)
+},
+1: {
+"left": Vector2i(26, 46),
+"right": Vector2i(15, 46)
+},
+2: {
+"left": Vector2i(26, 46),
+"right": Vector2i(15, 47)
+},
+3: {
+"left": Vector2i(26, 47),
+"right": Vector2i(15, 47)
+},
+4: {
+"left": Vector2i(26, 47),
+"right": Vector2i(15, 48)
+},
+5: {
+"left": Vector2i(26, 47),
+"right": Vector2i(15, 48)
+},
+6: {
+"left": Vector2i(26, 47),
+"right": Vector2i(15, 48)
+},
+7: {
+"left": Vector2i(26, 47),
+"right": Vector2i(15, 48)
+},
+8: {
+"left": Vector2i(26, 47),
+"right": Vector2i(15, 48)
+},
+9: {
+"left": Vector2i(27, 47),
+"right": Vector2i(15, 47)
+},
+10: {
+"left": Vector2i(26, 46),
+"right": Vector2i(15, 46)
+},
+11: {
+"left": Vector2i(26, 46),
+"right": Vector2i(15, 45)
+}
+},
+"left": Vector2i(26, 47),
+"right": Vector2i(15, 47)
 },
 "CrouchIdleDualSW": {
-"left": Vector2i(45, 20),
-"right": Vector2i(37, 20)
+"frames": {
+0: {
+"left": Vector2i(84, 50),
+"right": Vector2i(75, 50)
+},
+1: {
+"left": Vector2i(84, 46),
+"right": Vector2i(72, 46)
+},
+2: {
+"left": Vector2i(84, 46),
+"right": Vector2i(73, 47)
+},
+3: {
+"left": Vector2i(84, 47),
+"right": Vector2i(73, 47)
+},
+4: {
+"left": Vector2i(85, 47),
+"right": Vector2i(73, 48)
+},
+5: {
+"left": Vector2i(84, 47),
+"right": Vector2i(73, 48)
+},
+6: {
+"left": Vector2i(84, 47),
+"right": Vector2i(73, 48)
+},
+7: {
+"left": Vector2i(84, 47),
+"right": Vector2i(73, 48)
+},
+8: {
+"left": Vector2i(84, 47),
+"right": Vector2i(73, 48)
+},
+9: {
+"left": Vector2i(84, 47),
+"right": Vector2i(73, 47)
+},
+10: {
+"left": Vector2i(84, 46),
+"right": Vector2i(73, 46)
+},
+11: {
+"left": Vector2i(83, 46),
+"right": Vector2i(72, 45)
+}
+},
+"left": Vector2i(84, 47),
+"right": Vector2i(73, 47)
 },
 "CrouchIdleDualW": {
-"left": Vector2i(46, 20),
-"right": Vector2i(44, 21)
+"frames": {
+0: {
+"left": Vector2i(87, 50),
+"right": Vector2i(87, 50)
+},
+1: {
+"left": Vector2i(89, 46),
+"right": Vector2i(88, 46)
+},
+2: {
+"left": Vector2i(89, 46),
+"right": Vector2i(88, 47)
+},
+3: {
+"left": Vector2i(89, 47),
+"right": Vector2i(88, 47)
+},
+4: {
+"left": Vector2i(89, 47),
+"right": Vector2i(88, 48)
+},
+5: {
+"left": Vector2i(89, 47),
+"right": Vector2i(88, 48)
+},
+6: {
+"left": Vector2i(89, 47),
+"right": Vector2i(88, 48)
+},
+7: {
+"left": Vector2i(88, 47),
+"right": Vector2i(89, 48)
+},
+8: {
+"left": Vector2i(88, 47),
+"right": Vector2i(89, 48)
+},
+9: {
+"left": Vector2i(88, 47),
+"right": Vector2i(88, 47)
+},
+10: {
+"left": Vector2i(88, 46),
+"right": Vector2i(88, 46)
+},
+11: {
+"left": Vector2i(88, 46),
+"right": Vector2i(88, 45)
+}
+},
+"left": Vector2i(89, 47),
+"right": Vector2i(88, 47)
 },
 "CrouchIdleE": {
-"right": Vector2i(2, 20)
+"frames": {
+0: {
+"right": Vector2i(7, 50)
+},
+1: {
+"right": Vector2i(7, 45)
+},
+2: {
+"right": Vector2i(7, 46)
+},
+3: {
+"right": Vector2i(6, 47)
+},
+4: {
+"right": Vector2i(6, 47)
+},
+5: {
+"right": Vector2i(6, 48)
+},
+6: {
+"right": Vector2i(6, 48)
+},
+7: {
+"right": Vector2i(6, 48)
+},
+8: {
+"right": Vector2i(6, 48)
+},
+9: {
+"right": Vector2i(6, 47)
+},
+10: {
+"right": Vector2i(6, 46)
+},
+11: {
+"right": Vector2i(7, 45)
+}
+},
+"right": Vector2i(6, 47)
 },
 "CrouchIdleN": {
-"right": Vector2i(25, 20)
+"frames": {
+0: {
+"right": Vector2i(50, 48)
+},
+1: {
+"right": Vector2i(50, 45)
+},
+2: {
+"right": Vector2i(49, 46)
+},
+3: {
+"right": Vector2i(49, 47)
+},
+4: {
+"right": Vector2i(49, 47)
+},
+5: {
+"right": Vector2i(49, 48)
+},
+6: {
+"right": Vector2i(49, 48)
+},
+7: {
+"right": Vector2i(49, 48)
+},
+8: {
+"right": Vector2i(49, 48)
+},
+9: {
+"right": Vector2i(49, 47)
+},
+10: {
+"right": Vector2i(50, 46)
+},
+11: {
+"right": Vector2i(50, 45)
+}
+},
+"right": Vector2i(49, 47)
 },
 "CrouchIdleNE": {
-"right": Vector2i(9, 20)
+"frames": {
+0: {
+"right": Vector2i(19, 50)
+},
+1: {
+"right": Vector2i(20, 45)
+},
+2: {
+"right": Vector2i(20, 46)
+},
+3: {
+"right": Vector2i(19, 47)
+},
+4: {
+"right": Vector2i(19, 47)
+},
+5: {
+"right": Vector2i(19, 48)
+},
+6: {
+"right": Vector2i(19, 48)
+},
+7: {
+"right": Vector2i(19, 48)
+},
+8: {
+"right": Vector2i(19, 48)
+},
+9: {
+"right": Vector2i(20, 47)
+},
+10: {
+"right": Vector2i(20, 46)
+},
+11: {
+"right": Vector2i(20, 45)
+}
+},
+"right": Vector2i(20, 47)
 },
 "CrouchIdleNW": {
-"right": Vector2i(40, 20)
+"frames": {
+0: {
+"right": Vector2i(80, 50)
+},
+1: {
+"right": Vector2i(78, 45)
+},
+2: {
+"right": Vector2i(78, 46)
+},
+3: {
+"right": Vector2i(78, 47)
+},
+4: {
+"right": Vector2i(78, 47)
+},
+5: {
+"right": Vector2i(78, 48)
+},
+6: {
+"right": Vector2i(78, 48)
+},
+7: {
+"right": Vector2i(78, 48)
+},
+8: {
+"right": Vector2i(78, 48)
+},
+9: {
+"right": Vector2i(78, 47)
+},
+10: {
+"right": Vector2i(78, 46)
+},
+11: {
+"right": Vector2i(78, 45)
+}
+},
+"right": Vector2i(78, 47)
+},
+"CrouchIdleReloadE": {
+"frames": {
+0: {
+"right": Vector2i(27, 59)
+},
+1: {
+"right": Vector2i(27, 59)
+},
+2: {
+"right": Vector2i(27, 60)
+},
+3: {
+"right": Vector2i(27, 60)
+},
+4: {
+"right": Vector2i(26, 61)
+},
+5: {
+"right": Vector2i(26, 61)
+},
+6: {
+"right": Vector2i(26, 61)
+},
+7: {
+"right": Vector2i(26, 61)
+},
+8: {
+"right": Vector2i(26, 61)
+},
+9: {
+"right": Vector2i(26, 60)
+},
+10: {
+"right": Vector2i(27, 60)
+},
+11: {
+"right": Vector2i(27, 60)
+}
+},
+"right": Vector2i(26, 60)
+},
+"CrouchIdleReloadN": {
+"frames": {
+0: {
+"right": Vector2i(21, 59)
+},
+1: {
+"right": Vector2i(21, 59)
+},
+2: {
+"right": Vector2i(21, 60)
+},
+3: {
+"right": Vector2i(21, 60)
+},
+4: {
+"right": Vector2i(21, 61)
+},
+5: {
+"right": Vector2i(21, 61)
+},
+6: {
+"right": Vector2i(21, 61)
+},
+7: {
+"right": Vector2i(21, 61)
+},
+8: {
+"right": Vector2i(21, 61)
+},
+9: {
+"right": Vector2i(21, 60)
+},
+10: {
+"right": Vector2i(22, 60)
+},
+11: {
+"right": Vector2i(21, 60)
+}
+},
+"right": Vector2i(21, 60)
+},
+"CrouchIdleReloadNE": {
+"frames": {
+0: {
+"right": Vector2i(18, 59)
+},
+1: {
+"right": Vector2i(18, 59)
+},
+2: {
+"right": Vector2i(18, 60)
+},
+3: {
+"right": Vector2i(17, 60)
+},
+4: {
+"right": Vector2i(17, 61)
+},
+5: {
+"right": Vector2i(17, 61)
+},
+6: {
+"right": Vector2i(17, 61)
+},
+7: {
+"right": Vector2i(17, 61)
+},
+8: {
+"right": Vector2i(17, 61)
+},
+9: {
+"right": Vector2i(17, 60)
+},
+10: {
+"right": Vector2i(18, 60)
+},
+11: {
+"right": Vector2i(18, 60)
+}
+},
+"right": Vector2i(17, 60)
+},
+"CrouchIdleReloadNW": {
+"frames": {
+0: {
+"right": Vector2i(35, 59)
+},
+1: {
+"right": Vector2i(35, 59)
+},
+2: {
+"right": Vector2i(35, 60)
+},
+3: {
+"right": Vector2i(35, 60)
+},
+4: {
+"right": Vector2i(36, 61)
+},
+5: {
+"right": Vector2i(36, 61)
+},
+6: {
+"right": Vector2i(36, 61)
+},
+7: {
+"right": Vector2i(36, 61)
+},
+8: {
+"right": Vector2i(36, 61)
+},
+9: {
+"right": Vector2i(36, 60)
+},
+10: {
+"right": Vector2i(36, 60)
+},
+11: {
+"right": Vector2i(35, 60)
+}
+},
+"right": Vector2i(36, 60)
+},
+"CrouchIdleReloadS": {
+"frames": {
+0: {
+"right": Vector2i(58, 59)
+},
+1: {
+"right": Vector2i(58, 59)
+},
+2: {
+"right": Vector2i(58, 60)
+},
+3: {
+"right": Vector2i(58, 60)
+},
+4: {
+"right": Vector2i(58, 61)
+},
+5: {
+"right": Vector2i(58, 61)
+},
+6: {
+"right": Vector2i(58, 61)
+},
+7: {
+"right": Vector2i(58, 61)
+},
+8: {
+"right": Vector2i(58, 61)
+},
+9: {
+"right": Vector2i(58, 60)
+},
+10: {
+"right": Vector2i(57, 60)
+},
+11: {
+"right": Vector2i(58, 60)
+}
+},
+"right": Vector2i(58, 60)
+},
+"CrouchIdleReloadSE": {
+"frames": {
+0: {
+"right": Vector2i(44, 59)
+},
+1: {
+"right": Vector2i(44, 59)
+},
+2: {
+"right": Vector2i(44, 60)
+},
+3: {
+"right": Vector2i(44, 60)
+},
+4: {
+"right": Vector2i(43, 61)
+},
+5: {
+"right": Vector2i(43, 61)
+},
+6: {
+"right": Vector2i(43, 61)
+},
+7: {
+"right": Vector2i(43, 61)
+},
+8: {
+"right": Vector2i(43, 61)
+},
+9: {
+"right": Vector2i(43, 60)
+},
+10: {
+"right": Vector2i(43, 60)
+},
+11: {
+"right": Vector2i(44, 60)
+}
+},
+"right": Vector2i(43, 60)
+},
+"CrouchIdleReloadSW": {
+"frames": {
+0: {
+"right": Vector2i(61, 59)
+},
+1: {
+"right": Vector2i(61, 59)
+},
+2: {
+"right": Vector2i(61, 60)
+},
+3: {
+"right": Vector2i(62, 60)
+},
+4: {
+"right": Vector2i(62, 61)
+},
+5: {
+"right": Vector2i(62, 61)
+},
+6: {
+"right": Vector2i(62, 61)
+},
+7: {
+"right": Vector2i(62, 61)
+},
+8: {
+"right": Vector2i(62, 61)
+},
+9: {
+"right": Vector2i(62, 60)
+},
+10: {
+"right": Vector2i(61, 60)
+},
+11: {
+"right": Vector2i(61, 60)
+}
+},
+"right": Vector2i(62, 60)
+},
+"CrouchIdleReloadW": {
+"frames": {
+0: {
+"right": Vector2i(52, 59)
+},
+1: {
+"right": Vector2i(52, 59)
+},
+2: {
+"right": Vector2i(52, 60)
+},
+3: {
+"right": Vector2i(52, 60)
+},
+4: {
+"right": Vector2i(53, 61)
+},
+5: {
+"right": Vector2i(53, 61)
+},
+6: {
+"right": Vector2i(53, 61)
+},
+7: {
+"right": Vector2i(53, 61)
+},
+8: {
+"right": Vector2i(53, 61)
+},
+9: {
+"right": Vector2i(53, 60)
+},
+10: {
+"right": Vector2i(52, 60)
+},
+11: {
+"right": Vector2i(52, 60)
+}
+},
+"right": Vector2i(52, 60)
 },
 "CrouchIdleS": {
-"right": Vector2i(23, 20)
+"frames": {
+0: {
+"right": Vector2i(45, 51)
+},
+1: {
+"right": Vector2i(45, 45)
+},
+2: {
+"right": Vector2i(46, 46)
+},
+3: {
+"right": Vector2i(46, 47)
+},
+4: {
+"right": Vector2i(46, 47)
+},
+5: {
+"right": Vector2i(46, 48)
+},
+6: {
+"right": Vector2i(46, 48)
+},
+7: {
+"right": Vector2i(46, 48)
+},
+8: {
+"right": Vector2i(46, 48)
+},
+9: {
+"right": Vector2i(46, 47)
+},
+10: {
+"right": Vector2i(45, 46)
+},
+11: {
+"right": Vector2i(45, 45)
+}
+},
+"right": Vector2i(46, 47)
 },
 "CrouchIdleSE": {
-"right": Vector2i(8, 20)
+"frames": {
+0: {
+"right": Vector2i(17, 51)
+},
+1: {
+"right": Vector2i(17, 45)
+},
+2: {
+"right": Vector2i(17, 46)
+},
+3: {
+"right": Vector2i(17, 47)
+},
+4: {
+"right": Vector2i(17, 47)
+},
+5: {
+"right": Vector2i(17, 48)
+},
+6: {
+"right": Vector2i(17, 48)
+},
+7: {
+"right": Vector2i(17, 48)
+},
+8: {
+"right": Vector2i(17, 48)
+},
+9: {
+"right": Vector2i(17, 47)
+},
+10: {
+"right": Vector2i(17, 46)
+},
+11: {
+"right": Vector2i(17, 45)
+}
+},
+"right": Vector2i(17, 47)
 },
 "CrouchIdleSW": {
-"right": Vector2i(38, 20)
+"frames": {
+0: {
+"right": Vector2i(75, 50)
+},
+1: {
+"right": Vector2i(75, 45)
+},
+2: {
+"right": Vector2i(75, 46)
+},
+3: {
+"right": Vector2i(76, 47)
+},
+4: {
+"right": Vector2i(76, 47)
+},
+5: {
+"right": Vector2i(76, 48)
+},
+6: {
+"right": Vector2i(76, 48)
+},
+7: {
+"right": Vector2i(76, 48)
+},
+8: {
+"right": Vector2i(76, 48)
+},
+9: {
+"right": Vector2i(75, 47)
+},
+10: {
+"right": Vector2i(75, 46)
+},
+11: {
+"right": Vector2i(75, 45)
+}
+},
+"right": Vector2i(76, 47)
 },
 "CrouchIdleW": {
-"right": Vector2i(45, 20)
+"frames": {
+0: {
+"right": Vector2i(90, 49)
+},
+1: {
+"right": Vector2i(88, 45)
+},
+2: {
+"right": Vector2i(88, 46)
+},
+3: {
+"right": Vector2i(89, 47)
+},
+4: {
+"right": Vector2i(89, 47)
+},
+5: {
+"right": Vector2i(89, 48)
+},
+6: {
+"right": Vector2i(89, 48)
+},
+7: {
+"right": Vector2i(89, 48)
+},
+8: {
+"right": Vector2i(89, 48)
+},
+9: {
+"right": Vector2i(89, 47)
+},
+10: {
+"right": Vector2i(89, 46)
+},
+11: {
+"right": Vector2i(88, 45)
+}
+},
+"right": Vector2i(89, 47)
 },
 "CrouchWalkDualE": {
-"left": Vector2i(1, 14),
-"right": Vector2i(1, 14)
+"frames": {
+0: {
+"left": Vector2i(6, 41),
+"right": Vector2i(5, 42)
+},
+1: {
+"left": Vector2i(7, 37),
+"right": Vector2i(6, 37)
+},
+2: {
+"left": Vector2i(6, 38),
+"right": Vector2i(6, 38)
+},
+3: {
+"left": Vector2i(7, 37),
+"right": Vector2i(7, 38)
+},
+4: {
+"left": Vector2i(8, 37),
+"right": Vector2i(7, 38)
+},
+5: {
+"left": Vector2i(6, 38),
+"right": Vector2i(6, 37)
+}
+},
+"left": Vector2i(6, 37),
+"right": Vector2i(6, 38)
 },
 "CrouchWalkDualLeftE": {
-"left": Vector2i(3, 16),
-"right": Vector2i(3, 14)
+"frames": {
+0: {
+"left": Vector2i(8, 41),
+"right": Vector2i(8, 43)
+},
+1: {
+"left": Vector2i(7, 39),
+"right": Vector2i(9, 39)
+},
+2: {
+"left": Vector2i(6, 38),
+"right": Vector2i(8, 39)
+},
+3: {
+"left": Vector2i(6, 38),
+"right": Vector2i(6, 38)
+},
+4: {
+"left": Vector2i(7, 39),
+"right": Vector2i(6, 38)
+},
+5: {
+"left": Vector2i(8, 39),
+"right": Vector2i(8, 38)
+}
+},
+"left": Vector2i(7, 39),
+"right": Vector2i(8, 38)
 },
 "CrouchWalkDualLeftN": {
-"left": Vector2i(14, 15),
-"right": Vector2i(27, 14)
+"frames": {
+0: {
+"left": Vector2i(36, 41),
+"right": Vector2i(53, 41)
+},
+1: {
+"left": Vector2i(37, 39),
+"right": Vector2i(56, 39)
+},
+2: {
+"left": Vector2i(38, 38),
+"right": Vector2i(57, 39)
+},
+3: {
+"left": Vector2i(38, 38),
+"right": Vector2i(57, 38)
+},
+4: {
+"left": Vector2i(37, 39),
+"right": Vector2i(54, 38)
+},
+5: {
+"left": Vector2i(36, 39),
+"right": Vector2i(53, 38)
+}
+},
+"left": Vector2i(37, 39),
+"right": Vector2i(55, 38)
 },
 "CrouchWalkDualLeftNE": {
-"left": Vector2i(2, 15),
-"right": Vector2i(12, 14)
+"frames": {
+0: {
+"left": Vector2i(11, 43),
+"right": Vector2i(22, 42)
+},
+1: {
+"left": Vector2i(12, 39),
+"right": Vector2i(26, 39)
+},
+2: {
+"left": Vector2i(11, 38),
+"right": Vector2i(26, 39)
+},
+3: {
+"left": Vector2i(11, 38),
+"right": Vector2i(24, 38)
+},
+4: {
+"left": Vector2i(12, 39),
+"right": Vector2i(23, 38)
+},
+5: {
+"left": Vector2i(12, 39),
+"right": Vector2i(24, 38)
+}
+},
+"left": Vector2i(12, 39),
+"right": Vector2i(24, 38)
 },
 "CrouchWalkDualLeftNW": {
-"left": Vector2i(31, 15),
-"right": Vector2i(40, 14)
+"frames": {
+0: {
+"left": Vector2i(68, 42),
+"right": Vector2i(80, 42)
+},
+1: {
+"left": Vector2i(69, 39),
+"right": Vector2i(81, 39)
+},
+2: {
+"left": Vector2i(70, 38),
+"right": Vector2i(82, 39)
+},
+3: {
+"left": Vector2i(70, 38),
+"right": Vector2i(84, 38)
+},
+4: {
+"left": Vector2i(69, 39),
+"right": Vector2i(82, 38)
+},
+5: {
+"left": Vector2i(67, 39),
+"right": Vector2i(79, 38)
+}
+},
+"left": Vector2i(69, 39),
+"right": Vector2i(82, 38)
 },
 "CrouchWalkDualLeftS": {
-"left": Vector2i(33, 16),
-"right": Vector2i(20, 15)
+"frames": {
+0: {
+"left": Vector2i(59, 44),
+"right": Vector2i(42, 42)
+},
+1: {
+"left": Vector2i(58, 39),
+"right": Vector2i(39, 39)
+},
+2: {
+"left": Vector2i(57, 38),
+"right": Vector2i(38, 39)
+},
+3: {
+"left": Vector2i(57, 38),
+"right": Vector2i(38, 38)
+},
+4: {
+"left": Vector2i(58, 39),
+"right": Vector2i(41, 38)
+},
+5: {
+"left": Vector2i(59, 39),
+"right": Vector2i(42, 38)
+}
+},
+"left": Vector2i(58, 39),
+"right": Vector2i(40, 38)
 },
 "CrouchWalkDualLeftSE": {
-"left": Vector2i(16, 16),
-"right": Vector2i(7, 14)
+"frames": {
+0: {
+"left": Vector2i(27, 43),
+"right": Vector2i(14, 42)
+},
+1: {
+"left": Vector2i(26, 39),
+"right": Vector2i(14, 39)
+},
+2: {
+"left": Vector2i(25, 38),
+"right": Vector2i(13, 39)
+},
+3: {
+"left": Vector2i(25, 38),
+"right": Vector2i(11, 38)
+},
+4: {
+"left": Vector2i(26, 39),
+"right": Vector2i(13, 38)
+},
+5: {
+"left": Vector2i(28, 39),
+"right": Vector2i(16, 38)
+}
+},
+"left": Vector2i(26, 39),
+"right": Vector2i(14, 38)
 },
 "CrouchWalkDualLeftSW": {
-"left": Vector2i(45, 16),
-"right": Vector2i(35, 14)
+"frames": {
+0: {
+"left": Vector2i(85, 42),
+"right": Vector2i(72, 41)
+},
+1: {
+"left": Vector2i(83, 39),
+"right": Vector2i(69, 39)
+},
+2: {
+"left": Vector2i(84, 38),
+"right": Vector2i(69, 39)
+},
+3: {
+"left": Vector2i(84, 38),
+"right": Vector2i(71, 38)
+},
+4: {
+"left": Vector2i(83, 39),
+"right": Vector2i(72, 38)
+},
+5: {
+"left": Vector2i(83, 39),
+"right": Vector2i(71, 38)
+}
+},
+"left": Vector2i(84, 39),
+"right": Vector2i(71, 38)
 },
 "CrouchWalkDualLeftW": {
-"left": Vector2i(44, 15),
-"right": Vector2i(42, 15)
+"frames": {
+0: {
+"left": Vector2i(88, 41),
+"right": Vector2i(88, 42)
+},
+1: {
+"left": Vector2i(88, 39),
+"right": Vector2i(86, 39)
+},
+2: {
+"left": Vector2i(89, 38),
+"right": Vector2i(87, 39)
+},
+3: {
+"left": Vector2i(89, 38),
+"right": Vector2i(89, 38)
+},
+4: {
+"left": Vector2i(88, 39),
+"right": Vector2i(89, 38)
+},
+5: {
+"left": Vector2i(87, 39),
+"right": Vector2i(87, 38)
+}
+},
+"left": Vector2i(88, 39),
+"right": Vector2i(87, 38)
 },
 "CrouchWalkDualN": {
-"left": Vector2i(18, 14),
-"right": Vector2i(28, 14)
+"frames": {
+0: {
+"left": Vector2i(38, 41),
+"right": Vector2i(55, 41)
+},
+1: {
+"left": Vector2i(40, 37),
+"right": Vector2i(56, 37)
+},
+2: {
+"left": Vector2i(42, 38),
+"right": Vector2i(56, 38)
+},
+3: {
+"left": Vector2i(43, 37),
+"right": Vector2i(57, 38)
+},
+4: {
+"left": Vector2i(42, 37),
+"right": Vector2i(57, 38)
+},
+5: {
+"left": Vector2i(41, 38),
+"right": Vector2i(56, 37)
+}
+},
+"left": Vector2i(42, 37),
+"right": Vector2i(56, 38)
 },
 "CrouchWalkDualNE": {
-"left": Vector2i(3, 14),
-"right": Vector2i(12, 14)
+"frames": {
+0: {
+"left": Vector2i(11, 42),
+"right": Vector2i(23, 42)
+},
+1: {
+"left": Vector2i(14, 37),
+"right": Vector2i(24, 37)
+},
+2: {
+"left": Vector2i(14, 38),
+"right": Vector2i(24, 38)
+},
+3: {
+"left": Vector2i(16, 37),
+"right": Vector2i(26, 38)
+},
+4: {
+"left": Vector2i(15, 37),
+"right": Vector2i(26, 38)
+},
+5: {
+"left": Vector2i(13, 38),
+"right": Vector2i(24, 37)
+}
+},
+"left": Vector2i(14, 37),
+"right": Vector2i(24, 38)
 },
 "CrouchWalkDualNW": {
-"left": Vector2i(35, 14),
-"right": Vector2i(43, 14)
+"frames": {
+0: {
+"left": Vector2i(72, 40),
+"right": Vector2i(84, 40)
+},
+1: {
+"left": Vector2i(71, 37),
+"right": Vector2i(83, 37)
+},
+2: {
+"left": Vector2i(73, 38),
+"right": Vector2i(83, 38)
+},
+3: {
+"left": Vector2i(73, 37),
+"right": Vector2i(83, 38)
+},
+4: {
+"left": Vector2i(72, 37),
+"right": Vector2i(82, 38)
+},
+5: {
+"left": Vector2i(72, 38),
+"right": Vector2i(83, 37)
+}
+},
+"left": Vector2i(72, 37),
+"right": Vector2i(83, 38)
+},
+"CrouchWalkDualRightE": {
+"frames": {
+0: {
+"left": Vector2i(9, 48),
+"right": Vector2i(11, 48)
+},
+1: {
+"left": Vector2i(8, 48),
+"right": Vector2i(9, 48)
+},
+2: {
+"left": Vector2i(6, 48),
+"right": Vector2i(7, 48)
+},
+3: {
+"left": Vector2i(6, 46),
+"right": Vector2i(9, 47)
+},
+4: {
+"left": Vector2i(5, 48),
+"right": Vector2i(13, 50)
+},
+5: {
+"left": Vector2i(8, 49),
+"right": Vector2i(15, 49)
+}
+},
+"left": Vector2i(7, 48),
+"right": Vector2i(10, 48)
+},
+"CrouchWalkDualRightN": {
+"frames": {
+0: {
+"left": Vector2i(55, 48),
+"right": Vector2i(69, 48)
+},
+1: {
+"left": Vector2i(53, 48),
+"right": Vector2i(68, 48)
+},
+2: {
+"left": Vector2i(53, 48),
+"right": Vector2i(67, 48)
+},
+3: {
+"left": Vector2i(52, 46),
+"right": Vector2i(66, 47)
+},
+4: {
+"left": Vector2i(52, 48),
+"right": Vector2i(68, 50)
+},
+5: {
+"left": Vector2i(55, 49),
+"right": Vector2i(70, 49)
+}
+},
+"left": Vector2i(53, 48),
+"right": Vector2i(68, 48)
+},
+"CrouchWalkDualRightNE": {
+"frames": {
+0: {
+"left": Vector2i(22, 48),
+"right": Vector2i(34, 48)
+},
+1: {
+"left": Vector2i(21, 48),
+"right": Vector2i(31, 48)
+},
+2: {
+"left": Vector2i(19, 48),
+"right": Vector2i(29, 48)
+},
+3: {
+"left": Vector2i(18, 46),
+"right": Vector2i(30, 47)
+},
+4: {
+"left": Vector2i(18, 48),
+"right": Vector2i(34, 50)
+},
+5: {
+"left": Vector2i(22, 49),
+"right": Vector2i(37, 49)
+}
+},
+"left": Vector2i(20, 48),
+"right": Vector2i(32, 48)
+},
+"CrouchWalkDualRightNW": {
+"frames": {
+0: {
+"left": Vector2i(88, 48),
+"right": Vector2i(97, 48)
+},
+1: {
+"left": Vector2i(87, 48),
+"right": Vector2i(97, 48)
+},
+2: {
+"left": Vector2i(88, 48),
+"right": Vector2i(98, 48)
+},
+3: {
+"left": Vector2i(88, 46),
+"right": Vector2i(96, 47)
+},
+4: {
+"left": Vector2i(89, 48),
+"right": Vector2i(94, 50)
+},
+5: {
+"left": Vector2i(89, 49),
+"right": Vector2i(94, 49)
+}
+},
+"left": Vector2i(88, 48),
+"right": Vector2i(96, 48)
+},
+"CrouchWalkDualRightS": {
+"frames": {
+0: {
+"left": Vector2i(56, 48),
+"right": Vector2i(42, 48)
+},
+1: {
+"left": Vector2i(58, 48),
+"right": Vector2i(43, 48)
+},
+2: {
+"left": Vector2i(58, 48),
+"right": Vector2i(44, 48)
+},
+3: {
+"left": Vector2i(59, 46),
+"right": Vector2i(45, 47)
+},
+4: {
+"left": Vector2i(59, 48),
+"right": Vector2i(43, 50)
+},
+5: {
+"left": Vector2i(56, 49),
+"right": Vector2i(41, 49)
+}
+},
+"left": Vector2i(58, 48),
+"right": Vector2i(43, 48)
+},
+"CrouchWalkDualRightSE": {
+"frames": {
+0: {
+"left": Vector2i(23, 48),
+"right": Vector2i(14, 48)
+},
+1: {
+"left": Vector2i(24, 48),
+"right": Vector2i(14, 48)
+},
+2: {
+"left": Vector2i(23, 48),
+"right": Vector2i(13, 48)
+},
+3: {
+"left": Vector2i(23, 46),
+"right": Vector2i(15, 47)
+},
+4: {
+"left": Vector2i(22, 48),
+"right": Vector2i(17, 50)
+},
+5: {
+"left": Vector2i(22, 49),
+"right": Vector2i(17, 49)
+}
+},
+"left": Vector2i(23, 48),
+"right": Vector2i(14, 48)
+},
+"CrouchWalkDualRightSW": {
+"frames": {
+0: {
+"left": Vector2i(89, 48),
+"right": Vector2i(77, 48)
+},
+1: {
+"left": Vector2i(90, 48),
+"right": Vector2i(80, 48)
+},
+2: {
+"left": Vector2i(92, 48),
+"right": Vector2i(82, 48)
+},
+3: {
+"left": Vector2i(93, 46),
+"right": Vector2i(81, 47)
+},
+4: {
+"left": Vector2i(93, 48),
+"right": Vector2i(77, 50)
+},
+5: {
+"left": Vector2i(89, 49),
+"right": Vector2i(74, 49)
+}
+},
+"left": Vector2i(91, 48),
+"right": Vector2i(78, 48)
+},
+"CrouchWalkDualRightW": {
+"frames": {
+0: {
+"left": Vector2i(102, 48),
+"right": Vector2i(100, 48)
+},
+1: {
+"left": Vector2i(103, 48),
+"right": Vector2i(102, 48)
+},
+2: {
+"left": Vector2i(105, 48),
+"right": Vector2i(104, 48)
+},
+3: {
+"left": Vector2i(105, 46),
+"right": Vector2i(102, 47)
+},
+4: {
+"left": Vector2i(106, 48),
+"right": Vector2i(98, 50)
+},
+5: {
+"left": Vector2i(103, 49),
+"right": Vector2i(96, 49)
+}
+},
+"left": Vector2i(104, 48),
+"right": Vector2i(101, 48)
 },
 "CrouchWalkDualS": {
-"left": Vector2i(30, 15),
-"right": Vector2i(18, 14)
+"frames": {
+0: {
+"left": Vector2i(55, 37),
+"right": Vector2i(39, 37)
+},
+1: {
+"left": Vector2i(55, 37),
+"right": Vector2i(39, 37)
+},
+2: {
+"left": Vector2i(53, 38),
+"right": Vector2i(39, 38)
+},
+3: {
+"left": Vector2i(52, 37),
+"right": Vector2i(38, 38)
+},
+4: {
+"left": Vector2i(53, 37),
+"right": Vector2i(38, 38)
+},
+5: {
+"left": Vector2i(54, 38),
+"right": Vector2i(39, 37)
+}
+},
+"left": Vector2i(54, 37),
+"right": Vector2i(39, 38)
 },
 "CrouchWalkDualSE": {
-"left": Vector2i(12, 15),
-"right": Vector2i(5, 14)
+"frames": {
+0: {
+"left": Vector2i(24, 37),
+"right": Vector2i(12, 37)
+},
+1: {
+"left": Vector2i(24, 37),
+"right": Vector2i(12, 37)
+},
+2: {
+"left": Vector2i(22, 38),
+"right": Vector2i(12, 38)
+},
+3: {
+"left": Vector2i(22, 37),
+"right": Vector2i(12, 38)
+},
+4: {
+"left": Vector2i(23, 37),
+"right": Vector2i(13, 38)
+},
+5: {
+"left": Vector2i(23, 38),
+"right": Vector2i(12, 37)
+}
+},
+"left": Vector2i(23, 37),
+"right": Vector2i(12, 38)
 },
 "CrouchWalkDualSW": {
-"left": Vector2i(44, 15),
-"right": Vector2i(35, 14)
+"frames": {
+0: {
+"left": Vector2i(83, 37),
+"right": Vector2i(71, 37)
+},
+1: {
+"left": Vector2i(81, 37),
+"right": Vector2i(71, 37)
+},
+2: {
+"left": Vector2i(81, 38),
+"right": Vector2i(71, 38)
+},
+3: {
+"left": Vector2i(79, 37),
+"right": Vector2i(69, 38)
+},
+4: {
+"left": Vector2i(80, 37),
+"right": Vector2i(69, 38)
+},
+5: {
+"left": Vector2i(82, 38),
+"right": Vector2i(71, 37)
+}
+},
+"left": Vector2i(81, 37),
+"right": Vector2i(71, 38)
 },
 "CrouchWalkDualW": {
-"left": Vector2i(47, 14),
-"right": Vector2i(45, 14)
+"frames": {
+0: {
+"left": Vector2i(89, 37),
+"right": Vector2i(89, 37)
+},
+1: {
+"left": Vector2i(88, 37),
+"right": Vector2i(89, 37)
+},
+2: {
+"left": Vector2i(89, 38),
+"right": Vector2i(89, 38)
+},
+3: {
+"left": Vector2i(88, 37),
+"right": Vector2i(88, 38)
+},
+4: {
+"left": Vector2i(87, 37),
+"right": Vector2i(88, 38)
+},
+5: {
+"left": Vector2i(89, 38),
+"right": Vector2i(89, 37)
+}
+},
+"left": Vector2i(88, 37),
+"right": Vector2i(89, 38)
 },
 "CrouchWalkE": {
-"right": Vector2i(0, 14)
+"frames": {
+0: {
+"right": Vector2i(8, 40)
+},
+1: {
+"right": Vector2i(8, 40)
+},
+2: {
+"right": Vector2i(8, 40)
+},
+3: {
+"right": Vector2i(9, 41)
+},
+4: {
+"right": Vector2i(9, 41)
+},
+5: {
+"right": Vector2i(8, 40)
+}
+},
+"right": Vector2i(8, 40)
+},
+"CrouchWalkLeftE": {
+"frames": {
+0: {
+"right": Vector2i(7, 38)
+},
+1: {
+"right": Vector2i(7, 38)
+},
+2: {
+"right": Vector2i(6, 39)
+},
+3: {
+"right": Vector2i(4, 37)
+},
+4: {
+"right": Vector2i(5, 38)
+},
+5: {
+"right": Vector2i(7, 38)
+}
+},
+"right": Vector2i(6, 38)
+},
+"CrouchWalkLeftN": {
+"frames": {
+0: {
+"right": Vector2i(48, 38)
+},
+1: {
+"right": Vector2i(50, 38)
+},
+2: {
+"right": Vector2i(52, 39)
+},
+3: {
+"right": Vector2i(51, 37)
+},
+4: {
+"right": Vector2i(49, 38)
+},
+5: {
+"right": Vector2i(48, 38)
+}
+},
+"right": Vector2i(50, 38)
+},
+"CrouchWalkLeftNE": {
+"frames": {
+0: {
+"right": Vector2i(20, 38)
+},
+1: {
+"right": Vector2i(21, 38)
+},
+2: {
+"right": Vector2i(21, 39)
+},
+3: {
+"right": Vector2i(20, 37)
+},
+4: {
+"right": Vector2i(18, 38)
+},
+5: {
+"right": Vector2i(19, 38)
+}
+},
+"right": Vector2i(20, 38)
+},
+"CrouchWalkLeftNW": {
+"frames": {
+0: {
+"right": Vector2i(77, 38)
+},
+1: {
+"right": Vector2i(78, 38)
+},
+2: {
+"right": Vector2i(80, 39)
+},
+3: {
+"right": Vector2i(81, 37)
+},
+4: {
+"right": Vector2i(79, 38)
+},
+5: {
+"right": Vector2i(76, 38)
+}
+},
+"right": Vector2i(78, 38)
+},
+"CrouchWalkLeftS": {
+"frames": {
+0: {
+"right": Vector2i(47, 38)
+},
+1: {
+"right": Vector2i(45, 38)
+},
+2: {
+"right": Vector2i(43, 39)
+},
+3: {
+"right": Vector2i(44, 37)
+},
+4: {
+"right": Vector2i(46, 38)
+},
+5: {
+"right": Vector2i(47, 38)
+}
+},
+"right": Vector2i(46, 38)
+},
+"CrouchWalkLeftSE": {
+"frames": {
+0: {
+"right": Vector2i(18, 38)
+},
+1: {
+"right": Vector2i(17, 38)
+},
+2: {
+"right": Vector2i(15, 39)
+},
+3: {
+"right": Vector2i(14, 37)
+},
+4: {
+"right": Vector2i(16, 38)
+},
+5: {
+"right": Vector2i(19, 38)
+}
+},
+"right": Vector2i(16, 38)
+},
+"CrouchWalkLeftSW": {
+"frames": {
+0: {
+"right": Vector2i(75, 38)
+},
+1: {
+"right": Vector2i(74, 38)
+},
+2: {
+"right": Vector2i(74, 39)
+},
+3: {
+"right": Vector2i(75, 37)
+},
+4: {
+"right": Vector2i(77, 38)
+},
+5: {
+"right": Vector2i(76, 38)
+}
+},
+"right": Vector2i(75, 38)
+},
+"CrouchWalkLeftW": {
+"frames": {
+0: {
+"right": Vector2i(88, 38)
+},
+1: {
+"right": Vector2i(88, 38)
+},
+2: {
+"right": Vector2i(89, 39)
+},
+3: {
+"right": Vector2i(91, 37)
+},
+4: {
+"right": Vector2i(90, 38)
+},
+5: {
+"right": Vector2i(88, 38)
+}
+},
+"right": Vector2i(88, 38)
 },
 "CrouchWalkN": {
-"right": Vector2i(26, 13)
+"frames": {
+0: {
+"right": Vector2i(56, 40)
+},
+1: {
+"right": Vector2i(54, 40)
+},
+2: {
+"right": Vector2i(55, 40)
+},
+3: {
+"right": Vector2i(55, 41)
+},
+4: {
+"right": Vector2i(56, 41)
+},
+5: {
+"right": Vector2i(56, 40)
+}
+},
+"right": Vector2i(56, 40)
 },
 "CrouchWalkNE": {
-"right": Vector2i(9, 14)
+"frames": {
+0: {
+"right": Vector2i(24, 40)
+},
+1: {
+"right": Vector2i(22, 40)
+},
+2: {
+"right": Vector2i(23, 40)
+},
+3: {
+"right": Vector2i(24, 41)
+},
+4: {
+"right": Vector2i(24, 41)
+},
+5: {
+"right": Vector2i(24, 40)
+}
+},
+"right": Vector2i(24, 40)
 },
 "CrouchWalkNW": {
-"right": Vector2i(42, 14)
+"frames": {
+0: {
+"right": Vector2i(85, 40)
+},
+1: {
+"right": Vector2i(85, 40)
+},
+2: {
+"right": Vector2i(84, 40)
+},
+3: {
+"right": Vector2i(84, 41)
+},
+4: {
+"right": Vector2i(85, 41)
+},
+5: {
+"right": Vector2i(85, 40)
+}
+},
+"right": Vector2i(85, 40)
+},
+"CrouchWalkReloadE": {
+"frames": {
+0: {
+"right": Vector2i(20, 50)
+},
+1: {
+"right": Vector2i(20, 53)
+},
+2: {
+"right": Vector2i(22, 53)
+},
+3: {
+"right": Vector2i(25, 53)
+},
+4: {
+"right": Vector2i(23, 54)
+},
+5: {
+"right": Vector2i(21, 52)
+}
+},
+"right": Vector2i(22, 53)
+},
+"CrouchWalkReloadN": {
+"frames": {
+0: {
+"right": Vector2i(25, 50)
+},
+1: {
+"right": Vector2i(25, 53)
+},
+2: {
+"right": Vector2i(26, 53)
+},
+3: {
+"right": Vector2i(27, 53)
+},
+4: {
+"right": Vector2i(26, 54)
+},
+5: {
+"right": Vector2i(25, 52)
+}
+},
+"right": Vector2i(26, 53)
+},
+"CrouchWalkReloadNE": {
+"frames": {
+0: {
+"right": Vector2i(16, 50)
+},
+1: {
+"right": Vector2i(16, 53)
+},
+2: {
+"right": Vector2i(18, 53)
+},
+3: {
+"right": Vector2i(20, 53)
+},
+4: {
+"right": Vector2i(19, 54)
+},
+5: {
+"right": Vector2i(16, 52)
+}
+},
+"right": Vector2i(17, 53)
+},
+"CrouchWalkReloadNW": {
+"frames": {
+0: {
+"right": Vector2i(43, 50)
+},
+1: {
+"right": Vector2i(43, 53)
+},
+2: {
+"right": Vector2i(43, 53)
+},
+3: {
+"right": Vector2i(41, 53)
+},
+4: {
+"right": Vector2i(42, 54)
+},
+5: {
+"right": Vector2i(42, 52)
+}
+},
+"right": Vector2i(42, 53)
+},
+"CrouchWalkReloadS": {
+"frames": {
+0: {
+"right": Vector2i(54, 50)
+},
+1: {
+"right": Vector2i(54, 53)
+},
+2: {
+"right": Vector2i(53, 53)
+},
+3: {
+"right": Vector2i(52, 53)
+},
+4: {
+"right": Vector2i(53, 54)
+},
+5: {
+"right": Vector2i(54, 52)
+}
+},
+"right": Vector2i(54, 53)
+},
+"CrouchWalkReloadSE": {
+"frames": {
+0: {
+"right": Vector2i(36, 50)
+},
+1: {
+"right": Vector2i(36, 53)
+},
+2: {
+"right": Vector2i(36, 53)
+},
+3: {
+"right": Vector2i(38, 53)
+},
+4: {
+"right": Vector2i(37, 54)
+},
+5: {
+"right": Vector2i(37, 52)
+}
+},
+"right": Vector2i(36, 53)
+},
+"CrouchWalkReloadSW": {
+"frames": {
+0: {
+"right": Vector2i(63, 50)
+},
+1: {
+"right": Vector2i(63, 53)
+},
+2: {
+"right": Vector2i(61, 53)
+},
+3: {
+"right": Vector2i(59, 53)
+},
+4: {
+"right": Vector2i(60, 54)
+},
+5: {
+"right": Vector2i(63, 52)
+}
+},
+"right": Vector2i(62, 53)
+},
+"CrouchWalkReloadW": {
+"frames": {
+0: {
+"right": Vector2i(59, 50)
+},
+1: {
+"right": Vector2i(59, 53)
+},
+2: {
+"right": Vector2i(57, 53)
+},
+3: {
+"right": Vector2i(54, 53)
+},
+4: {
+"right": Vector2i(56, 54)
+},
+5: {
+"right": Vector2i(58, 52)
+}
+},
+"right": Vector2i(58, 53)
 },
 "CrouchWalkRightE": {
-"right": Vector2i(3, 16)
+"frames": {
+0: {
+"right": Vector2i(11, 48)
+},
+1: {
+"right": Vector2i(9, 48)
+},
+2: {
+"right": Vector2i(7, 48)
+},
+3: {
+"right": Vector2i(9, 47)
+},
+4: {
+"right": Vector2i(13, 50)
+},
+5: {
+"right": Vector2i(15, 49)
+}
+},
+"right": Vector2i(10, 48)
 },
 "CrouchWalkRightN": {
-"right": Vector2i(22, 16)
+"frames": {
+0: {
+"right": Vector2i(69, 48)
+},
+1: {
+"right": Vector2i(68, 48)
+},
+2: {
+"right": Vector2i(67, 48)
+},
+3: {
+"right": Vector2i(66, 47)
+},
+4: {
+"right": Vector2i(68, 50)
+},
+5: {
+"right": Vector2i(70, 49)
+}
+},
+"right": Vector2i(68, 48)
 },
 "CrouchWalkRightNE": {
-"right": Vector2i(9, 16)
+"frames": {
+0: {
+"right": Vector2i(34, 48)
+},
+1: {
+"right": Vector2i(31, 48)
+},
+2: {
+"right": Vector2i(29, 48)
+},
+3: {
+"right": Vector2i(30, 47)
+},
+4: {
+"right": Vector2i(34, 50)
+},
+5: {
+"right": Vector2i(37, 49)
+}
+},
+"right": Vector2i(32, 48)
 },
 "CrouchWalkRightNW": {
-"right": Vector2i(37, 16)
+"frames": {
+0: {
+"right": Vector2i(97, 48)
+},
+1: {
+"right": Vector2i(97, 48)
+},
+2: {
+"right": Vector2i(98, 48)
+},
+3: {
+"right": Vector2i(96, 47)
+},
+4: {
+"right": Vector2i(94, 50)
+},
+5: {
+"right": Vector2i(94, 49)
+}
+},
+"right": Vector2i(96, 48)
 },
 "CrouchWalkRightS": {
-"right": Vector2i(24, 16)
+"frames": {
+0: {
+"right": Vector2i(42, 48)
+},
+1: {
+"right": Vector2i(43, 48)
+},
+2: {
+"right": Vector2i(44, 48)
+},
+3: {
+"right": Vector2i(45, 47)
+},
+4: {
+"right": Vector2i(43, 50)
+},
+5: {
+"right": Vector2i(41, 49)
+}
+},
+"right": Vector2i(43, 48)
 },
 "CrouchWalkRightSE": {
-"right": Vector2i(10, 16)
+"frames": {
+0: {
+"right": Vector2i(14, 48)
+},
+1: {
+"right": Vector2i(14, 48)
+},
+2: {
+"right": Vector2i(13, 48)
+},
+3: {
+"right": Vector2i(15, 47)
+},
+4: {
+"right": Vector2i(17, 50)
+},
+5: {
+"right": Vector2i(17, 49)
+}
+},
+"right": Vector2i(14, 48)
 },
 "CrouchWalkRightSW": {
-"right": Vector2i(38, 16)
+"frames": {
+0: {
+"right": Vector2i(77, 48)
+},
+1: {
+"right": Vector2i(80, 48)
+},
+2: {
+"right": Vector2i(82, 48)
+},
+3: {
+"right": Vector2i(81, 47)
+},
+4: {
+"right": Vector2i(77, 50)
+},
+5: {
+"right": Vector2i(74, 49)
+}
+},
+"right": Vector2i(78, 48)
 },
 "CrouchWalkRightW": {
-"right": Vector2i(43, 16)
+"frames": {
+0: {
+"right": Vector2i(100, 48)
+},
+1: {
+"right": Vector2i(102, 48)
+},
+2: {
+"right": Vector2i(104, 48)
+},
+3: {
+"right": Vector2i(102, 47)
+},
+4: {
+"right": Vector2i(98, 50)
+},
+5: {
+"right": Vector2i(96, 49)
+}
+},
+"right": Vector2i(101, 48)
 },
 "CrouchWalkS": {
-"right": Vector2i(21, 14)
+"frames": {
+0: {
+"right": Vector2i(47, 40)
+},
+1: {
+"right": Vector2i(49, 40)
+},
+2: {
+"right": Vector2i(48, 40)
+},
+3: {
+"right": Vector2i(48, 41)
+},
+4: {
+"right": Vector2i(47, 41)
+},
+5: {
+"right": Vector2i(47, 40)
+}
+},
+"right": Vector2i(48, 40)
 },
 "CrouchWalkSE": {
-"right": Vector2i(6, 14)
+"frames": {
+0: {
+"right": Vector2i(18, 40)
+},
+1: {
+"right": Vector2i(18, 40)
+},
+2: {
+"right": Vector2i(19, 40)
+},
+3: {
+"right": Vector2i(19, 41)
+},
+4: {
+"right": Vector2i(18, 41)
+},
+5: {
+"right": Vector2i(18, 40)
+}
+},
+"right": Vector2i(18, 40)
 },
 "CrouchWalkSW": {
-"right": Vector2i(38, 14)
+"frames": {
+0: {
+"right": Vector2i(79, 40)
+},
+1: {
+"right": Vector2i(81, 40)
+},
+2: {
+"right": Vector2i(80, 40)
+},
+3: {
+"right": Vector2i(79, 41)
+},
+4: {
+"right": Vector2i(79, 41)
+},
+5: {
+"right": Vector2i(79, 40)
+}
+},
+"right": Vector2i(79, 40)
 },
 "CrouchWalkW": {
-"right": Vector2i(47, 14)
+"frames": {
+0: {
+"right": Vector2i(95, 40)
+},
+1: {
+"right": Vector2i(95, 40)
+},
+2: {
+"right": Vector2i(95, 40)
+},
+3: {
+"right": Vector2i(94, 41)
+},
+4: {
+"right": Vector2i(94, 41)
+},
+5: {
+"right": Vector2i(95, 40)
+}
+},
+"right": Vector2i(95, 40)
+},
+"DeathE": {
+"frames": {
+0: {
+"right": Vector2i(23, 35)
+},
+1: {
+"right": Vector2i(35, 66)
+},
+2: {
+"right": Vector2i(27, 64)
+},
+3: {
+"right": Vector2i(29, 66)
+},
+4: {
+"right": Vector2i(31, 67)
+},
+5: {
+"right": Vector2i(29, 67)
+},
+6: {
+"right": Vector2i(29, 69)
+},
+7: {
+"right": Vector2i(39, 90)
+},
+8: {
+"right": Vector2i(35, 95)
+},
+9: {
+"right": Vector2i(35, 96)
+},
+10: {
+"right": Vector2i(35, 95)
+},
+11: {
+"right": Vector2i(35, 95)
+}
+},
+"right": Vector2i(33, 68)
+},
+"DeathN": {
+"frames": {
+0: {
+"right": Vector2i(62, 35)
+},
+1: {
+"right": Vector2i(87, 66)
+},
+2: {
+"right": Vector2i(87, 64)
+},
+3: {
+"right": Vector2i(82, 66)
+},
+4: {
+"right": Vector2i(81, 67)
+},
+5: {
+"right": Vector2i(84, 67)
+},
+6: {
+"right": Vector2i(89, 69)
+},
+7: {
+"right": Vector2i(96, 90)
+},
+8: {
+"right": Vector2i(93, 95)
+},
+9: {
+"right": Vector2i(93, 96)
+},
+10: {
+"right": Vector2i(94, 95)
+},
+11: {
+"right": Vector2i(94, 95)
+}
+},
+"right": Vector2i(88, 68)
+},
+"DeathNE": {
+"frames": {
+0: {
+"right": Vector2i(35, 35)
+},
+1: {
+"right": Vector2i(61, 66)
+},
+2: {
+"right": Vector2i(57, 64)
+},
+3: {
+"right": Vector2i(54, 66)
+},
+4: {
+"right": Vector2i(54, 67)
+},
+5: {
+"right": Vector2i(55, 67)
+},
+6: {
+"right": Vector2i(59, 69)
+},
+7: {
+"right": Vector2i(71, 90)
+},
+8: {
+"right": Vector2i(66, 95)
+},
+9: {
+"right": Vector2i(66, 96)
+},
+10: {
+"right": Vector2i(66, 95)
+},
+11: {
+"right": Vector2i(66, 95)
+}
+},
+"right": Vector2i(60, 68)
+},
+"DeathNW": {
+"frames": {
+0: {
+"right": Vector2i(87, 35)
+},
+1: {
+"right": Vector2i(97, 66)
+},
+2: {
+"right": Vector2i(102, 64)
+},
+3: {
+"right": Vector2i(97, 66)
+},
+4: {
+"right": Vector2i(95, 67)
+},
+5: {
+"right": Vector2i(98, 67)
+},
+6: {
+"right": Vector2i(102, 69)
+},
+7: {
+"right": Vector2i(100, 90)
+},
+8: {
+"right": Vector2i(101, 95)
+},
+9: {
+"right": Vector2i(101, 96)
+},
+10: {
+"right": Vector2i(101, 95)
+},
+11: {
+"right": Vector2i(101, 95)
+}
+},
+"right": Vector2i(100, 68)
+},
+"DeathS": {
+"frames": {
+0: {
+"right": Vector2i(57, 35)
+},
+1: {
+"right": Vector2i(32, 66)
+},
+2: {
+"right": Vector2i(32, 64)
+},
+3: {
+"right": Vector2i(37, 66)
+},
+4: {
+"right": Vector2i(38, 67)
+},
+5: {
+"right": Vector2i(35, 67)
+},
+6: {
+"right": Vector2i(30, 69)
+},
+7: {
+"right": Vector2i(23, 90)
+},
+8: {
+"right": Vector2i(26, 95)
+},
+9: {
+"right": Vector2i(26, 96)
+},
+10: {
+"right": Vector2i(25, 95)
+},
+11: {
+"right": Vector2i(25, 95)
+}
+},
+"right": Vector2i(31, 68)
+},
+"DeathSE": {
+"frames": {
+0: {
+"right": Vector2i(32, 35)
+},
+1: {
+"right": Vector2i(22, 66)
+},
+2: {
+"right": Vector2i(17, 64)
+},
+3: {
+"right": Vector2i(22, 66)
+},
+4: {
+"right": Vector2i(24, 67)
+},
+5: {
+"right": Vector2i(21, 67)
+},
+6: {
+"right": Vector2i(17, 69)
+},
+7: {
+"right": Vector2i(19, 90)
+},
+8: {
+"right": Vector2i(18, 95)
+},
+9: {
+"right": Vector2i(18, 96)
+},
+10: {
+"right": Vector2i(18, 95)
+},
+11: {
+"right": Vector2i(18, 95)
+}
+},
+"right": Vector2i(18, 68)
+},
+"DeathSW": {
+"frames": {
+0: {
+"right": Vector2i(84, 35)
+},
+1: {
+"right": Vector2i(58, 66)
+},
+2: {
+"right": Vector2i(62, 64)
+},
+3: {
+"right": Vector2i(65, 66)
+},
+4: {
+"right": Vector2i(65, 67)
+},
+5: {
+"right": Vector2i(64, 67)
+},
+6: {
+"right": Vector2i(60, 69)
+},
+7: {
+"right": Vector2i(48, 90)
+},
+8: {
+"right": Vector2i(53, 95)
+},
+9: {
+"right": Vector2i(53, 96)
+},
+10: {
+"right": Vector2i(53, 95)
+},
+11: {
+"right": Vector2i(53, 95)
+}
+},
+"right": Vector2i(59, 68)
+},
+"DeathW": {
+"frames": {
+0: {
+"right": Vector2i(96, 35)
+},
+1: {
+"right": Vector2i(84, 66)
+},
+2: {
+"right": Vector2i(92, 64)
+},
+3: {
+"right": Vector2i(90, 66)
+},
+4: {
+"right": Vector2i(88, 67)
+},
+5: {
+"right": Vector2i(90, 67)
+},
+6: {
+"right": Vector2i(90, 69)
+},
+7: {
+"right": Vector2i(80, 90)
+},
+8: {
+"right": Vector2i(84, 95)
+},
+9: {
+"right": Vector2i(84, 96)
+},
+10: {
+"right": Vector2i(84, 95)
+},
+11: {
+"right": Vector2i(84, 95)
+}
+},
+"right": Vector2i(86, 68)
+},
+"DiveLeftE": {
+"frames": {
+0: {
+"right": Vector2i(13, 56)
+},
+1: {
+"right": Vector2i(18, 50)
+},
+2: {
+"right": Vector2i(16, 50)
+},
+3: {
+"right": Vector2i(13, 43)
+},
+4: {
+"right": Vector2i(6, 64)
+},
+5: {
+"right": Vector2i(11, 93)
+},
+6: {
+"right": Vector2i(28, 96)
+},
+7: {
+"right": Vector2i(43, 72)
+},
+8: {
+"right": Vector2i(46, 95)
+},
+9: {
+"right": Vector2i(39, 97)
+},
+10: {
+"right": Vector2i(42, 102)
+},
+11: {
+"right": Vector2i(33, 90)
+},
+12: {
+"right": Vector2i(27, 71)
+}
+},
+"right": Vector2i(27, 72)
+},
+"DiveLeftN": {
+"frames": {
+0: {
+"right": Vector2i(69, 56)
+},
+1: {
+"right": Vector2i(68, 50)
+},
+2: {
+"right": Vector2i(62, 50)
+},
+3: {
+"right": Vector2i(52, 43)
+},
+4: {
+"right": Vector2i(42, 64)
+},
+5: {
+"right": Vector2i(53, 93)
+},
+6: {
+"right": Vector2i(87, 96)
+},
+7: {
+"right": Vector2i(63, 72)
+},
+8: {
+"right": Vector2i(56, 95)
+},
+9: {
+"right": Vector2i(65, 97)
+},
+10: {
+"right": Vector2i(81, 102)
+},
+11: {
+"right": Vector2i(79, 90)
+},
+12: {
+"right": Vector2i(69, 71)
+}
+},
+"right": Vector2i(65, 72)
+},
+"DiveLeftNE": {
+"frames": {
+0: {
+"right": Vector2i(32, 56)
+},
+1: {
+"right": Vector2i(34, 50)
+},
+2: {
+"right": Vector2i(29, 50)
+},
+3: {
+"right": Vector2i(20, 43)
+},
+4: {
+"right": Vector2i(8, 64)
+},
+5: {
+"right": Vector2i(19, 93)
+},
+6: {
+"right": Vector2i(54, 96)
+},
+7: {
+"right": Vector2i(48, 72)
+},
+8: {
+"right": Vector2i(45, 95)
+},
+9: {
+"right": Vector2i(47, 97)
+},
+10: {
+"right": Vector2i(61, 102)
+},
+11: {
+"right": Vector2i(53, 90)
+},
+12: {
+"right": Vector2i(41, 71)
+}
+},
+"right": Vector2i(41, 72)
+},
+"DiveLeftNW": {
+"frames": {
+0: {
+"right": Vector2i(103, 56)
+},
+1: {
+"right": Vector2i(99, 50)
+},
+2: {
+"right": Vector2i(96, 50)
+},
+3: {
+"right": Vector2i(91, 43)
+},
+4: {
+"right": Vector2i(89, 64)
+},
+5: {
+"right": Vector2i(93, 93)
+},
+6: {
+"right": Vector2i(105, 96)
+},
+7: {
+"right": Vector2i(77, 72)
+},
+8: {
+"right": Vector2i(70, 95)
+},
+9: {
+"right": Vector2i(82, 97)
+},
+10: {
+"right": Vector2i(91, 102)
+},
+11: {
+"right": Vector2i(96, 90)
+},
+12: {
+"right": Vector2i(93, 71)
+}
+},
+"right": Vector2i(93, 72)
+},
+"DiveLeftS": {
+"frames": {
+0: {
+"right": Vector2i(58, 56)
+},
+1: {
+"right": Vector2i(59, 50)
+},
+2: {
+"right": Vector2i(65, 50)
+},
+3: {
+"right": Vector2i(75, 43)
+},
+4: {
+"right": Vector2i(85, 64)
+},
+5: {
+"right": Vector2i(74, 93)
+},
+6: {
+"right": Vector2i(40, 96)
+},
+7: {
+"right": Vector2i(64, 72)
+},
+8: {
+"right": Vector2i(71, 95)
+},
+9: {
+"right": Vector2i(62, 97)
+},
+10: {
+"right": Vector2i(46, 102)
+},
+11: {
+"right": Vector2i(48, 90)
+},
+12: {
+"right": Vector2i(58, 71)
+}
+},
+"right": Vector2i(62, 72)
+},
+"DiveLeftSE": {
+"frames": {
+0: {
+"right": Vector2i(24, 56)
+},
+1: {
+"right": Vector2i(28, 50)
+},
+2: {
+"right": Vector2i(31, 50)
+},
+3: {
+"right": Vector2i(36, 43)
+},
+4: {
+"right": Vector2i(38, 64)
+},
+5: {
+"right": Vector2i(34, 93)
+},
+6: {
+"right": Vector2i(22, 96)
+},
+7: {
+"right": Vector2i(50, 72)
+},
+8: {
+"right": Vector2i(57, 95)
+},
+9: {
+"right": Vector2i(45, 97)
+},
+10: {
+"right": Vector2i(36, 102)
+},
+11: {
+"right": Vector2i(31, 90)
+},
+12: {
+"right": Vector2i(34, 71)
+}
+},
+"right": Vector2i(34, 72)
+},
+"DiveLeftSW": {
+"frames": {
+0: {
+"right": Vector2i(95, 56)
+},
+1: {
+"right": Vector2i(93, 50)
+},
+2: {
+"right": Vector2i(98, 50)
+},
+3: {
+"right": Vector2i(107, 43)
+},
+4: {
+"right": Vector2i(119, 64)
+},
+5: {
+"right": Vector2i(108, 93)
+},
+6: {
+"right": Vector2i(73, 96)
+},
+7: {
+"right": Vector2i(79, 72)
+},
+8: {
+"right": Vector2i(82, 95)
+},
+9: {
+"right": Vector2i(80, 97)
+},
+10: {
+"right": Vector2i(66, 102)
+},
+11: {
+"right": Vector2i(74, 90)
+},
+12: {
+"right": Vector2i(86, 71)
+}
+},
+"right": Vector2i(86, 72)
+},
+"DiveLeftW": {
+"frames": {
+0: {
+"right": Vector2i(114, 56)
+},
+1: {
+"right": Vector2i(109, 50)
+},
+2: {
+"right": Vector2i(111, 50)
+},
+3: {
+"right": Vector2i(114, 43)
+},
+4: {
+"right": Vector2i(121, 64)
+},
+5: {
+"right": Vector2i(116, 93)
+},
+6: {
+"right": Vector2i(99, 96)
+},
+7: {
+"right": Vector2i(84, 72)
+},
+8: {
+"right": Vector2i(81, 95)
+},
+9: {
+"right": Vector2i(88, 97)
+},
+10: {
+"right": Vector2i(85, 102)
+},
+11: {
+"right": Vector2i(94, 90)
+},
+12: {
+"right": Vector2i(100, 71)
+}
+},
+"right": Vector2i(100, 72)
+},
+"DiveRightE": {
+"frames": {
+0: {
+"right": Vector2i(13, 56)
+},
+1: {
+"right": Vector2i(18, 50)
+},
+2: {
+"right": Vector2i(16, 50)
+},
+3: {
+"right": Vector2i(13, 43)
+},
+4: {
+"right": Vector2i(6, 64)
+},
+5: {
+"right": Vector2i(11, 93)
+},
+6: {
+"right": Vector2i(28, 96)
+},
+7: {
+"right": Vector2i(43, 72)
+},
+8: {
+"right": Vector2i(46, 95)
+},
+9: {
+"right": Vector2i(39, 97)
+},
+10: {
+"right": Vector2i(42, 102)
+},
+11: {
+"right": Vector2i(33, 90)
+},
+12: {
+"right": Vector2i(27, 71)
+}
+},
+"right": Vector2i(13, 56)
+},
+"DiveRightN": {
+"frames": {
+0: {
+"right": Vector2i(58, 56)
+},
+1: {
+"right": Vector2i(59, 50)
+},
+2: {
+"right": Vector2i(65, 50)
+},
+3: {
+"right": Vector2i(75, 43)
+},
+4: {
+"right": Vector2i(85, 64)
+},
+5: {
+"right": Vector2i(74, 93)
+},
+6: {
+"right": Vector2i(40, 96)
+},
+7: {
+"right": Vector2i(64, 72)
+},
+8: {
+"right": Vector2i(71, 95)
+},
+9: {
+"right": Vector2i(62, 97)
+},
+10: {
+"right": Vector2i(46, 102)
+},
+11: {
+"right": Vector2i(48, 90)
+},
+12: {
+"right": Vector2i(58, 71)
+}
+},
+"right": Vector2i(58, 56)
+},
+"DiveRightNE": {
+"frames": {
+0: {
+"right": Vector2i(24, 56)
+},
+1: {
+"right": Vector2i(28, 50)
+},
+2: {
+"right": Vector2i(31, 50)
+},
+3: {
+"right": Vector2i(36, 43)
+},
+4: {
+"right": Vector2i(38, 64)
+},
+5: {
+"right": Vector2i(34, 93)
+},
+6: {
+"right": Vector2i(22, 96)
+},
+7: {
+"right": Vector2i(50, 72)
+},
+8: {
+"right": Vector2i(57, 95)
+},
+9: {
+"right": Vector2i(45, 97)
+},
+10: {
+"right": Vector2i(36, 102)
+},
+11: {
+"right": Vector2i(31, 90)
+},
+12: {
+"right": Vector2i(34, 71)
+}
+},
+"right": Vector2i(24, 56)
+},
+"DiveRightNW": {
+"frames": {
+0: {
+"right": Vector2i(95, 56)
+},
+1: {
+"right": Vector2i(93, 50)
+},
+2: {
+"right": Vector2i(98, 50)
+},
+3: {
+"right": Vector2i(107, 43)
+},
+4: {
+"right": Vector2i(119, 64)
+},
+5: {
+"right": Vector2i(108, 93)
+},
+6: {
+"right": Vector2i(73, 96)
+},
+7: {
+"right": Vector2i(79, 72)
+},
+8: {
+"right": Vector2i(82, 95)
+},
+9: {
+"right": Vector2i(80, 97)
+},
+10: {
+"right": Vector2i(66, 102)
+},
+11: {
+"right": Vector2i(74, 90)
+},
+12: {
+"right": Vector2i(86, 71)
+}
+},
+"right": Vector2i(95, 56)
+},
+"DiveRightS": {
+"frames": {
+0: {
+"right": Vector2i(69, 56)
+},
+1: {
+"right": Vector2i(68, 50)
+},
+2: {
+"right": Vector2i(62, 50)
+},
+3: {
+"right": Vector2i(52, 43)
+},
+4: {
+"right": Vector2i(42, 64)
+},
+5: {
+"right": Vector2i(53, 93)
+},
+6: {
+"right": Vector2i(87, 96)
+},
+7: {
+"right": Vector2i(63, 72)
+},
+8: {
+"right": Vector2i(56, 95)
+},
+9: {
+"right": Vector2i(65, 97)
+},
+10: {
+"right": Vector2i(81, 102)
+},
+11: {
+"right": Vector2i(79, 90)
+},
+12: {
+"right": Vector2i(69, 71)
+}
+},
+"right": Vector2i(69, 56)
+},
+"DiveRightSE": {
+"frames": {
+0: {
+"right": Vector2i(32, 56)
+},
+1: {
+"right": Vector2i(34, 50)
+},
+2: {
+"right": Vector2i(29, 50)
+},
+3: {
+"right": Vector2i(20, 43)
+},
+4: {
+"right": Vector2i(8, 64)
+},
+5: {
+"right": Vector2i(19, 93)
+},
+6: {
+"right": Vector2i(54, 96)
+},
+7: {
+"right": Vector2i(48, 72)
+},
+8: {
+"right": Vector2i(45, 95)
+},
+9: {
+"right": Vector2i(47, 97)
+},
+10: {
+"right": Vector2i(61, 102)
+},
+11: {
+"right": Vector2i(53, 90)
+},
+12: {
+"right": Vector2i(41, 71)
+}
+},
+"right": Vector2i(32, 56)
+},
+"DiveRightSW": {
+"frames": {
+0: {
+"right": Vector2i(103, 56)
+},
+1: {
+"right": Vector2i(99, 50)
+},
+2: {
+"right": Vector2i(96, 50)
+},
+3: {
+"right": Vector2i(91, 43)
+},
+4: {
+"right": Vector2i(89, 64)
+},
+5: {
+"right": Vector2i(93, 93)
+},
+6: {
+"right": Vector2i(105, 96)
+},
+7: {
+"right": Vector2i(77, 72)
+},
+8: {
+"right": Vector2i(70, 95)
+},
+9: {
+"right": Vector2i(82, 97)
+},
+10: {
+"right": Vector2i(91, 102)
+},
+11: {
+"right": Vector2i(96, 90)
+},
+12: {
+"right": Vector2i(93, 71)
+}
+},
+"right": Vector2i(103, 56)
+},
+"DiveRightW": {
+"frames": {
+0: {
+"right": Vector2i(114, 56)
+},
+1: {
+"right": Vector2i(109, 50)
+},
+2: {
+"right": Vector2i(111, 50)
+},
+3: {
+"right": Vector2i(114, 43)
+},
+4: {
+"right": Vector2i(121, 64)
+},
+5: {
+"right": Vector2i(116, 93)
+},
+6: {
+"right": Vector2i(99, 96)
+},
+7: {
+"right": Vector2i(84, 72)
+},
+8: {
+"right": Vector2i(81, 95)
+},
+9: {
+"right": Vector2i(88, 97)
+},
+10: {
+"right": Vector2i(85, 102)
+},
+11: {
+"right": Vector2i(94, 90)
+},
+12: {
+"right": Vector2i(100, 71)
+}
+},
+"right": Vector2i(114, 56)
 },
 "DualRunE": {
-"left": Vector2i(2, 10),
-"right": Vector2i(0, 11)
+"frames": {
+0: {
+"left": Vector2i(9, 37),
+"right": Vector2i(9, 31)
+},
+1: {
+"left": Vector2i(8, 32),
+"right": Vector2i(10, 31)
+},
+2: {
+"left": Vector2i(12, 32),
+"right": Vector2i(10, 32)
+},
+3: {
+"left": Vector2i(24, 22),
+"right": Vector2i(10, 33)
+},
+4: {
+"left": Vector2i(22, 23),
+"right": Vector2i(7, 31)
+},
+5: {
+"left": Vector2i(23, 13),
+"right": Vector2i(10, 31)
+}
+},
+"left": Vector2i(17, 28),
+"right": Vector2i(10, 31)
 },
 "DualRunLeftE": {
-"left": Vector2i(6, 8),
-"right": Vector2i(3, 8)
+"frames": {
+0: {
+"left": Vector2i(10, 29),
+"right": Vector2i(6, 27)
+},
+1: {
+"left": Vector2i(10, 27),
+"right": Vector2i(9, 27)
+},
+2: {
+"left": Vector2i(11, 25),
+"right": Vector2i(10, 27)
+},
+3: {
+"left": Vector2i(9, 27),
+"right": Vector2i(7, 29)
+},
+4: {
+"left": Vector2i(8, 28),
+"right": Vector2i(5, 27)
+},
+5: {
+"left": Vector2i(10, 26),
+"right": Vector2i(6, 25)
+}
+},
+"left": Vector2i(10, 27),
+"right": Vector2i(6, 27)
 },
 "DualRunLeftN": {
-"left": Vector2i(12, 8),
-"right": Vector2i(24, 7)
+"frames": {
+0: {
+"left": Vector2i(32, 29),
+"right": Vector2i(48, 27)
+},
+1: {
+"left": Vector2i(33, 27),
+"right": Vector2i(50, 27)
+},
+2: {
+"left": Vector2i(33, 25),
+"right": Vector2i(51, 27)
+},
+3: {
+"left": Vector2i(32, 27),
+"right": Vector2i(53, 29)
+},
+4: {
+"left": Vector2i(33, 28),
+"right": Vector2i(52, 27)
+},
+5: {
+"left": Vector2i(33, 26),
+"right": Vector2i(50, 25)
+}
+},
+"left": Vector2i(33, 27),
+"right": Vector2i(50, 27)
 },
 "DualRunLeftNE": {
-"left": Vector2i(3, 8),
-"right": Vector2i(8, 7)
+"frames": {
+0: {
+"left": Vector2i(10, 29),
+"right": Vector2i(19, 27)
+},
+1: {
+"left": Vector2i(11, 27),
+"right": Vector2i(21, 27)
+},
+2: {
+"left": Vector2i(11, 25),
+"right": Vector2i(23, 27)
+},
+3: {
+"left": Vector2i(9, 27),
+"right": Vector2i(23, 29)
+},
+4: {
+"left": Vector2i(9, 28),
+"right": Vector2i(20, 27)
+},
+5: {
+"left": Vector2i(11, 26),
+"right": Vector2i(20, 25)
+}
+},
+"left": Vector2i(10, 27),
+"right": Vector2i(20, 27)
 },
 "DualRunLeftNW": {
-"left": Vector2i(38, 7),
-"right": Vector2i(29, 8)
+"frames": {
+0: {
+"left": Vector2i(63, 29),
+"right": Vector2i(77, 27)
+},
+1: {
+"left": Vector2i(64, 27),
+"right": Vector2i(76, 27)
+},
+2: {
+"left": Vector2i(63, 25),
+"right": Vector2i(76, 27)
+},
+3: {
+"left": Vector2i(64, 27),
+"right": Vector2i(80, 29)
+},
+4: {
+"left": Vector2i(65, 28),
+"right": Vector2i(81, 27)
+},
+5: {
+"left": Vector2i(64, 26),
+"right": Vector2i(78, 25)
+}
+},
+"left": Vector2i(64, 27),
+"right": Vector2i(78, 27)
 },
 "DualRunLeftS": {
-"left": Vector2i(36, 8),
-"right": Vector2i(24, 7)
+"frames": {
+0: {
+"left": Vector2i(63, 29),
+"right": Vector2i(47, 27)
+},
+1: {
+"left": Vector2i(62, 27),
+"right": Vector2i(45, 27)
+},
+2: {
+"left": Vector2i(62, 25),
+"right": Vector2i(44, 27)
+},
+3: {
+"left": Vector2i(63, 27),
+"right": Vector2i(42, 29)
+},
+4: {
+"left": Vector2i(62, 28),
+"right": Vector2i(43, 27)
+},
+5: {
+"left": Vector2i(62, 26),
+"right": Vector2i(45, 25)
+}
+},
+"left": Vector2i(62, 27),
+"right": Vector2i(44, 27)
 },
 "DualRunLeftSE": {
-"left": Vector2i(18, 8),
-"right": Vector2i(8, 7)
+"frames": {
+0: {
+"left": Vector2i(32, 29),
+"right": Vector2i(18, 27)
+},
+1: {
+"left": Vector2i(31, 27),
+"right": Vector2i(19, 27)
+},
+2: {
+"left": Vector2i(32, 25),
+"right": Vector2i(19, 27)
+},
+3: {
+"left": Vector2i(31, 27),
+"right": Vector2i(15, 29)
+},
+4: {
+"left": Vector2i(30, 28),
+"right": Vector2i(14, 27)
+},
+5: {
+"left": Vector2i(31, 26),
+"right": Vector2i(17, 25)
+}
+},
+"left": Vector2i(31, 27),
+"right": Vector2i(18, 27)
 },
 "DualRunLeftSW": {
-"left": Vector2i(45, 9),
-"right": Vector2i(38, 7)
+"frames": {
+0: {
+"left": Vector2i(85, 29),
+"right": Vector2i(76, 27)
+},
+1: {
+"left": Vector2i(84, 27),
+"right": Vector2i(74, 27)
+},
+2: {
+"left": Vector2i(84, 25),
+"right": Vector2i(72, 27)
+},
+3: {
+"left": Vector2i(86, 27),
+"right": Vector2i(72, 29)
+},
+4: {
+"left": Vector2i(86, 28),
+"right": Vector2i(75, 27)
+},
+5: {
+"left": Vector2i(84, 26),
+"right": Vector2i(75, 25)
+}
+},
+"left": Vector2i(84, 27),
+"right": Vector2i(74, 27)
 },
 "DualRunLeftW": {
-"left": Vector2i(43, 8),
-"right": Vector2i(44, 8)
+"frames": {
+0: {
+"left": Vector2i(85, 29),
+"right": Vector2i(89, 27)
+},
+1: {
+"left": Vector2i(85, 27),
+"right": Vector2i(86, 27)
+},
+2: {
+"left": Vector2i(84, 25),
+"right": Vector2i(85, 27)
+},
+3: {
+"left": Vector2i(86, 27),
+"right": Vector2i(88, 29)
+},
+4: {
+"left": Vector2i(87, 28),
+"right": Vector2i(90, 27)
+},
+5: {
+"left": Vector2i(85, 26),
+"right": Vector2i(89, 25)
+}
+},
+"left": Vector2i(85, 27),
+"right": Vector2i(88, 27)
 },
 "DualRunN": {
-"left": Vector2i(15, 9),
-"right": Vector2i(26, 8)
+"frames": {
+0: {
+"left": Vector2i(40, 35),
+"right": Vector2i(56, 35)
+},
+1: {
+"left": Vector2i(41, 31),
+"right": Vector2i(57, 33)
+},
+2: {
+"left": Vector2i(42, 32),
+"right": Vector2i(60, 34)
+},
+3: {
+"left": Vector2i(42, 34),
+"right": Vector2i(61, 36)
+},
+4: {
+"left": Vector2i(43, 33),
+"right": Vector2i(59, 34)
+},
+5: {
+"left": Vector2i(42, 33),
+"right": Vector2i(58, 34)
+}
+},
+"left": Vector2i(42, 33),
+"right": Vector2i(58, 34)
 },
 "DualRunNE": {
-"left": Vector2i(2, 10),
-"right": Vector2i(7, 9)
+"frames": {
+0: {
+"left": Vector2i(14, 25),
+"right": Vector2i(24, 30)
+},
+1: {
+"left": Vector2i(18, 14),
+"right": Vector2i(25, 31)
+},
+2: {
+"left": Vector2i(24, 26),
+"right": Vector2i(24, 31)
+},
+3: {
+"left": Vector2i(23, 22),
+"right": Vector2i(21, 31)
+},
+4: {
+"left": Vector2i(25, 19),
+"right": Vector2i(21, 31)
+},
+5: {
+"left": Vector2i(18, 14),
+"right": Vector2i(22, 31)
+}
+},
+"left": Vector2i(20, 20),
+"right": Vector2i(23, 31)
 },
 "DualRunNW": {
-"left": Vector2i(33, 10),
-"right": Vector2i(42, 10)
+"frames": {
+0: {
+"left": Vector2i(65, 25),
+"right": Vector2i(85, 35)
+},
+1: {
+"left": Vector2i(83, 29),
+"right": Vector2i(83, 35)
+},
+2: {
+"left": Vector2i(72, 32),
+"right": Vector2i(84, 34)
+},
+3: {
+"left": Vector2i(60, 22),
+"right": Vector2i(86, 32)
+},
+4: {
+"left": Vector2i(54, 16),
+"right": Vector2i(87, 29)
+},
+5: {
+"left": Vector2i(59, 15),
+"right": Vector2i(86, 33)
+}
+},
+"left": Vector2i(62, 24),
+"right": Vector2i(86, 34)
 },
 "DualRunRightE": {
-"left": Vector2i(0, 9),
-"right": Vector2i(2, 8)
+"frames": {
+0: {
+"left": Vector2i(8, 33),
+"right": Vector2i(11, 32)
+},
+1: {
+"left": Vector2i(6, 30),
+"right": Vector2i(15, 30)
+},
+2: {
+"left": Vector2i(7, 30),
+"right": Vector2i(13, 32)
+},
+3: {
+"left": Vector2i(9, 32),
+"right": Vector2i(10, 32)
+},
+4: {
+"left": Vector2i(14, 31),
+"right": Vector2i(10, 29)
+},
+5: {
+"left": Vector2i(12, 31),
+"right": Vector2i(9, 31)
+}
+},
+"left": Vector2i(8, 31),
+"right": Vector2i(10, 32)
 },
 "DualRunRightN": {
-"left": Vector2i(17, 9),
-"right": Vector2i(32, 8)
+"frames": {
+0: {
+"left": Vector2i(44, 33),
+"right": Vector2i(66, 32)
+},
+1: {
+"left": Vector2i(47, 30),
+"right": Vector2i(69, 30)
+},
+2: {
+"left": Vector2i(47, 30),
+"right": Vector2i(67, 32)
+},
+3: {
+"left": Vector2i(44, 32),
+"right": Vector2i(66, 32)
+},
+4: {
+"left": Vector2i(41, 31),
+"right": Vector2i(64, 29)
+},
+5: {
+"left": Vector2i(41, 31),
+"right": Vector2i(65, 31)
+}
+},
+"left": Vector2i(44, 31),
+"right": Vector2i(66, 32)
 },
 "DualRunRightNE": {
-"left": Vector2i(2, 9),
-"right": Vector2i(14, 8)
+"frames": {
+0: {
+"left": Vector2i(15, 33),
+"right": Vector2i(33, 32)
+},
+1: {
+"left": Vector2i(16, 30),
+"right": Vector2i(38, 30)
+},
+2: {
+"left": Vector2i(17, 30),
+"right": Vector2i(35, 32)
+},
+3: {
+"left": Vector2i(16, 32),
+"right": Vector2i(32, 32)
+},
+4: {
+"left": Vector2i(17, 31),
+"right": Vector2i(31, 29)
+},
+5: {
+"left": Vector2i(16, 31),
+"right": Vector2i(31, 31)
+}
+},
+"left": Vector2i(16, 31),
+"right": Vector2i(32, 32)
 },
 "DualRunRightNW": {
-"left": Vector2i(36, 8),
-"right": Vector2i(45, 8)
+"frames": {
+0: {
+"left": Vector2i(77, 33),
+"right": Vector2i(90, 32)
+},
+1: {
+"left": Vector2i(80, 30),
+"right": Vector2i(90, 30)
+},
+2: {
+"left": Vector2i(79, 30),
+"right": Vector2i(90, 32)
+},
+3: {
+"left": Vector2i(76, 32),
+"right": Vector2i(91, 32)
+},
+4: {
+"left": Vector2i(71, 31),
+"right": Vector2i(90, 29)
+},
+5: {
+"left": Vector2i(72, 31),
+"right": Vector2i(91, 31)
+}
+},
+"left": Vector2i(76, 31),
+"right": Vector2i(90, 32)
 },
 "DualRunRightS": {
-"left": Vector2i(15, 9),
-"right": Vector2i(30, 10)
+"frames": {
+0: {
+"left": Vector2i(59, 33),
+"right": Vector2i(37, 32)
+},
+1: {
+"left": Vector2i(56, 30),
+"right": Vector2i(34, 30)
+},
+2: {
+"left": Vector2i(56, 30),
+"right": Vector2i(36, 32)
+},
+3: {
+"left": Vector2i(59, 32),
+"right": Vector2i(37, 32)
+},
+4: {
+"left": Vector2i(62, 31),
+"right": Vector2i(39, 29)
+},
+5: {
+"left": Vector2i(62, 31),
+"right": Vector2i(38, 31)
+}
+},
+"left": Vector2i(59, 31),
+"right": Vector2i(37, 32)
 },
 "DualRunRightSE": {
-"left": Vector2i(11, 8),
-"right": Vector2i(2, 8)
+"frames": {
+0: {
+"left": Vector2i(26, 33),
+"right": Vector2i(13, 32)
+},
+1: {
+"left": Vector2i(23, 30),
+"right": Vector2i(13, 30)
+},
+2: {
+"left": Vector2i(24, 30),
+"right": Vector2i(13, 32)
+},
+3: {
+"left": Vector2i(27, 32),
+"right": Vector2i(12, 32)
+},
+4: {
+"left": Vector2i(32, 31),
+"right": Vector2i(13, 29)
+},
+5: {
+"left": Vector2i(31, 31),
+"right": Vector2i(12, 31)
+}
+},
+"left": Vector2i(26, 31),
+"right": Vector2i(13, 32)
 },
 "DualRunRightSW": {
-"left": Vector2i(44, 9),
-"right": Vector2i(33, 8)
+"frames": {
+0: {
+"left": Vector2i(88, 33),
+"right": Vector2i(70, 32)
+},
+1: {
+"left": Vector2i(87, 30),
+"right": Vector2i(65, 30)
+},
+2: {
+"left": Vector2i(86, 30),
+"right": Vector2i(68, 32)
+},
+3: {
+"left": Vector2i(87, 32),
+"right": Vector2i(71, 32)
+},
+4: {
+"left": Vector2i(86, 31),
+"right": Vector2i(72, 29)
+},
+5: {
+"left": Vector2i(87, 31),
+"right": Vector2i(72, 31)
+}
+},
+"left": Vector2i(87, 31),
+"right": Vector2i(70, 32)
 },
 "DualRunRightW": {
-"left": Vector2i(47, 8),
-"right": Vector2i(44, 8)
+"frames": {
+0: {
+"left": Vector2i(95, 33),
+"right": Vector2i(92, 32)
+},
+1: {
+"left": Vector2i(97, 30),
+"right": Vector2i(88, 30)
+},
+2: {
+"left": Vector2i(96, 30),
+"right": Vector2i(90, 32)
+},
+3: {
+"left": Vector2i(94, 32),
+"right": Vector2i(93, 32)
+},
+4: {
+"left": Vector2i(89, 31),
+"right": Vector2i(93, 29)
+},
+5: {
+"left": Vector2i(91, 31),
+"right": Vector2i(94, 31)
+}
+},
+"left": Vector2i(94, 31),
+"right": Vector2i(92, 32)
 },
 "DualRunS": {
-"left": Vector2i(32, 10),
-"right": Vector2i(21, 10)
+"frames": {
+0: {
+"left": Vector2i(69, 34),
+"right": Vector2i(49, 38)
+},
+1: {
+"left": Vector2i(54, 26),
+"right": Vector2i(47, 36)
+},
+2: {
+"left": Vector2i(61, 32),
+"right": Vector2i(48, 36)
+},
+3: {
+"left": Vector2i(64, 26),
+"right": Vector2i(51, 36)
+},
+4: {
+"left": Vector2i(62, 23),
+"right": Vector2i(50, 36)
+},
+5: {
+"left": Vector2i(72, 22),
+"right": Vector2i(49, 36)
+}
+},
+"left": Vector2i(63, 26),
+"right": Vector2i(49, 36)
 },
 "DualRunSE": {
-"left": Vector2i(14, 10),
-"right": Vector2i(5, 10)
+"frames": {
+0: {
+"left": Vector2i(38, 29),
+"right": Vector2i(19, 35)
+},
+1: {
+"left": Vector2i(27, 24),
+"right": Vector2i(19, 34)
+},
+2: {
+"left": Vector2i(38, 29),
+"right": Vector2i(20, 34)
+},
+3: {
+"left": Vector2i(46, 23),
+"right": Vector2i(17, 35)
+},
+4: {
+"left": Vector2i(39, 20),
+"right": Vector2i(20, 34)
+},
+5: {
+"left": Vector2i(41, 18),
+"right": Vector2i(19, 34)
+}
+},
+"left": Vector2i(38, 24),
+"right": Vector2i(19, 34)
 },
 "DualRunSW": {
-"left": Vector2i(44, 10),
-"right": Vector2i(39, 10)
+"frames": {
+0: {
+"left": Vector2i(88, 27),
+"right": Vector2i(81, 34)
+},
+1: {
+"left": Vector2i(92, 26),
+"right": Vector2i(79, 35)
+},
+2: {
+"left": Vector2i(83, 24),
+"right": Vector2i(80, 35)
+},
+3: {
+"left": Vector2i(88, 21),
+"right": Vector2i(83, 35)
+},
+4: {
+"left": Vector2i(78, 14),
+"right": Vector2i(82, 34)
+},
+5: {
+"left": Vector2i(85, 16),
+"right": Vector2i(82, 34)
+}
+},
+"left": Vector2i(86, 22),
+"right": Vector2i(82, 34)
 },
 "DualRunW": {
-"left": Vector2i(44, 10),
-"right": Vector2i(47, 10)
+"frames": {
+0: {
+"left": Vector2i(88, 27),
+"right": Vector2i(94, 33)
+},
+1: {
+"left": Vector2i(91, 30),
+"right": Vector2i(93, 34)
+},
+2: {
+"left": Vector2i(90, 32),
+"right": Vector2i(93, 33)
+},
+3: {
+"left": Vector2i(78, 26),
+"right": Vector2i(95, 34)
+},
+4: {
+"left": Vector2i(75, 17),
+"right": Vector2i(96, 34)
+},
+5: {
+"left": Vector2i(73, 12),
+"right": Vector2i(95, 34)
+}
+},
+"left": Vector2i(83, 26),
+"right": Vector2i(94, 34)
 },
 "IdleDualE": {
-"left": Vector2i(5, 7),
-"right": Vector2i(0, 8)
+"frames": {
+0: {
+"left": Vector2i(11, 27),
+"right": Vector2i(6, 29)
+},
+1: {
+"left": Vector2i(11, 27),
+"right": Vector2i(6, 29)
+},
+2: {
+"left": Vector2i(11, 27),
+"right": Vector2i(5, 29)
+},
+3: {
+"left": Vector2i(11, 26),
+"right": Vector2i(5, 27)
+},
+4: {
+"left": Vector2i(10, 26),
+"right": Vector2i(6, 27)
+},
+5: {
+"left": Vector2i(10, 26),
+"right": Vector2i(6, 26)
+},
+6: {
+"left": Vector2i(10, 26),
+"right": Vector2i(6, 26)
+},
+7: {
+"left": Vector2i(11, 26),
+"right": Vector2i(7, 26)
+},
+8: {
+"left": Vector2i(10, 27),
+"right": Vector2i(6, 27)
+},
+9: {
+"left": Vector2i(11, 27),
+"right": Vector2i(6, 28)
+},
+10: {
+"left": Vector2i(11, 27),
+"right": Vector2i(6, 28)
+},
+11: {
+"left": Vector2i(11, 27),
+"right": Vector2i(6, 29)
+}
+},
+"left": Vector2i(11, 27),
+"right": Vector2i(6, 28)
 },
 "IdleDualN": {
-"left": Vector2i(16, 7),
-"right": Vector2i(28, 7)
+"frames": {
+0: {
+"left": Vector2i(38, 27),
+"right": Vector2i(54, 29)
+},
+1: {
+"left": Vector2i(38, 27),
+"right": Vector2i(54, 29)
+},
+2: {
+"left": Vector2i(38, 27),
+"right": Vector2i(55, 29)
+},
+3: {
+"left": Vector2i(37, 26),
+"right": Vector2i(55, 27)
+},
+4: {
+"left": Vector2i(37, 26),
+"right": Vector2i(55, 27)
+},
+5: {
+"left": Vector2i(37, 26),
+"right": Vector2i(54, 26)
+},
+6: {
+"left": Vector2i(37, 26),
+"right": Vector2i(54, 26)
+},
+7: {
+"left": Vector2i(37, 26),
+"right": Vector2i(54, 26)
+},
+8: {
+"left": Vector2i(37, 27),
+"right": Vector2i(54, 27)
+},
+9: {
+"left": Vector2i(37, 27),
+"right": Vector2i(54, 28)
+},
+10: {
+"left": Vector2i(38, 27),
+"right": Vector2i(54, 28)
+},
+11: {
+"left": Vector2i(38, 27),
+"right": Vector2i(54, 29)
+}
+},
+"left": Vector2i(37, 27),
+"right": Vector2i(54, 28)
 },
 "IdleDualNE": {
-"left": Vector2i(5, 7),
-"right": Vector2i(11, 7)
+"frames": {
+0: {
+"left": Vector2i(15, 27),
+"right": Vector2i(23, 29)
+},
+1: {
+"left": Vector2i(15, 27),
+"right": Vector2i(23, 29)
+},
+2: {
+"left": Vector2i(14, 27),
+"right": Vector2i(23, 29)
+},
+3: {
+"left": Vector2i(14, 26),
+"right": Vector2i(23, 27)
+},
+4: {
+"left": Vector2i(14, 26),
+"right": Vector2i(23, 27)
+},
+5: {
+"left": Vector2i(14, 26),
+"right": Vector2i(23, 26)
+},
+6: {
+"left": Vector2i(14, 26),
+"right": Vector2i(23, 26)
+},
+7: {
+"left": Vector2i(14, 26),
+"right": Vector2i(23, 26)
+},
+8: {
+"left": Vector2i(14, 27),
+"right": Vector2i(23, 27)
+},
+9: {
+"left": Vector2i(14, 27),
+"right": Vector2i(23, 28)
+},
+10: {
+"left": Vector2i(15, 27),
+"right": Vector2i(23, 28)
+},
+11: {
+"left": Vector2i(15, 27),
+"right": Vector2i(23, 29)
+}
+},
+"left": Vector2i(14, 27),
+"right": Vector2i(23, 28)
 },
 "IdleDualNW": {
-"left": Vector2i(32, 6),
-"right": Vector2i(42, 7)
+"frames": {
+0: {
+"left": Vector2i(67, 27),
+"right": Vector2i(81, 29)
+},
+1: {
+"left": Vector2i(66, 27),
+"right": Vector2i(82, 29)
+},
+2: {
+"left": Vector2i(66, 27),
+"right": Vector2i(83, 29)
+},
+3: {
+"left": Vector2i(66, 26),
+"right": Vector2i(83, 27)
+},
+4: {
+"left": Vector2i(66, 26),
+"right": Vector2i(82, 27)
+},
+5: {
+"left": Vector2i(66, 26),
+"right": Vector2i(81, 26)
+},
+6: {
+"left": Vector2i(66, 26),
+"right": Vector2i(81, 26)
+},
+7: {
+"left": Vector2i(66, 26),
+"right": Vector2i(81, 26)
+},
+8: {
+"left": Vector2i(66, 27),
+"right": Vector2i(81, 27)
+},
+9: {
+"left": Vector2i(66, 27),
+"right": Vector2i(81, 28)
+},
+10: {
+"left": Vector2i(66, 27),
+"right": Vector2i(81, 28)
+},
+11: {
+"left": Vector2i(67, 27),
+"right": Vector2i(81, 29)
+}
+},
+"left": Vector2i(66, 27),
+"right": Vector2i(81, 28)
 },
 "IdleDualS": {
-"left": Vector2i(31, 7),
-"right": Vector2i(19, 8)
+"frames": {
+0: {
+"left": Vector2i(57, 27),
+"right": Vector2i(41, 29)
+},
+1: {
+"left": Vector2i(57, 27),
+"right": Vector2i(41, 29)
+},
+2: {
+"left": Vector2i(57, 27),
+"right": Vector2i(40, 29)
+},
+3: {
+"left": Vector2i(58, 26),
+"right": Vector2i(40, 27)
+},
+4: {
+"left": Vector2i(58, 26),
+"right": Vector2i(40, 27)
+},
+5: {
+"left": Vector2i(58, 26),
+"right": Vector2i(41, 26)
+},
+6: {
+"left": Vector2i(58, 26),
+"right": Vector2i(41, 26)
+},
+7: {
+"left": Vector2i(58, 26),
+"right": Vector2i(41, 26)
+},
+8: {
+"left": Vector2i(58, 27),
+"right": Vector2i(41, 27)
+},
+9: {
+"left": Vector2i(58, 27),
+"right": Vector2i(41, 28)
+},
+10: {
+"left": Vector2i(57, 27),
+"right": Vector2i(41, 28)
+},
+11: {
+"left": Vector2i(57, 27),
+"right": Vector2i(41, 29)
+}
+},
+"left": Vector2i(58, 27),
+"right": Vector2i(41, 28)
 },
 "IdleDualSE": {
-"left": Vector2i(15, 7),
-"right": Vector2i(5, 8)
+"frames": {
+0: {
+"left": Vector2i(28, 27),
+"right": Vector2i(14, 29)
+},
+1: {
+"left": Vector2i(29, 27),
+"right": Vector2i(13, 29)
+},
+2: {
+"left": Vector2i(29, 27),
+"right": Vector2i(12, 29)
+},
+3: {
+"left": Vector2i(29, 26),
+"right": Vector2i(12, 27)
+},
+4: {
+"left": Vector2i(29, 26),
+"right": Vector2i(13, 27)
+},
+5: {
+"left": Vector2i(29, 26),
+"right": Vector2i(14, 26)
+},
+6: {
+"left": Vector2i(29, 26),
+"right": Vector2i(14, 26)
+},
+7: {
+"left": Vector2i(29, 26),
+"right": Vector2i(14, 26)
+},
+8: {
+"left": Vector2i(29, 27),
+"right": Vector2i(14, 27)
+},
+9: {
+"left": Vector2i(29, 27),
+"right": Vector2i(14, 28)
+},
+10: {
+"left": Vector2i(29, 27),
+"right": Vector2i(14, 28)
+},
+11: {
+"left": Vector2i(28, 27),
+"right": Vector2i(14, 29)
+}
+},
+"left": Vector2i(29, 27),
+"right": Vector2i(14, 28)
 },
 "IdleDualSW": {
-"left": Vector2i(42, 7),
-"right": Vector2i(37, 8)
+"frames": {
+0: {
+"left": Vector2i(80, 27),
+"right": Vector2i(72, 29)
+},
+1: {
+"left": Vector2i(80, 27),
+"right": Vector2i(72, 29)
+},
+2: {
+"left": Vector2i(81, 27),
+"right": Vector2i(72, 29)
+},
+3: {
+"left": Vector2i(81, 26),
+"right": Vector2i(72, 27)
+},
+4: {
+"left": Vector2i(81, 26),
+"right": Vector2i(72, 27)
+},
+5: {
+"left": Vector2i(81, 26),
+"right": Vector2i(72, 26)
+},
+6: {
+"left": Vector2i(81, 26),
+"right": Vector2i(72, 26)
+},
+7: {
+"left": Vector2i(81, 26),
+"right": Vector2i(72, 26)
+},
+8: {
+"left": Vector2i(81, 27),
+"right": Vector2i(72, 27)
+},
+9: {
+"left": Vector2i(81, 27),
+"right": Vector2i(72, 28)
+},
+10: {
+"left": Vector2i(80, 27),
+"right": Vector2i(72, 28)
+},
+11: {
+"left": Vector2i(80, 27),
+"right": Vector2i(72, 29)
+}
+},
+"left": Vector2i(81, 27),
+"right": Vector2i(72, 28)
 },
 "IdleDualW": {
-"left": Vector2i(42, 7),
-"right": Vector2i(46, 8)
+"frames": {
+0: {
+"left": Vector2i(84, 27),
+"right": Vector2i(89, 29)
+},
+1: {
+"left": Vector2i(84, 27),
+"right": Vector2i(89, 29)
+},
+2: {
+"left": Vector2i(84, 27),
+"right": Vector2i(90, 29)
+},
+3: {
+"left": Vector2i(84, 26),
+"right": Vector2i(90, 27)
+},
+4: {
+"left": Vector2i(85, 26),
+"right": Vector2i(89, 27)
+},
+5: {
+"left": Vector2i(85, 26),
+"right": Vector2i(89, 26)
+},
+6: {
+"left": Vector2i(85, 26),
+"right": Vector2i(89, 26)
+},
+7: {
+"left": Vector2i(84, 26),
+"right": Vector2i(88, 26)
+},
+8: {
+"left": Vector2i(85, 27),
+"right": Vector2i(89, 27)
+},
+9: {
+"left": Vector2i(84, 27),
+"right": Vector2i(89, 28)
+},
+10: {
+"left": Vector2i(84, 27),
+"right": Vector2i(89, 28)
+},
+11: {
+"left": Vector2i(84, 27),
+"right": Vector2i(89, 29)
+}
+},
+"left": Vector2i(84, 27),
+"right": Vector2i(89, 28)
 },
 "IdleE": {
-"right": Vector2i(2, 9)
+"frames": {
+0: {
+"right": Vector2i(6, 29)
+},
+1: {
+"right": Vector2i(6, 29)
+},
+2: {
+"right": Vector2i(5, 29)
+},
+3: {
+"right": Vector2i(5, 27)
+},
+4: {
+"right": Vector2i(6, 27)
+},
+5: {
+"right": Vector2i(6, 26)
+},
+6: {
+"right": Vector2i(6, 26)
+},
+7: {
+"right": Vector2i(7, 26)
+},
+8: {
+"right": Vector2i(6, 27)
+},
+9: {
+"right": Vector2i(6, 28)
+},
+10: {
+"right": Vector2i(6, 28)
+},
+11: {
+"right": Vector2i(6, 29)
+}
+},
+"right": Vector2i(6, 28)
 },
 "IdleN": {
-"right": Vector2i(30, 9)
+"frames": {
+0: {
+"right": Vector2i(54, 29)
+},
+1: {
+"right": Vector2i(54, 29)
+},
+2: {
+"right": Vector2i(55, 29)
+},
+3: {
+"right": Vector2i(55, 27)
+},
+4: {
+"right": Vector2i(55, 27)
+},
+5: {
+"right": Vector2i(54, 26)
+},
+6: {
+"right": Vector2i(54, 26)
+},
+7: {
+"right": Vector2i(54, 26)
+},
+8: {
+"right": Vector2i(54, 27)
+},
+9: {
+"right": Vector2i(54, 28)
+},
+10: {
+"right": Vector2i(54, 28)
+},
+11: {
+"right": Vector2i(54, 29)
+}
+},
+"right": Vector2i(54, 28)
 },
 "IdleNE": {
-"right": Vector2i(12, 9)
+"frames": {
+0: {
+"right": Vector2i(23, 29)
+},
+1: {
+"right": Vector2i(23, 29)
+},
+2: {
+"right": Vector2i(23, 29)
+},
+3: {
+"right": Vector2i(23, 27)
+},
+4: {
+"right": Vector2i(23, 27)
+},
+5: {
+"right": Vector2i(23, 26)
+},
+6: {
+"right": Vector2i(23, 26)
+},
+7: {
+"right": Vector2i(23, 26)
+},
+8: {
+"right": Vector2i(23, 27)
+},
+9: {
+"right": Vector2i(23, 28)
+},
+10: {
+"right": Vector2i(23, 28)
+},
+11: {
+"right": Vector2i(23, 29)
+}
+},
+"right": Vector2i(23, 28)
 },
 "IdleNW": {
-"right": Vector2i(43, 9)
+"frames": {
+0: {
+"right": Vector2i(81, 29)
+},
+1: {
+"right": Vector2i(82, 29)
+},
+2: {
+"right": Vector2i(83, 29)
+},
+3: {
+"right": Vector2i(83, 27)
+},
+4: {
+"right": Vector2i(82, 27)
+},
+5: {
+"right": Vector2i(81, 26)
+},
+6: {
+"right": Vector2i(81, 26)
+},
+7: {
+"right": Vector2i(81, 26)
+},
+8: {
+"right": Vector2i(81, 27)
+},
+9: {
+"right": Vector2i(81, 28)
+},
+10: {
+"right": Vector2i(81, 28)
+},
+11: {
+"right": Vector2i(81, 29)
+}
+},
+"right": Vector2i(81, 28)
+},
+"IdleReloadE": {
+"frames": {
+0: {
+"right": Vector2i(21, 44)
+},
+1: {
+"right": Vector2i(21, 44)
+},
+2: {
+"right": Vector2i(21, 44)
+},
+3: {
+"right": Vector2i(20, 43)
+},
+4: {
+"right": Vector2i(20, 43)
+},
+5: {
+"right": Vector2i(20, 42)
+},
+6: {
+"right": Vector2i(21, 43)
+},
+7: {
+"right": Vector2i(21, 43)
+},
+8: {
+"right": Vector2i(21, 43)
+},
+9: {
+"right": Vector2i(21, 44)
+},
+10: {
+"right": Vector2i(21, 44)
+},
+11: {
+"right": Vector2i(21, 44)
+}
+},
+"right": Vector2i(21, 44)
+},
+"IdleReloadN": {
+"frames": {
+0: {
+"right": Vector2i(24, 44)
+},
+1: {
+"right": Vector2i(24, 44)
+},
+2: {
+"right": Vector2i(23, 44)
+},
+3: {
+"right": Vector2i(23, 43)
+},
+4: {
+"right": Vector2i(23, 43)
+},
+5: {
+"right": Vector2i(24, 42)
+},
+6: {
+"right": Vector2i(24, 43)
+},
+7: {
+"right": Vector2i(24, 43)
+},
+8: {
+"right": Vector2i(24, 43)
+},
+9: {
+"right": Vector2i(24, 44)
+},
+10: {
+"right": Vector2i(24, 44)
+},
+11: {
+"right": Vector2i(24, 44)
+}
+},
+"right": Vector2i(24, 44)
+},
+"IdleReloadNE": {
+"frames": {
+0: {
+"right": Vector2i(16, 44)
+},
+1: {
+"right": Vector2i(15, 44)
+},
+2: {
+"right": Vector2i(15, 44)
+},
+3: {
+"right": Vector2i(14, 43)
+},
+4: {
+"right": Vector2i(14, 43)
+},
+5: {
+"right": Vector2i(15, 42)
+},
+6: {
+"right": Vector2i(15, 43)
+},
+7: {
+"right": Vector2i(15, 43)
+},
+8: {
+"right": Vector2i(16, 43)
+},
+9: {
+"right": Vector2i(16, 44)
+},
+10: {
+"right": Vector2i(15, 44)
+},
+11: {
+"right": Vector2i(15, 44)
+}
+},
+"right": Vector2i(15, 44)
+},
+"IdleReloadNW": {
+"frames": {
+0: {
+"right": Vector2i(41, 44)
+},
+1: {
+"right": Vector2i(41, 44)
+},
+2: {
+"right": Vector2i(42, 44)
+},
+3: {
+"right": Vector2i(42, 43)
+},
+4: {
+"right": Vector2i(42, 43)
+},
+5: {
+"right": Vector2i(42, 42)
+},
+6: {
+"right": Vector2i(42, 43)
+},
+7: {
+"right": Vector2i(42, 43)
+},
+8: {
+"right": Vector2i(42, 43)
+},
+9: {
+"right": Vector2i(41, 44)
+},
+10: {
+"right": Vector2i(41, 44)
+},
+11: {
+"right": Vector2i(41, 44)
+}
+},
+"right": Vector2i(42, 44)
+},
+"IdleReloadS": {
+"frames": {
+0: {
+"right": Vector2i(55, 44)
+},
+1: {
+"right": Vector2i(55, 44)
+},
+2: {
+"right": Vector2i(56, 44)
+},
+3: {
+"right": Vector2i(56, 43)
+},
+4: {
+"right": Vector2i(56, 43)
+},
+5: {
+"right": Vector2i(55, 42)
+},
+6: {
+"right": Vector2i(55, 43)
+},
+7: {
+"right": Vector2i(55, 43)
+},
+8: {
+"right": Vector2i(55, 43)
+},
+9: {
+"right": Vector2i(55, 44)
+},
+10: {
+"right": Vector2i(55, 44)
+},
+11: {
+"right": Vector2i(55, 44)
+}
+},
+"right": Vector2i(55, 44)
+},
+"IdleReloadSE": {
+"frames": {
+0: {
+"right": Vector2i(38, 44)
+},
+1: {
+"right": Vector2i(38, 44)
+},
+2: {
+"right": Vector2i(37, 44)
+},
+3: {
+"right": Vector2i(37, 43)
+},
+4: {
+"right": Vector2i(37, 43)
+},
+5: {
+"right": Vector2i(37, 42)
+},
+6: {
+"right": Vector2i(37, 43)
+},
+7: {
+"right": Vector2i(37, 43)
+},
+8: {
+"right": Vector2i(37, 43)
+},
+9: {
+"right": Vector2i(38, 44)
+},
+10: {
+"right": Vector2i(38, 44)
+},
+11: {
+"right": Vector2i(38, 44)
+}
+},
+"right": Vector2i(37, 44)
+},
+"IdleReloadSW": {
+"frames": {
+0: {
+"right": Vector2i(63, 44)
+},
+1: {
+"right": Vector2i(64, 44)
+},
+2: {
+"right": Vector2i(64, 44)
+},
+3: {
+"right": Vector2i(65, 43)
+},
+4: {
+"right": Vector2i(65, 43)
+},
+5: {
+"right": Vector2i(64, 42)
+},
+6: {
+"right": Vector2i(64, 43)
+},
+7: {
+"right": Vector2i(64, 43)
+},
+8: {
+"right": Vector2i(63, 43)
+},
+9: {
+"right": Vector2i(63, 44)
+},
+10: {
+"right": Vector2i(64, 44)
+},
+11: {
+"right": Vector2i(64, 44)
+}
+},
+"right": Vector2i(64, 44)
+},
+"IdleReloadW": {
+"frames": {
+0: {
+"right": Vector2i(58, 44)
+},
+1: {
+"right": Vector2i(58, 44)
+},
+2: {
+"right": Vector2i(58, 44)
+},
+3: {
+"right": Vector2i(59, 43)
+},
+4: {
+"right": Vector2i(59, 43)
+},
+5: {
+"right": Vector2i(59, 42)
+},
+6: {
+"right": Vector2i(58, 43)
+},
+7: {
+"right": Vector2i(58, 43)
+},
+8: {
+"right": Vector2i(58, 43)
+},
+9: {
+"right": Vector2i(58, 44)
+},
+10: {
+"right": Vector2i(58, 44)
+},
+11: {
+"right": Vector2i(58, 44)
+}
+},
+"right": Vector2i(58, 44)
 },
 "IdleS": {
-"right": Vector2i(18, 9)
+"frames": {
+0: {
+"right": Vector2i(41, 29)
+},
+1: {
+"right": Vector2i(41, 29)
+},
+2: {
+"right": Vector2i(40, 29)
+},
+3: {
+"right": Vector2i(40, 27)
+},
+4: {
+"right": Vector2i(40, 27)
+},
+5: {
+"right": Vector2i(41, 26)
+},
+6: {
+"right": Vector2i(41, 26)
+},
+7: {
+"right": Vector2i(41, 26)
+},
+8: {
+"right": Vector2i(41, 27)
+},
+9: {
+"right": Vector2i(41, 28)
+},
+10: {
+"right": Vector2i(41, 28)
+},
+11: {
+"right": Vector2i(41, 29)
+}
+},
+"right": Vector2i(41, 28)
 },
 "IdleSE": {
-"right": Vector2i(4, 8)
+"frames": {
+0: {
+"right": Vector2i(14, 29)
+},
+1: {
+"right": Vector2i(13, 29)
+},
+2: {
+"right": Vector2i(12, 29)
+},
+3: {
+"right": Vector2i(12, 27)
+},
+4: {
+"right": Vector2i(13, 27)
+},
+5: {
+"right": Vector2i(14, 26)
+},
+6: {
+"right": Vector2i(14, 26)
+},
+7: {
+"right": Vector2i(14, 26)
+},
+8: {
+"right": Vector2i(14, 27)
+},
+9: {
+"right": Vector2i(14, 28)
+},
+10: {
+"right": Vector2i(14, 28)
+},
+11: {
+"right": Vector2i(14, 29)
+}
+},
+"right": Vector2i(14, 28)
 },
 "IdleSW": {
-"right": Vector2i(34, 9)
+"frames": {
+0: {
+"right": Vector2i(72, 29)
+},
+1: {
+"right": Vector2i(72, 29)
+},
+2: {
+"right": Vector2i(72, 29)
+},
+3: {
+"right": Vector2i(72, 27)
+},
+4: {
+"right": Vector2i(72, 27)
+},
+5: {
+"right": Vector2i(72, 26)
+},
+6: {
+"right": Vector2i(72, 26)
+},
+7: {
+"right": Vector2i(72, 26)
+},
+8: {
+"right": Vector2i(72, 27)
+},
+9: {
+"right": Vector2i(72, 28)
+},
+10: {
+"right": Vector2i(72, 28)
+},
+11: {
+"right": Vector2i(72, 29)
+}
+},
+"right": Vector2i(72, 28)
 },
 "IdleW": {
-"right": Vector2i(45, 9)
+"frames": {
+0: {
+"right": Vector2i(89, 29)
+},
+1: {
+"right": Vector2i(89, 29)
+},
+2: {
+"right": Vector2i(90, 29)
+},
+3: {
+"right": Vector2i(90, 27)
+},
+4: {
+"right": Vector2i(89, 27)
+},
+5: {
+"right": Vector2i(89, 26)
+},
+6: {
+"right": Vector2i(89, 26)
+},
+7: {
+"right": Vector2i(88, 26)
+},
+8: {
+"right": Vector2i(89, 27)
+},
+9: {
+"right": Vector2i(89, 28)
+},
+10: {
+"right": Vector2i(89, 28)
+},
+11: {
+"right": Vector2i(89, 29)
+}
+},
+"right": Vector2i(89, 28)
 },
 "RunE_AimE": {
-"right": Vector2i(3, 10)
+"frames": {
+0: {
+"right": Vector2i(9, 31)
+},
+1: {
+"right": Vector2i(10, 31)
+},
+2: {
+"right": Vector2i(10, 32)
+},
+3: {
+"right": Vector2i(10, 33)
+},
+4: {
+"right": Vector2i(7, 31)
+},
+5: {
+"right": Vector2i(10, 31)
+}
+},
+"right": Vector2i(10, 31)
 },
 "RunE_AimN": {
-"right": Vector2i(24, 7)
+"frames": {
+0: {
+"right": Vector2i(48, 27)
+},
+1: {
+"right": Vector2i(50, 27)
+},
+2: {
+"right": Vector2i(51, 27)
+},
+3: {
+"right": Vector2i(53, 29)
+},
+4: {
+"right": Vector2i(52, 27)
+},
+5: {
+"right": Vector2i(50, 25)
+}
+},
+"right": Vector2i(50, 27)
 },
 "RunE_AimS": {
-"right": Vector2i(15, 9)
+"frames": {
+0: {
+"right": Vector2i(37, 32)
 },
-"RunNE_AimN": {
-"right": Vector2i(13, 13)
+1: {
+"right": Vector2i(34, 30)
+},
+2: {
+"right": Vector2i(36, 32)
+},
+3: {
+"right": Vector2i(37, 32)
+},
+4: {
+"right": Vector2i(39, 29)
+},
+5: {
+"right": Vector2i(38, 31)
+}
+},
+"right": Vector2i(37, 32)
 },
 "RunNE_AimNE": {
-"right": Vector2i(13, 12)
+"frames": {
+0: {
+"right": Vector2i(24, 30)
+},
+1: {
+"right": Vector2i(25, 31)
+},
+2: {
+"right": Vector2i(24, 31)
+},
+3: {
+"right": Vector2i(21, 31)
+},
+4: {
+"right": Vector2i(21, 31)
+},
+5: {
+"right": Vector2i(22, 31)
+}
+},
+"right": Vector2i(23, 31)
 },
 "RunNE_AimNW": {
-"right": Vector2i(33, 14)
+"frames": {
+0: {
+"right": Vector2i(77, 27)
+},
+1: {
+"right": Vector2i(76, 27)
+},
+2: {
+"right": Vector2i(76, 27)
+},
+3: {
+"right": Vector2i(80, 29)
+},
+4: {
+"right": Vector2i(81, 27)
+},
+5: {
+"right": Vector2i(78, 25)
+}
+},
+"right": Vector2i(78, 27)
 },
 "RunNE_AimSE": {
-"right": Vector2i(3, 9)
+"frames": {
+0: {
+"right": Vector2i(13, 32)
 },
-"RunNW_AimN": {
-"right": Vector2i(36, 13)
+1: {
+"right": Vector2i(13, 30)
+},
+2: {
+"right": Vector2i(13, 32)
+},
+3: {
+"right": Vector2i(12, 32)
+},
+4: {
+"right": Vector2i(13, 29)
+},
+5: {
+"right": Vector2i(12, 31)
+}
+},
+"right": Vector2i(13, 32)
 },
 "RunNW_AimNE": {
-"right": Vector2i(15, 9)
+"frames": {
+0: {
+"right": Vector2i(33, 32)
+},
+1: {
+"right": Vector2i(38, 30)
+},
+2: {
+"right": Vector2i(35, 32)
+},
+3: {
+"right": Vector2i(32, 32)
+},
+4: {
+"right": Vector2i(31, 29)
+},
+5: {
+"right": Vector2i(31, 31)
+}
+},
+"right": Vector2i(32, 32)
 },
 "RunNW_AimNW": {
-"right": Vector2i(36, 13)
+"frames": {
+0: {
+"right": Vector2i(85, 35)
+},
+1: {
+"right": Vector2i(83, 35)
+},
+2: {
+"right": Vector2i(84, 34)
+},
+3: {
+"right": Vector2i(86, 32)
+},
+4: {
+"right": Vector2i(87, 29)
+},
+5: {
+"right": Vector2i(86, 33)
+}
+},
+"right": Vector2i(86, 34)
 },
 "RunNW_AimSW": {
-"right": Vector2i(38, 11)
+"frames": {
+0: {
+"right": Vector2i(76, 27)
+},
+1: {
+"right": Vector2i(74, 27)
+},
+2: {
+"right": Vector2i(72, 27)
+},
+3: {
+"right": Vector2i(72, 29)
+},
+4: {
+"right": Vector2i(75, 27)
+},
+5: {
+"right": Vector2i(75, 25)
+}
+},
+"right": Vector2i(74, 27)
 },
 "RunN_AimE": {
-"right": Vector2i(3, 9)
+"frames": {
+0: {
+"right": Vector2i(11, 32)
+},
+1: {
+"right": Vector2i(15, 30)
+},
+2: {
+"right": Vector2i(13, 32)
+},
+3: {
+"right": Vector2i(10, 32)
+},
+4: {
+"right": Vector2i(10, 29)
+},
+5: {
+"right": Vector2i(9, 31)
+}
+},
+"right": Vector2i(10, 32)
 },
 "RunN_AimN": {
-"right": Vector2i(27, 10)
+"frames": {
+0: {
+"right": Vector2i(56, 35)
+},
+1: {
+"right": Vector2i(57, 33)
+},
+2: {
+"right": Vector2i(60, 34)
+},
+3: {
+"right": Vector2i(61, 36)
+},
+4: {
+"right": Vector2i(59, 34)
+},
+5: {
+"right": Vector2i(58, 34)
+}
+},
+"right": Vector2i(58, 34)
 },
 "RunN_AimW": {
-"right": Vector2i(41, 13)
+"frames": {
+0: {
+"right": Vector2i(89, 27)
 },
-"RunSE_AimN": {
-"right": Vector2i(6, 11)
+1: {
+"right": Vector2i(86, 27)
+},
+2: {
+"right": Vector2i(85, 27)
+},
+3: {
+"right": Vector2i(88, 29)
+},
+4: {
+"right": Vector2i(90, 27)
+},
+5: {
+"right": Vector2i(89, 25)
+}
+},
+"right": Vector2i(88, 27)
+},
+"RunReloadE": {
+"frames": {
+0: {
+"right": Vector2i(10, 47)
+},
+1: {
+"right": Vector2i(9, 43)
+},
+2: {
+"right": Vector2i(11, 45)
+},
+3: {
+"right": Vector2i(11, 45)
+},
+4: {
+"right": Vector2i(9, 45)
+},
+5: {
+"right": Vector2i(9, 45)
+}
+},
+"right": Vector2i(10, 45)
+},
+"RunReloadN": {
+"frames": {
+0: {
+"right": Vector2i(33, 47)
+},
+1: {
+"right": Vector2i(36, 43)
+},
+2: {
+"right": Vector2i(35, 45)
+},
+3: {
+"right": Vector2i(32, 45)
+},
+4: {
+"right": Vector2i(32, 45)
+},
+5: {
+"right": Vector2i(33, 45)
+}
+},
+"right": Vector2i(33, 45)
+},
+"RunReloadNE": {
+"frames": {
+0: {
+"right": Vector2i(15, 47)
+},
+1: {
+"right": Vector2i(15, 43)
+},
+2: {
+"right": Vector2i(16, 45)
+},
+3: {
+"right": Vector2i(14, 45)
+},
+4: {
+"right": Vector2i(13, 45)
+},
+5: {
+"right": Vector2i(13, 45)
+}
+},
+"right": Vector2i(14, 45)
+},
+"RunReloadNW": {
+"frames": {
+0: {
+"right": Vector2i(56, 47)
+},
+1: {
+"right": Vector2i(58, 43)
+},
+2: {
+"right": Vector2i(57, 45)
+},
+3: {
+"right": Vector2i(54, 45)
+},
+4: {
+"right": Vector2i(56, 45)
+},
+5: {
+"right": Vector2i(57, 45)
+}
+},
+"right": Vector2i(56, 45)
+},
+"RunReloadS": {
+"frames": {
+0: {
+"right": Vector2i(46, 47)
+},
+1: {
+"right": Vector2i(43, 43)
+},
+2: {
+"right": Vector2i(44, 45)
+},
+3: {
+"right": Vector2i(47, 45)
+},
+4: {
+"right": Vector2i(47, 45)
+},
+5: {
+"right": Vector2i(46, 45)
+}
+},
+"right": Vector2i(46, 45)
+},
+"RunReloadSE": {
+"frames": {
+0: {
+"right": Vector2i(23, 47)
+},
+1: {
+"right": Vector2i(21, 43)
+},
+2: {
+"right": Vector2i(22, 45)
+},
+3: {
+"right": Vector2i(25, 45)
+},
+4: {
+"right": Vector2i(23, 45)
+},
+5: {
+"right": Vector2i(22, 45)
+}
+},
+"right": Vector2i(22, 45)
+},
+"RunReloadSW": {
+"frames": {
+0: {
+"right": Vector2i(64, 47)
+},
+1: {
+"right": Vector2i(64, 43)
+},
+2: {
+"right": Vector2i(63, 45)
+},
+3: {
+"right": Vector2i(65, 45)
+},
+4: {
+"right": Vector2i(66, 45)
+},
+5: {
+"right": Vector2i(66, 45)
+}
+},
+"right": Vector2i(64, 45)
+},
+"RunReloadW": {
+"frames": {
+0: {
+"right": Vector2i(69, 47)
+},
+1: {
+"right": Vector2i(70, 43)
+},
+2: {
+"right": Vector2i(68, 45)
+},
+3: {
+"right": Vector2i(68, 45)
+},
+4: {
+"right": Vector2i(70, 45)
+},
+5: {
+"right": Vector2i(70, 45)
+}
+},
+"right": Vector2i(70, 45)
 },
 "RunSE_AimNE": {
-"right": Vector2i(14, 14)
+"frames": {
+0: {
+"right": Vector2i(19, 27)
+},
+1: {
+"right": Vector2i(21, 27)
+},
+2: {
+"right": Vector2i(23, 27)
+},
+3: {
+"right": Vector2i(23, 29)
+},
+4: {
+"right": Vector2i(20, 27)
+},
+5: {
+"right": Vector2i(20, 25)
+}
+},
+"right": Vector2i(20, 27)
 },
 "RunSE_AimSE": {
-"right": Vector2i(5, 11)
+"frames": {
+0: {
+"right": Vector2i(19, 35)
+},
+1: {
+"right": Vector2i(19, 34)
+},
+2: {
+"right": Vector2i(20, 34)
+},
+3: {
+"right": Vector2i(17, 35)
+},
+4: {
+"right": Vector2i(20, 34)
+},
+5: {
+"right": Vector2i(19, 34)
+}
+},
+"right": Vector2i(19, 34)
 },
 "RunSE_AimSW": {
-"right": Vector2i(32, 8)
+"frames": {
+0: {
+"right": Vector2i(70, 32)
 },
-"RunSW_AimN": {
-"right": Vector2i(40, 10)
+1: {
+"right": Vector2i(65, 30)
+},
+2: {
+"right": Vector2i(68, 32)
+},
+3: {
+"right": Vector2i(71, 32)
+},
+4: {
+"right": Vector2i(72, 29)
+},
+5: {
+"right": Vector2i(72, 31)
+}
+},
+"right": Vector2i(70, 32)
 },
 "RunSW_AimNW": {
-"right": Vector2i(44, 9)
+"frames": {
+0: {
+"right": Vector2i(90, 32)
+},
+1: {
+"right": Vector2i(90, 30)
+},
+2: {
+"right": Vector2i(90, 32)
+},
+3: {
+"right": Vector2i(91, 32)
+},
+4: {
+"right": Vector2i(90, 29)
+},
+5: {
+"right": Vector2i(91, 31)
+}
+},
+"right": Vector2i(90, 32)
 },
 "RunSW_AimSE": {
-"right": Vector2i(7, 11)
+"frames": {
+0: {
+"right": Vector2i(18, 27)
+},
+1: {
+"right": Vector2i(19, 27)
+},
+2: {
+"right": Vector2i(19, 27)
+},
+3: {
+"right": Vector2i(15, 29)
+},
+4: {
+"right": Vector2i(14, 27)
+},
+5: {
+"right": Vector2i(17, 25)
+}
+},
+"right": Vector2i(18, 27)
 },
 "RunSW_AimSW": {
-"right": Vector2i(40, 10)
+"frames": {
+0: {
+"right": Vector2i(81, 34)
+},
+1: {
+"right": Vector2i(79, 35)
+},
+2: {
+"right": Vector2i(80, 35)
+},
+3: {
+"right": Vector2i(83, 35)
+},
+4: {
+"right": Vector2i(82, 34)
+},
+5: {
+"right": Vector2i(82, 34)
+}
+},
+"right": Vector2i(82, 34)
 },
 "RunS_AimE": {
-"right": Vector2i(6, 13)
+"frames": {
+0: {
+"right": Vector2i(6, 27)
 },
-"RunS_AimN": {
-"right": Vector2i(21, 12)
+1: {
+"right": Vector2i(9, 27)
+},
+2: {
+"right": Vector2i(10, 27)
+},
+3: {
+"right": Vector2i(7, 29)
+},
+4: {
+"right": Vector2i(5, 27)
+},
+5: {
+"right": Vector2i(6, 25)
+}
+},
+"right": Vector2i(6, 27)
 },
 "RunS_AimS": {
-"right": Vector2i(21, 12)
+"frames": {
+0: {
+"right": Vector2i(49, 38)
+},
+1: {
+"right": Vector2i(47, 36)
+},
+2: {
+"right": Vector2i(48, 36)
+},
+3: {
+"right": Vector2i(51, 36)
+},
+4: {
+"right": Vector2i(50, 36)
+},
+5: {
+"right": Vector2i(49, 36)
+}
+},
+"right": Vector2i(49, 36)
 },
 "RunS_AimW": {
-"right": Vector2i(43, 9)
+"frames": {
+0: {
+"right": Vector2i(92, 32)
+},
+1: {
+"right": Vector2i(88, 30)
+},
+2: {
+"right": Vector2i(90, 32)
+},
+3: {
+"right": Vector2i(93, 32)
+},
+4: {
+"right": Vector2i(93, 29)
+},
+5: {
+"right": Vector2i(94, 31)
+}
+},
+"right": Vector2i(92, 32)
 },
 "RunW_AimN": {
-"right": Vector2i(32, 8)
+"frames": {
+0: {
+"right": Vector2i(66, 32)
+},
+1: {
+"right": Vector2i(69, 30)
+},
+2: {
+"right": Vector2i(67, 32)
+},
+3: {
+"right": Vector2i(66, 32)
+},
+4: {
+"right": Vector2i(64, 29)
+},
+5: {
+"right": Vector2i(65, 31)
+}
+},
+"right": Vector2i(66, 32)
 },
 "RunW_AimS": {
-"right": Vector2i(23, 9)
+"frames": {
+0: {
+"right": Vector2i(47, 27)
+},
+1: {
+"right": Vector2i(45, 27)
+},
+2: {
+"right": Vector2i(44, 27)
+},
+3: {
+"right": Vector2i(42, 29)
+},
+4: {
+"right": Vector2i(43, 27)
+},
+5: {
+"right": Vector2i(45, 25)
+}
+},
+"right": Vector2i(44, 27)
 },
 "RunW_AimW": {
-"right": Vector2i(43, 12)
+"frames": {
+0: {
+"right": Vector2i(94, 33)
+},
+1: {
+"right": Vector2i(93, 34)
+},
+2: {
+"right": Vector2i(93, 33)
+},
+3: {
+"right": Vector2i(95, 34)
+},
+4: {
+"right": Vector2i(96, 34)
+},
+5: {
+"right": Vector2i(95, 34)
+}
+},
+"right": Vector2i(94, 34)
 }
 }

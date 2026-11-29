@@ -10,5 +10,10 @@ var prototype: Resource
 var prototype_copy: Resource
 var buildings: Array[TownBuildingStyle] = []
 var cover: Array[Dictionary] = []
+var cover_walkways: PackedVector4Array = []
 var benches: PackedVector2Array = []
+var high_back_benches: Array[Dictionary] = []
+var cactus_positions: PackedVector2Array = []
+var grass_clumps: PackedVector4Array = []
+var textured_exterior_ground := false
 var dining: PackedVector2Array = []

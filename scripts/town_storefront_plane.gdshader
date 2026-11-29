@@ -112,7 +112,7 @@ vec4 gable_ceiling_paint(vec2 pixel, float screen_y, vec2 direction) {
 		for (int index = 0; index < 5; index++) {
 			// The end rafters close the junction with the two gable walls.
 			float y = index == 0 ? half_room.y + half_width : half_room.w - half_width;
-			if (index > 0 && index < 4) y = mix(half_room.y, half_room.w, gable_rafter_positions[index - 1]);
+			if (index > 0 && index < 4) y = mix(half_room.y, half_room.w, town_axis_component(gable_rafter_positions, index - 1));
 			gable_ceiling_timber_hit(flat_eye, flat_ray, vec3(half_room.x, y - half_width, -drop),
 				vec3(half_room.z, y + half_width, 0.0), side_light, depth, paint);
 		}
@@ -134,9 +134,10 @@ vec4 gable_ceiling_paint(vec2 pixel, float screen_y, vec2 direction) {
 }
 
 vec4 storefront_plane_paint(vec2 pixel, vec2 screen, vec2 direction) {
-	int axis = slope_along_x ? 0 : 1;
-	float slope = (edge_heights.y - edge_heights.x) / (bounds[axis + 2] - bounds[axis]);
-	float origin_plane_height = edge_heights.x + slope * (camera_origin[axis] - bounds[axis]);
+	vec2 slope_bounds = slope_along_x ? bounds.xz : bounds.yw;
+	float slope = (edge_heights.y - edge_heights.x) / (slope_bounds.y - slope_bounds.x);
+	float origin_axis = slope_along_x ? camera_origin.x : camera_origin.y;
+	float origin_plane_height = edge_heights.x + slope * (origin_axis - slope_bounds.x);
 	float depth = town_plane_depth(camera_origin, direction, camera_height, screen.y, bounds, edge_heights, slope_along_x);
 	if (depth <= 0.075 || depth > far_depth) discard;
 	if (gable_porch_behind_wall && town_gable_front_wall_precedes(
@@ -162,8 +163,10 @@ vec4 storefront_plane_paint(vec2 pixel, vec2 screen, vec2 direction) {
 	vec2 local = (world - bounds.xy) / (bounds.zw - bounds.xy);
 	// Measure the horizontal roof/floor pattern over a logical pixel before
 	// snapping its paint. This keeps peaks and crevices from flashing at grazing angles.
-	float denominator = screen.y + slope * direction[axis];
-	vec2 depth_steps = denominator + vec2(slope * camera_right[axis], 1.0) / focal_length;
+	float direction_axis = slope_along_x ? direction.x : direction.y;
+	float right_axis = slope_along_x ? camera_right.x : camera_right.y;
+	float denominator = screen.y + slope * direction_axis;
+	vec2 depth_steps = denominator + vec2(slope * right_axis, 1.0) / focal_length;
 	vec2 delta_x = vec2(1.0);
 	vec2 delta_y = vec2(1.0);
 	if (min(abs(depth_steps.x), abs(depth_steps.y)) > 0.0001) {
@@ -241,10 +244,11 @@ vec4 storefront_plane_paint(vec2 pixel, vec2 screen, vec2 direction) {
 			if (!room_surface) band *= room_light;
 		}
 	} else {
-		int cross_axis = 1 - axis;
-		float rib = local[cross_axis] * roof_rib_count;
+		float rib = (slope_along_x ? local.y : local.x) * roof_rib_count;
 		float phase = fract(rib);
-		float footprint = max(abs(delta_x[cross_axis]), abs(delta_y[cross_axis])) * roof_rib_count / (bounds[cross_axis + 2] - bounds[cross_axis]);
+		vec2 cross_span = slope_along_x ? vec2(delta_x.y, delta_y.y) : vec2(delta_x.x, delta_y.x);
+		float cross_width = slope_along_x ? bounds.w - bounds.y : bounds.z - bounds.x;
+		float footprint = max(abs(cross_span.x), abs(cross_span.y)) * roof_rib_count / cross_width;
 		float rib_detail = detail * (1.0 - smoothstep(0.36, 0.60, footprint));
 		float rise = 1.0 - abs(2.0 * phase - 1.0);
 		// From the porch, lower world X is the right-hand slope.

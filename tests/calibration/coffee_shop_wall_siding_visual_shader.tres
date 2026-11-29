@@ -1,0 +1,612 @@
+[gd_resource type="VisualShader" format=3 uid="uid://d2wwsomk5g3dm"]
+
+[sub_resource type="VisualShaderNodeFloatParameter" id="VisualShaderNodeFloatParameter_qtcmh"]
+parameter_name = "material_detail"
+default_value_enabled = true
+default_value = 1.0
+
+[sub_resource type="VisualShaderNodeVec2Parameter" id="VisualShaderNodeVec2Parameter_x6q6p"]
+parameter_name = "distant_board_variation"
+default_value_enabled = true
+default_value = Vector2(0.71, 1.27)
+
+[sub_resource type="VisualShaderNodeVectorDecompose" id="VisualShaderNodeVectorDecompose_u3km5"]
+default_input_values = [0, Vector2(0, 0)]
+expanded_output_ports = [0]
+op_type = 0
+
+[sub_resource type="VisualShaderNodeFloatOp" id="VisualShaderNodeFloatOp_pceql"]
+operator = 1
+
+[sub_resource type="VisualShaderNodeFloatOp" id="VisualShaderNodeFloatOp_ykaj7"]
+operator = 3
+
+[sub_resource type="VisualShaderNodeFloatFunc" id="VisualShaderNodeFloatFunc_u40nh"]
+function = 17
+
+[sub_resource type="VisualShaderNodeFloatFunc" id="VisualShaderNodeFloatFunc_usit3"]
+function = 14
+
+[sub_resource type="VisualShaderNodeFloatConstant" id="VisualShaderNodeFloatConstant_g1ffo"]
+constant = 0.618
+
+[sub_resource type="VisualShaderNodeFloatOp" id="VisualShaderNodeFloatOp_fb1qk"]
+operator = 2
+
+[sub_resource type="VisualShaderNodeFloatFunc" id="VisualShaderNodeFloatFunc_dprmk"]
+function = 17
+
+[sub_resource type="VisualShaderNodeColorParameter" id="VisualShaderNodeColorParameter_uqtru"]
+parameter_name = "siding_wood"
+default_value_enabled = true
+default_value = Color(0.54, 0.37, 0.23, 1)
+
+[sub_resource type="VisualShaderNodeFloatOp" id="VisualShaderNodeFloatOp_p3dvt"]
+operator = 3
+
+[sub_resource type="VisualShaderNodeFloatConstant" id="VisualShaderNodeFloatConstant_57jkd"]
+constant = 0.92
+
+[sub_resource type="VisualShaderNodeMix" id="VisualShaderNodeMix_wa2xw"]
+
+[sub_resource type="VisualShaderNodeFloatOp" id="VisualShaderNodeFloatOp_7ie0v"]
+operator = 2
+
+[sub_resource type="VisualShaderNodeFloatConstant" id="VisualShaderNodeFloatConstant_v8vkj"]
+constant = 0.047
+
+[sub_resource type="VisualShaderNodeFloatConstant" id="VisualShaderNodeFloatConstant_0ag8f"]
+constant = 0.085
+
+[sub_resource type="VisualShaderNodeSmoothStep" id="VisualShaderNodeSmoothStep_6uxoy"]
+
+[sub_resource type="VisualShaderNodeFloatFunc" id="VisualShaderNodeFloatFunc_bhdex"]
+function = 31
+
+[sub_resource type="VisualShaderNodeFloatConstant" id="VisualShaderNodeFloatConstant_loowv"]
+constant = 0.68
+
+[sub_resource type="VisualShaderNodeFloatOp" id="VisualShaderNodeFloatOp_7d453"]
+operator = 2
+
+[sub_resource type="VisualShaderNodeVec3Parameter" id="VisualShaderNodeVec3Parameter_5ft7n"]
+parameter_name = "siding_profile"
+default_value_enabled = true
+default_value = Vector3(0.0461, 0.09375, 0.00975)
+
+[sub_resource type="VisualShaderNodeMix" id="VisualShaderNodeMix_6j6hk"]
+
+[sub_resource type="VisualShaderNodeFloatConstant" id="VisualShaderNodeFloatConstant_edvxg"]
+constant = 1.13
+
+[sub_resource type="VisualShaderNodeFloatConstant" id="VisualShaderNodeFloatConstant_1j13p"]
+constant = 0.91
+
+[sub_resource type="VisualShaderNodeFloatConstant" id="VisualShaderNodeFloatConstant_lksnq"]
+constant = 1.0
+
+[sub_resource type="VisualShaderNodeSmoothStep" id="VisualShaderNodeSmoothStep_f4p0j"]
+
+[sub_resource type="VisualShaderNodeMix" id="VisualShaderNodeMix_p4o40"]
+
+[sub_resource type="VisualShaderNodeFloatOp" id="VisualShaderNodeFloatOp_qlc6x"]
+operator = 3
+
+[sub_resource type="VisualShaderNodeFloatConstant" id="VisualShaderNodeFloatConstant_xosj7"]
+constant = 0.34
+
+[sub_resource type="VisualShaderNodeFloatOp" id="VisualShaderNodeFloatOp_fcbtd"]
+operator = 7
+
+[sub_resource type="VisualShaderNodeFloatOp" id="VisualShaderNodeFloatOp_lqcv3"]
+operator = 6
+
+[sub_resource type="VisualShaderNodeVectorDecompose" id="VisualShaderNodeVectorDecompose_8oq0j"]
+expanded_output_ports = [0, 1]
+
+[sub_resource type="VisualShaderNodeCompare" id="VisualShaderNodeCompare_ilsrr"]
+function = 4
+
+[sub_resource type="VisualShaderNodeSwitch" id="VisualShaderNodeSwitch_xof4e"]
+
+[sub_resource type="VisualShaderNodeFloatConstant" id="VisualShaderNodeFloatConstant_a1c0d"]
+constant = 0.57
+
+[sub_resource type="VisualShaderNodeFloatConstant" id="VisualShaderNodeFloatConstant_mx2ox"]
+constant = 0.97
+
+[sub_resource type="VisualShaderNodeFloatConstant" id="VisualShaderNodeFloatConstant_7oa23"]
+constant = 1.025
+
+[sub_resource type="VisualShaderNodeMix" id="VisualShaderNodeMix_4eo8l"]
+
+[sub_resource type="VisualShaderNodeFloatOp" id="VisualShaderNodeFloatOp_fuccx"]
+operator = 2
+
+[sub_resource type="VisualShaderNodeFloatConstant" id="VisualShaderNodeFloatConstant_te500"]
+constant = 0.25
+
+[sub_resource type="VisualShaderNodeFloatConstant" id="VisualShaderNodeFloatConstant_51j31"]
+constant = 0.8
+
+[sub_resource type="VisualShaderNodeSmoothStep" id="VisualShaderNodeSmoothStep_dcl5q"]
+
+[sub_resource type="VisualShaderNodeInput" id="VisualShaderNodeInput_3feps"]
+input_name = "uv"
+
+[sub_resource type="VisualShaderNodeFloatConstant" id="VisualShaderNodeFloatConstant_ggdsh"]
+constant = 0.023
+
+[sub_resource type="VisualShaderNodeFloatConstant" id="VisualShaderNodeFloatConstant_enkt2"]
+constant = 0.044
+
+[sub_resource type="VisualShaderNodeSmoothStep" id="VisualShaderNodeSmoothStep_g72sd"]
+
+[sub_resource type="VisualShaderNodeFloatFunc" id="VisualShaderNodeFloatFunc_7novy"]
+function = 31
+
+[sub_resource type="VisualShaderNodeFloatOp" id="VisualShaderNodeFloatOp_f1ypt"]
+operator = 2
+
+[sub_resource type="VisualShaderNodeMix" id="VisualShaderNodeMix_ooh8e"]
+
+[sub_resource type="VisualShaderNodeMix" id="VisualShaderNodeMix_776cr"]
+
+[sub_resource type="VisualShaderNodeVectorOp" id="VisualShaderNodeVectorOp_0jn74"]
+operator = 2
+
+[sub_resource type="VisualShaderNodeFrame" id="VisualShaderNodeFrame_xvd2y"]
+title = "Wall height and board spacing"
+tint_color_enabled = true
+tint_color = Color(0.28235295, 0.3529412, 0.44705883, 1)
+attached_nodes = PackedInt32Array(3, 4, 5, 6, 7, 13, 14)
+
+[sub_resource type="VisualShaderNodeFrame" id="VisualShaderNodeFrame_t4ou5"]
+title = "Variation between courses"
+tint_color_enabled = true
+tint_color = Color(0.42352942, 0.34509805, 0.42745098, 1)
+attached_nodes = PackedInt32Array(16, 17, 18, 19)
+
+[sub_resource type="VisualShaderNodeVectorDecompose" id="VisualShaderNodeVectorDecompose_87g4u"]
+default_input_values = [0, Vector2(0, 0)]
+expanded_output_ports = [0]
+op_type = 0
+
+[sub_resource type="VisualShaderNodeFrame" id="VisualShaderNodeFrame_jxelc"]
+title = "Distant courses and contrast"
+tint_color_enabled = true
+tint_color = Color(0.32941177, 0.40392157, 0.2901961, 1)
+attached_nodes = PackedInt32Array(24, 25, 26, 27, 28, 29)
+
+[sub_resource type="VisualShaderNodeFrame" id="VisualShaderNodeFrame_alhbt"]
+title = "Distant board tone"
+tint_color_enabled = true
+tint_color = Color(0.32941177, 0.40392157, 0.2901961, 1)
+attached_nodes = PackedInt32Array(11, 12, 22, 23, 30)
+
+[sub_resource type="VisualShaderNodeFrame" id="VisualShaderNodeFrame_wtx4x"]
+title = "Board bevel and lap shadow"
+tint_color_enabled = true
+tint_color = Color(0.4862745, 0.34901962, 0.27450982, 1)
+attached_nodes = PackedInt32Array(15, 20, 31, 32, 33, 34, 35, 36, 38, 39, 40, 41, 42)
+
+[sub_resource type="VisualShaderNodeFrame" id="VisualShaderNodeFrame_sml6a"]
+size = Vector2(519, 68)
+title = "Distance and logical-pixel fades"
+tint_color_enabled = true
+tint_color = Color(0.28235295, 0.3529412, 0.44705883, 1)
+attached_nodes = PackedInt32Array(9, 47, 48, 49, 51, 52, 53, 54)
+
+[sub_resource type="VisualShaderNodeFrame" id="VisualShaderNodeFrame_ai722"]
+title = "Final siding color"
+tint_color_enabled = true
+tint_color = Color(0.42352942, 0.34509805, 0.42745098, 1)
+attached_nodes = PackedInt32Array(2, 10, 55, 56, 57)
+
+[sub_resource type="VisualShaderNodeExpression" id="VisualShaderNodeExpression_xvd2y"]
+size = Vector2(1080, 560)
+expression = "// START HERE | One pixel at a time
+// The Fragment graph computes a color for one candidate wall pixel.
+// Follow the wires from left to right. Each node does one small job.
+// A Float is one number. A Vector is several numbers bundled together.
+// RGB is the red, green, and blue amounts. The Output gets the color.
+// This graph paints siding. The wall shader places it on the building
+// and applies openings, trim, and lighting around it.
+// These lesson nodes are disconnected on purpose."
+
+[sub_resource type="VisualShaderNodeExpression" id="VisualShaderNodeExpression_t4ou5"]
+size = Vector2(940, 480)
+expression = "// 1 | Find the board at this height
+// In the standalone graph, UV is the pixel's position on a flat swatch.
+// UV.y goes down from the top, so OneMinus makes height rise from the bottom.
+// On the building, the renderer supplies the projected wall height.
+// Unpack Siding Profile into base height, board spacing, and lap thickness.
+// Subtract the base height. Divide by spacing to count board rows.
+// A result of 3.25 means board 3 and one quarter of the way up it."
+
+[sub_resource type="VisualShaderNodeExpression" id="VisualShaderNodeExpression_jxelc"]
+size = Vector2(980, 460)
+expression = "// 2 | Repeat the pattern and vary each board
+// Floor(3.25) gives 3, the whole board number.
+// Fract(3.25) gives 0.25, the position within that board.
+// Fract restarts at zero on every board, so one bevel pattern repeats.
+// The variation branch multiplies the whole board number by 0.618,
+// then takes Fract to get a stable value between 0 and 1.
+// Every pixel in the same board gets the same variation."
+
+[sub_resource type="VisualShaderNodeExpression" id="VisualShaderNodeExpression_alhbt"]
+size = Vector2(1020, 440)
+expression = "// 3 | Paint the close-up board
+// The bevel goes from a brighter lower face (1.13) to a darker upper face (0.91).
+// The Compare node asks whether the pixel is inside the bottom lap strip.
+// If yes, the Switch uses 0.57, the dark strip under the overlap.
+// The strip can widen as one logical pixel covers more of the board.
+// That helps it survive briefly before the distance fade takes over."
+
+[sub_resource type="VisualShaderNodeExpression" id="VisualShaderNodeExpression_wtx4x"]
+size = Vector2(1040, 440)
+expression = "// 4 | Paint the simpler distant board
+// Mix(A, B, T) returns A at T = 0, B at T = 1, and a blend in between.
+// Use the board's variation to pick a tone between the dark and light ends.
+// This branch colors the whole board as one band, with no thin lap strip.
+// As each pixel covers more wall, reduce even that band contrast.
+// The siding then reads as a broad color shape from far away."
+
+[sub_resource type="VisualShaderNodeFloatFunc" id="VisualShaderNodeFloatFunc_s75qy"]
+function = 31
+
+[sub_resource type="VisualShaderNodeExpression" id="VisualShaderNodeExpression_sml6a"]
+size = Vector2(1060, 460)
+expression = "// 5 | Decide which details a pixel can show
+// Logical Pixel Height measures wall height covered by one game pixel.
+// It grows with distance. A large value means fewer pixels per board.
+// SmoothStep eases from 0 to 1 between two thresholds. OneMinus reverses it.
+// The lap fades out between 0.023 and 0.044 wall units per pixel.
+// The broader board bands fade later, between 0.047 and 0.085.
+// The building's Siding Detail control also affects the lap fade."
+
+[sub_resource type="VisualShaderNodeExpression" id="VisualShaderNodeExpression_ai722"]
+size = Vector2(1080, 460)
+expression = "// 6 | Blend the results and color the wood
+// The first Mix fades between flat boards and the beveled close-up boards.
+// The second Mix blends that pattern with plain wood using Material Detail.
+// This gives plain wood at 0 and the full blended siding treatment at 1.
+// Multiply the resulting brightness by each RGB channel of Siding Wood.
+// A multiplier of 1 keeps the base color. Below 1 darkens it."
+
+[sub_resource type="VisualShaderNodeExpression" id="VisualShaderNodeExpression_638jr"]
+size = Vector2(1160, 560)
+expression = "// TRY IT | Lighten the little strip under each board
+// Find the Board bevel and lap shadow frame to the left.
+// The 0.57 FloatConstant feeds the true input of the Switch.
+// Change it to 0.75. Save the graph and rerun the Coffee Shop preview.
+// Walk close enough to see the separate boards, then toggle the siding button.
+// The original version is a reference you can switch back to.
+// The running building supplies inputs like wood color and board spacing.
+// Change a calculation node like this one to see a graph edit on the building."
+
+[sub_resource type="VisualShaderNodeReroute" id="VisualShaderNodeReroute_xvd2y"]
+
+[sub_resource type="VisualShaderNodeReroute" id="VisualShaderNodeReroute_t4ou5"]
+
+[sub_resource type="VisualShaderNodeReroute" id="VisualShaderNodeReroute_jxelc"]
+
+[sub_resource type="VisualShaderNodeReroute" id="VisualShaderNodeReroute_alhbt"]
+
+[sub_resource type="VisualShaderNodeReroute" id="VisualShaderNodeReroute_wtx4x"]
+
+[sub_resource type="VisualShaderNodeReroute" id="VisualShaderNodeReroute_sml6a"]
+
+[sub_resource type="VisualShaderNodeFloatParameter" id="VisualShaderNodeFloatParameter_pr60r"]
+parameter_name = "logical_pixel_height"
+default_value_enabled = true
+default_value = 0.009
+
+[sub_resource type="VisualShaderNodeReroute" id="VisualShaderNodeReroute_ai722"]
+
+[sub_resource type="VisualShaderNodeReroute" id="VisualShaderNodeReroute_638jr"]
+
+[sub_resource type="VisualShaderNodeReroute" id="VisualShaderNodeReroute_kxea8"]
+
+[sub_resource type="VisualShaderNodeReroute" id="VisualShaderNodeReroute_tm8tb"]
+
+[sub_resource type="VisualShaderNodeReroute" id="VisualShaderNodeReroute_rn127"]
+
+[sub_resource type="VisualShaderNodeReroute" id="VisualShaderNodeReroute_s65v2"]
+
+[sub_resource type="VisualShaderNodeReroute" id="VisualShaderNodeReroute_m7i4j"]
+
+[sub_resource type="VisualShaderNodeReroute" id="VisualShaderNodeReroute_5i0qv"]
+
+[sub_resource type="VisualShaderNodeReroute" id="VisualShaderNodeReroute_2mibj"]
+
+[sub_resource type="VisualShaderNodeFloatParameter" id="VisualShaderNodeFloatParameter_bb0nb"]
+parameter_name = "siding_detail"
+default_value_enabled = true
+default_value = 1.0
+
+[sub_resource type="VisualShaderNodeReroute" id="VisualShaderNodeReroute_itjtr"]
+
+[sub_resource type="VisualShaderNodeReroute" id="VisualShaderNodeReroute_u7nqt"]
+
+[sub_resource type="VisualShaderNodeReroute" id="VisualShaderNodeReroute_jahj3"]
+
+[sub_resource type="VisualShaderNodeReroute" id="VisualShaderNodeReroute_2upg4"]
+
+[sub_resource type="VisualShaderNodeReroute" id="VisualShaderNodeReroute_l4emp"]
+
+[sub_resource type="VisualShaderNodeReroute" id="VisualShaderNodeReroute_k0atv"]
+
+[sub_resource type="VisualShaderNodeReroute" id="VisualShaderNodeReroute_546dl"]
+
+[resource]
+resource_name = "Coffee Shop Wall Siding"
+mode = 1
+flags/light_only = false
+nodes/fragment/0/position = Vector2(1080, -480)
+nodes/fragment/2/node = SubResource("VisualShaderNodeColorParameter_uqtru")
+nodes/fragment/2/position = Vector2(480, -653.3333)
+nodes/fragment/3/node = SubResource("VisualShaderNodeVec3Parameter_5ft7n")
+nodes/fragment/3/position = Vector2(-4840, -306.66666)
+nodes/fragment/4/node = SubResource("VisualShaderNodeVectorDecompose_8oq0j")
+nodes/fragment/4/position = Vector2(-4373.3335, -306.66666)
+nodes/fragment/5/node = SubResource("VisualShaderNodeInput_3feps")
+nodes/fragment/5/position = Vector2(-4826.6665, -453.33334)
+nodes/fragment/6/node = SubResource("VisualShaderNodeVectorDecompose_87g4u")
+nodes/fragment/6/position = Vector2(-4373.3335, -480)
+nodes/fragment/7/node = SubResource("VisualShaderNodeFloatFunc_s75qy")
+nodes/fragment/7/position = Vector2(-4160, -413.33334)
+nodes/fragment/8/node = SubResource("VisualShaderNodeFloatParameter_pr60r")
+nodes/fragment/8/position = Vector2(-2786.6667, -560)
+nodes/fragment/9/node = SubResource("VisualShaderNodeFloatParameter_bb0nb")
+nodes/fragment/9/position = Vector2(-1480, 533.3333)
+nodes/fragment/10/node = SubResource("VisualShaderNodeFloatParameter_qtcmh")
+nodes/fragment/10/position = Vector2(213.33333, -160)
+nodes/fragment/11/node = SubResource("VisualShaderNodeVec2Parameter_x6q6p")
+nodes/fragment/11/position = Vector2(-2240, -1066.6666)
+nodes/fragment/12/node = SubResource("VisualShaderNodeVectorDecompose_u3km5")
+nodes/fragment/12/position = Vector2(-1866.6666, -933.3333)
+nodes/fragment/13/node = SubResource("VisualShaderNodeFloatOp_pceql")
+nodes/fragment/13/position = Vector2(-3893.3333, -346.66666)
+nodes/fragment/14/node = SubResource("VisualShaderNodeFloatOp_ykaj7")
+nodes/fragment/14/position = Vector2(-3613.3333, -346.66666)
+nodes/fragment/15/node = SubResource("VisualShaderNodeFloatFunc_u40nh")
+nodes/fragment/15/position = Vector2(-3240, -320)
+nodes/fragment/16/node = SubResource("VisualShaderNodeFloatFunc_usit3")
+nodes/fragment/16/position = Vector2(-2986.6667, -813.3333)
+nodes/fragment/17/node = SubResource("VisualShaderNodeFloatConstant_g1ffo")
+nodes/fragment/17/position = Vector2(-2986.6667, -733.3333)
+nodes/fragment/18/node = SubResource("VisualShaderNodeFloatOp_fb1qk")
+nodes/fragment/18/position = Vector2(-2760, -840)
+nodes/fragment/19/node = SubResource("VisualShaderNodeFloatFunc_dprmk")
+nodes/fragment/19/position = Vector2(-2533.3333, -826.6667)
+nodes/fragment/20/node = SubResource("VisualShaderNodeFloatOp_p3dvt")
+nodes/fragment/20/position = Vector2(-3120, -146.66667)
+nodes/fragment/21/node = SubResource("VisualShaderNodeFloatConstant_57jkd")
+nodes/fragment/21/position = Vector2(-1733.3334, -1133.3334)
+nodes/fragment/22/node = SubResource("VisualShaderNodeMix_wa2xw")
+nodes/fragment/22/position = Vector2(-1626.6666, -933.3333)
+nodes/fragment/23/node = SubResource("VisualShaderNodeFloatOp_7ie0v")
+nodes/fragment/23/position = Vector2(-1320, -973.3333)
+nodes/fragment/24/node = SubResource("VisualShaderNodeFloatConstant_v8vkj")
+nodes/fragment/24/position = Vector2(-2120, -706.6667)
+nodes/fragment/25/node = SubResource("VisualShaderNodeFloatConstant_0ag8f")
+nodes/fragment/25/position = Vector2(-2106.6667, -600)
+nodes/fragment/26/node = SubResource("VisualShaderNodeSmoothStep_6uxoy")
+nodes/fragment/26/position = Vector2(-1906.6666, -653.3333)
+nodes/fragment/27/node = SubResource("VisualShaderNodeFloatFunc_bhdex")
+nodes/fragment/27/position = Vector2(-1666.6666, -626.6667)
+nodes/fragment/28/node = SubResource("VisualShaderNodeFloatConstant_loowv")
+nodes/fragment/28/position = Vector2(-1626.6666, -733.3333)
+nodes/fragment/29/node = SubResource("VisualShaderNodeFloatOp_7d453")
+nodes/fragment/29/position = Vector2(-1306.6666, -720)
+nodes/fragment/30/node = SubResource("VisualShaderNodeMix_6j6hk")
+nodes/fragment/30/position = Vector2(-1026.6666, -1000)
+nodes/fragment/31/node = SubResource("VisualShaderNodeFloatConstant_edvxg")
+nodes/fragment/31/position = Vector2(-1413.3334, -40)
+nodes/fragment/32/node = SubResource("VisualShaderNodeFloatConstant_1j13p")
+nodes/fragment/32/position = Vector2(-1413.3334, 53.333332)
+nodes/fragment/33/node = SubResource("VisualShaderNodeFloatConstant_lksnq")
+nodes/fragment/33/position = Vector2(-1653.3334, 213.33333)
+nodes/fragment/34/node = SubResource("VisualShaderNodeSmoothStep_f4p0j")
+nodes/fragment/34/position = Vector2(-1360, 146.66667)
+nodes/fragment/35/node = SubResource("VisualShaderNodeMix_p4o40")
+nodes/fragment/35/position = Vector2(-1040, -26.666666)
+nodes/fragment/36/node = SubResource("VisualShaderNodeFloatOp_qlc6x")
+nodes/fragment/36/position = Vector2(-2093.3333, -106.666664)
+nodes/fragment/37/node = SubResource("VisualShaderNodeFloatConstant_xosj7")
+nodes/fragment/37/position = Vector2(-2093.3333, 80)
+nodes/fragment/38/node = SubResource("VisualShaderNodeFloatOp_fcbtd")
+nodes/fragment/38/position = Vector2(-1893.3334, -53.333332)
+nodes/fragment/39/node = SubResource("VisualShaderNodeFloatOp_lqcv3")
+nodes/fragment/39/position = Vector2(-1666.6666, -226.66667)
+nodes/fragment/40/node = SubResource("VisualShaderNodeCompare_ilsrr")
+nodes/fragment/40/position = Vector2(-1386.6666, -333.33334)
+nodes/fragment/41/node = SubResource("VisualShaderNodeSwitch_xof4e")
+nodes/fragment/41/position = Vector2(-720, -293.33334)
+nodes/fragment/42/node = SubResource("VisualShaderNodeFloatConstant_a1c0d")
+nodes/fragment/42/position = Vector2(-1040, -120)
+nodes/fragment/43/node = SubResource("VisualShaderNodeFloatConstant_mx2ox")
+nodes/fragment/43/position = Vector2(-986.6667, -560)
+nodes/fragment/44/node = SubResource("VisualShaderNodeFloatConstant_7oa23")
+nodes/fragment/44/position = Vector2(-986.6667, -466.66666)
+nodes/fragment/45/node = SubResource("VisualShaderNodeMix_4eo8l")
+nodes/fragment/45/position = Vector2(-733.3333, -520)
+nodes/fragment/46/node = SubResource("VisualShaderNodeFloatOp_fuccx")
+nodes/fragment/46/position = Vector2(-386.66666, -346.66666)
+nodes/fragment/47/node = SubResource("VisualShaderNodeFloatConstant_te500")
+nodes/fragment/47/position = Vector2(-1346.6666, 346.66666)
+nodes/fragment/48/node = SubResource("VisualShaderNodeFloatConstant_51j31")
+nodes/fragment/48/position = Vector2(-1346.6666, 440)
+nodes/fragment/49/node = SubResource("VisualShaderNodeSmoothStep_dcl5q")
+nodes/fragment/49/position = Vector2(-1080, 373.33334)
+nodes/fragment/50/node = SubResource("VisualShaderNodeFloatConstant_ggdsh")
+nodes/fragment/50/position = Vector2(-1893.3334, 733.3333)
+nodes/fragment/51/node = SubResource("VisualShaderNodeFloatConstant_enkt2")
+nodes/fragment/51/position = Vector2(-1893.3334, 826.6667)
+nodes/fragment/52/node = SubResource("VisualShaderNodeSmoothStep_g72sd")
+nodes/fragment/52/position = Vector2(-1626.6666, 760)
+nodes/fragment/53/node = SubResource("VisualShaderNodeFloatFunc_7novy")
+nodes/fragment/53/position = Vector2(-1400, 786.6667)
+nodes/fragment/54/node = SubResource("VisualShaderNodeFloatOp_f1ypt")
+nodes/fragment/54/position = Vector2(-506.66666, 533.3333)
+nodes/fragment/55/node = SubResource("VisualShaderNodeMix_ooh8e")
+nodes/fragment/55/position = Vector2(146.66667, -373.33334)
+nodes/fragment/56/node = SubResource("VisualShaderNodeMix_776cr")
+nodes/fragment/56/position = Vector2(586.6667, -413.33334)
+nodes/fragment/57/node = SubResource("VisualShaderNodeVectorOp_0jn74")
+nodes/fragment/57/position = Vector2(853.3333, -546.6667)
+nodes/fragment/58/node = SubResource("VisualShaderNodeFrame_xvd2y")
+nodes/fragment/58/position = Vector2(-4826.6665, -586.6667)
+nodes/fragment/59/node = SubResource("VisualShaderNodeFrame_t4ou5")
+nodes/fragment/59/position = Vector2(-2893.3333, -933.3333)
+nodes/fragment/60/node = SubResource("VisualShaderNodeFrame_jxelc")
+nodes/fragment/60/position = Vector2(-1426.6666, -493.33334)
+nodes/fragment/61/node = SubResource("VisualShaderNodeFrame_alhbt")
+nodes/fragment/61/position = Vector2(-2320, -1133.3334)
+nodes/fragment/62/node = SubResource("VisualShaderNodeFrame_wtx4x")
+nodes/fragment/62/position = Vector2(-1760, 120)
+nodes/fragment/63/node = SubResource("VisualShaderNodeFrame_sml6a")
+nodes/fragment/63/position = Vector2(-1840, 613.3333)
+nodes/fragment/64/node = SubResource("VisualShaderNodeFrame_ai722")
+nodes/fragment/64/position = Vector2(413.33334, -760)
+nodes/fragment/65/node = SubResource("VisualShaderNodeExpression_xvd2y")
+nodes/fragment/65/position = Vector2(-6013.3335, -1413.3334)
+nodes/fragment/65/size = Vector2(1080, 560)
+nodes/fragment/65/input_ports = ""
+nodes/fragment/65/output_ports = ""
+nodes/fragment/65/expression = "// START HERE | One pixel at a time
+// The Fragment graph computes a color for one candidate wall pixel.
+// Follow the wires from left to right. Each node does one small job.
+// A Float is one number. A Vector is several numbers bundled together.
+// RGB is the red, green, and blue amounts. The Output gets the color.
+// This graph paints siding. The wall shader places it on the building
+// and applies openings, trim, and lighting around it.
+// These lesson nodes are disconnected on purpose."
+nodes/fragment/66/node = SubResource("VisualShaderNodeExpression_t4ou5")
+nodes/fragment/66/position = Vector2(-4813.3335, -946.6667)
+nodes/fragment/66/size = Vector2(940, 480)
+nodes/fragment/66/input_ports = ""
+nodes/fragment/66/output_ports = ""
+nodes/fragment/66/expression = "// 1 | Find the board at this height
+// In the standalone graph, UV is the pixel's position on a flat swatch.
+// UV.y goes down from the top, so OneMinus makes height rise from the bottom.
+// On the building, the renderer supplies the projected wall height.
+// Unpack Siding Profile into base height, board spacing, and lap thickness.
+// Subtract the base height. Divide by spacing to count board rows.
+// A result of 3.25 means board 3 and one quarter of the way up it."
+nodes/fragment/67/node = SubResource("VisualShaderNodeExpression_jxelc")
+nodes/fragment/67/position = Vector2(-3066.6667, -1253.3334)
+nodes/fragment/67/size = Vector2(980, 460)
+nodes/fragment/67/input_ports = ""
+nodes/fragment/67/output_ports = ""
+nodes/fragment/67/expression = "// 2 | Repeat the pattern and vary each board
+// Floor(3.25) gives 3, the whole board number.
+// Fract(3.25) gives 0.25, the position within that board.
+// Fract restarts at zero on every board, so one bevel pattern repeats.
+// The variation branch multiplies the whole board number by 0.618,
+// then takes Fract to get a stable value between 0 and 1.
+// Every pixel in the same board gets the same variation."
+nodes/fragment/68/node = SubResource("VisualShaderNodeExpression_alhbt")
+nodes/fragment/68/position = Vector2(-2306.6667, -1453.3334)
+nodes/fragment/68/size = Vector2(1020, 440)
+nodes/fragment/68/input_ports = ""
+nodes/fragment/68/output_ports = ""
+nodes/fragment/68/expression = "// 3 | Paint the close-up board
+// The bevel goes from a brighter lower face (1.13) to a darker upper face (0.91).
+// The Compare node asks whether the pixel is inside the bottom lap strip.
+// If yes, the Switch uses 0.57, the dark strip under the overlap.
+// The strip can widen as one logical pixel covers more of the board.
+// That helps it survive briefly before the distance fade takes over."
+nodes/fragment/69/node = SubResource("VisualShaderNodeExpression_wtx4x")
+nodes/fragment/69/position = Vector2(-1573.3334, -1453.3334)
+nodes/fragment/69/size = Vector2(1040, 440)
+nodes/fragment/69/input_ports = ""
+nodes/fragment/69/output_ports = ""
+nodes/fragment/69/expression = "// 4 | Paint the simpler distant board
+// Mix(A, B, T) returns A at T = 0, B at T = 1, and a blend in between.
+// Use the board's variation to pick a tone between the dark and light ends.
+// This branch colors the whole board as one band, with no thin lap strip.
+// As each pixel covers more wall, reduce even that band contrast.
+// The siding then reads as a broad color shape from far away."
+nodes/fragment/70/node = SubResource("VisualShaderNodeExpression_sml6a")
+nodes/fragment/70/position = Vector2(-800, -1440)
+nodes/fragment/70/size = Vector2(1060, 460)
+nodes/fragment/70/input_ports = ""
+nodes/fragment/70/output_ports = ""
+nodes/fragment/70/expression = "// 5 | Decide which details a pixel can show
+// Logical Pixel Height measures wall height covered by one game pixel.
+// It grows with distance. A large value means fewer pixels per board.
+// SmoothStep eases from 0 to 1 between two thresholds. OneMinus reverses it.
+// The lap fades out between 0.023 and 0.044 wall units per pixel.
+// The broader board bands fade later, between 0.047 and 0.085.
+// The building's Siding Detail control also affects the lap fade."
+nodes/fragment/71/node = SubResource("VisualShaderNodeExpression_ai722")
+nodes/fragment/71/position = Vector2(320, -1466.6666)
+nodes/fragment/71/size = Vector2(1080, 460)
+nodes/fragment/71/input_ports = ""
+nodes/fragment/71/output_ports = ""
+nodes/fragment/71/expression = "// 6 | Blend the results and color the wood
+// The first Mix fades between flat boards and the beveled close-up boards.
+// The second Mix blends that pattern with plain wood using Material Detail.
+// This gives plain wood at 0 and the full blended siding treatment at 1.
+// Multiply the resulting brightness by each RGB channel of Siding Wood.
+// A multiplier of 1 keeps the base color. Below 1 darkens it."
+nodes/fragment/72/node = SubResource("VisualShaderNodeExpression_638jr")
+nodes/fragment/72/position = Vector2(1373.3334, -1386.6666)
+nodes/fragment/72/size = Vector2(1160, 560)
+nodes/fragment/72/input_ports = ""
+nodes/fragment/72/output_ports = ""
+nodes/fragment/72/expression = "// TRY IT | Lighten the little strip under each board
+// Find the Board bevel and lap shadow frame to the left.
+// The 0.57 FloatConstant feeds the true input of the Switch.
+// Change it to 0.75. Save the graph and rerun the Coffee Shop preview.
+// Walk close enough to see the separate boards, then toggle the siding button.
+// The original version is a reference you can switch back to.
+// The running building supplies inputs like wood color and board spacing.
+// Change a calculation node like this one to see a graph edit on the building."
+nodes/fragment/73/node = SubResource("VisualShaderNodeReroute_xvd2y")
+nodes/fragment/73/position = Vector2(-1933.3334, 866.6667)
+nodes/fragment/74/node = SubResource("VisualShaderNodeReroute_t4ou5")
+nodes/fragment/74/position = Vector2(-1533.3334, -413.33334)
+nodes/fragment/75/node = SubResource("VisualShaderNodeReroute_jxelc")
+nodes/fragment/75/position = Vector2(-160, -1120)
+nodes/fragment/76/node = SubResource("VisualShaderNodeReroute_alhbt")
+nodes/fragment/76/position = Vector2(-1160, -1120)
+nodes/fragment/77/node = SubResource("VisualShaderNodeReroute_wtx4x")
+nodes/fragment/77/position = Vector2(-1466.6666, -1120)
+nodes/fragment/79/node = SubResource("VisualShaderNodeReroute_sml6a")
+nodes/fragment/79/position = Vector2(-2373.3333, -226.66667)
+nodes/fragment/80/node = SubResource("VisualShaderNodeReroute_ai722")
+nodes/fragment/80/position = Vector2(-3680, -226.66667)
+nodes/fragment/81/node = SubResource("VisualShaderNodeReroute_638jr")
+nodes/fragment/81/position = Vector2(-3893.3333, -226.66667)
+nodes/fragment/82/node = SubResource("VisualShaderNodeReroute_kxea8")
+nodes/fragment/82/position = Vector2(-2280, -546.6667)
+nodes/fragment/83/node = SubResource("VisualShaderNodeReroute_tm8tb")
+nodes/fragment/83/position = Vector2(-1853.3334, -813.3333)
+nodes/fragment/84/node = SubResource("VisualShaderNodeReroute_rn127")
+nodes/fragment/84/position = Vector2(466.66666, -373.33334)
+nodes/fragment/85/node = SubResource("VisualShaderNodeReroute_s65v2")
+nodes/fragment/85/position = Vector2(-2746.6667, 253.33333)
+nodes/fragment/86/node = SubResource("VisualShaderNodeReroute_m7i4j")
+nodes/fragment/86/position = Vector2(-2973.3333, -306.66666)
+nodes/fragment/87/node = SubResource("VisualShaderNodeReroute_5i0qv")
+nodes/fragment/87/position = Vector2(-1506.6666, -293.33334)
+nodes/fragment/88/node = SubResource("VisualShaderNodeReroute_2mibj")
+nodes/fragment/88/position = Vector2(-2413.3333, -546.6667)
+nodes/fragment/90/node = SubResource("VisualShaderNodeReroute_itjtr")
+nodes/fragment/90/position = Vector2(-2280, 146.66667)
+nodes/fragment/91/node = SubResource("VisualShaderNodeReroute_u7nqt")
+nodes/fragment/91/position = Vector2(-2373.3333, -186.66667)
+nodes/fragment/92/node = SubResource("VisualShaderNodeReroute_jahj3")
+nodes/fragment/92/position = Vector2(-2826.6667, -186.66667)
+nodes/fragment/93/node = SubResource("VisualShaderNodeReroute_2upg4")
+nodes/fragment/93/position = Vector2(-3346.6667, -226.66667)
+nodes/fragment/94/node = SubResource("VisualShaderNodeReroute_l4emp")
+nodes/fragment/94/position = Vector2(-1426.6666, 160)
+nodes/fragment/95/node = SubResource("VisualShaderNodeReroute_k0atv")
+nodes/fragment/95/position = Vector2(-3240, -186.66667)
+nodes/fragment/96/node = SubResource("VisualShaderNodeReroute_546dl")
+nodes/fragment/96/position = Vector2(-360, -960)
+nodes/fragment/connections = PackedInt32Array(3, 0, 4, 0, 5, 0, 6, 0, 6, 1, 7, 0, 11, 0, 12, 0, 7, 0, 13, 0, 4, 0, 13, 1, 13, 0, 14, 0, 14, 0, 15, 0, 14, 0, 16, 0, 16, 0, 18, 0, 17, 0, 18, 1, 18, 0, 19, 0, 12, 0, 22, 0, 12, 1, 22, 1, 22, 0, 23, 1, 24, 0, 26, 0, 25, 0, 26, 1, 26, 0, 27, 0, 28, 0, 29, 0, 27, 0, 29, 1, 23, 0, 30, 1, 29, 0, 30, 2, 33, 0, 34, 1, 31, 0, 35, 0, 32, 0, 35, 1, 34, 0, 35, 2, 36, 0, 38, 0, 37, 0, 38, 1, 38, 0, 39, 1, 39, 0, 40, 1, 40, 0, 41, 0, 42, 0, 41, 1, 35, 0, 41, 2, 43, 0, 45, 0, 44, 0, 45, 1, 45, 0, 46, 0, 41, 0, 46, 1, 47, 0, 49, 0, 48, 0, 49, 1, 9, 0, 49, 2, 50, 0, 52, 0, 51, 0, 52, 1, 52, 0, 53, 0, 49, 0, 54, 0, 53, 0, 54, 1, 46, 0, 55, 1, 54, 0, 55, 2, 55, 0, 56, 1, 10, 0, 56, 2, 2, 0, 57, 0, 56, 0, 57, 1, 57, 0, 0, 0, 73, 0, 52, 2, 74, 0, 45, 2, 76, 0, 75, 0, 76, 0, 30, 0, 21, 0, 77, 0, 77, 0, 76, 0, 77, 0, 23, 0, 80, 0, 14, 1, 4, 1, 81, 0, 81, 0, 80, 0, 19, 0, 83, 0, 83, 0, 22, 2, 83, 0, 74, 0, 75, 0, 84, 0, 84, 0, 56, 0, 85, 0, 34, 2, 15, 0, 86, 0, 86, 0, 85, 0, 86, 0, 87, 0, 87, 0, 40, 0, 8, 0, 88, 0, 88, 0, 82, 0, 88, 0, 73, 0, 82, 0, 36, 0, 20, 0, 92, 0, 92, 0, 91, 0, 91, 0, 39, 0, 80, 0, 93, 0, 93, 0, 79, 0, 93, 0, 20, 1, 79, 0, 36, 1, 90, 0, 94, 0, 94, 0, 34, 0, 4, 2, 95, 0, 95, 0, 20, 0, 82, 0, 26, 2, 30, 0, 96, 0, 96, 0, 55, 0, 91, 0, 90, 0)

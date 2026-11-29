@@ -1,6 +1,8 @@
 # Godot 4+ specific ignores
 .godot/
 *.import
+!/assets/Audio/SFX/DoorOpen.wav.import
+!/assets/Audio/SFX/DoorClose.wav.import
 /android/
 bin/
 obj/

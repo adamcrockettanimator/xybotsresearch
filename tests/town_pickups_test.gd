@@ -39,6 +39,11 @@ func _run() -> void:
 	assert(game.player_states[0]["machine_gun_ammo"] == game.DUAL_WIELD_AMMO)
 	assert(game.world_coins.is_empty() and game.world_hearts.is_empty() and game.machine_gun_pickup.is_empty())
 
+	game.player_states[0]["max_health"] = 5
+	game.world_hearts.append({"id": 100004, "position": inside, "full_health": true})
+	game._collect_combat_pickups(0.0)
+	assert(game.player_states[0]["health"] == 5 and game.world_hearts.is_empty())
+
 	# The contested weapon's normal spawn pool also includes interior cells.
 	seed(12345)
 	var gun_inside := false

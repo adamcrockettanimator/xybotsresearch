@@ -1,701 +1,462 @@
 [gd_resource type="SpriteFrames" format=3 uid="uid://b5g8rge3huj27"]
 
-[ext_resource type="Texture2D" uid="uid://cstkfcu6sclla" path="res://assets/Characters/Cowboy2_Run_8Dir/E/E_006.png" id="6_ap7wx"]
-[ext_resource type="Texture2D" uid="uid://blk2au2urqhwc" path="res://assets/Characters/Cowboy2_Run_8Dir/NE/NE_006.png" id="24_ajcex"]
-[ext_resource type="Texture2D" uid="uid://ckyfnv0wg8iw8" path="res://assets/Characters/Cowboy2_Run_8Dir/NW/NW_006.png" id="48_md3q5"]
-[ext_resource type="Texture2D" uid="uid://drec6ynusuat3" path="res://assets/Characters/Cowboy2_Run_8Dir/N/N_006.png" id="66_5np7m"]
-[ext_resource type="Texture2D" uid="uid://bwkictqstlyh7" path="res://assets/Characters/Cowboy2_Run_8Dir/SE/SE_006.png" id="84_cwdai"]
-[ext_resource type="Texture2D" uid="uid://gwrfii0jbg21" path="res://assets/Characters/Cowboy2_Run_8Dir/SW/SW_006.png" id="108_ihnco"]
-[ext_resource type="Texture2D" uid="uid://csc28skmh7xwj" path="res://assets/Characters/Cowboy2_Run_8Dir/S/S_006.png" id="120_km1iq"]
-[ext_resource type="Texture2D" uid="uid://c5i2w21jw7yk5" path="res://assets/Characters/Cowboy2_Run_8Dir/W/W_006.png" id="144_55mq0"]
-[ext_resource type="Texture2D" uid="uid://chdlaxt3lofx" path="res://assets/Characters/Cowboy2_Run_8Dir/E/E_001.png" id="B_E_1"]
-[ext_resource type="Texture2D" uid="uid://c2dt5d0icaoxq" path="res://assets/Characters/Cowboy2_Run_8Dir/E/E_002.png" id="B_E_2"]
-[ext_resource type="Texture2D" uid="uid://bpidxvqwfvpls" path="res://assets/Characters/Cowboy2_Run_8Dir/E/E_003.png" id="B_E_3"]
-[ext_resource type="Texture2D" uid="uid://8i8bbwc8aapo" path="res://assets/Characters/Cowboy2_Run_8Dir/E/E_004.png" id="B_E_4"]
-[ext_resource type="Texture2D" uid="uid://ej57t721le3u" path="res://assets/Characters/Cowboy2_Run_8Dir/E/E_005.png" id="B_E_5"]
-[ext_resource type="Texture2D" uid="uid://ib7ixtmjfyg8" path="res://assets/Characters/Cowboy2_Run_8Dir/NE/NE_001.png" id="B_NE_1"]
-[ext_resource type="Texture2D" uid="uid://bgwostts8gvpr" path="res://assets/Characters/Cowboy2_Run_8Dir/NE/NE_002.png" id="B_NE_2"]
-[ext_resource type="Texture2D" uid="uid://wiqtm4w3qsha" path="res://assets/Characters/Cowboy2_Run_8Dir/NE/NE_003.png" id="B_NE_3"]
-[ext_resource type="Texture2D" uid="uid://cogis0yjbw1ie" path="res://assets/Characters/Cowboy2_Run_8Dir/NE/NE_004.png" id="B_NE_4"]
-[ext_resource type="Texture2D" uid="uid://cvt5wv1epvxrk" path="res://assets/Characters/Cowboy2_Run_8Dir/NE/NE_005.png" id="B_NE_5"]
-[ext_resource type="Texture2D" uid="uid://dufnkkjetwbhu" path="res://assets/Characters/Cowboy2_Run_8Dir/NW/NW_001.png" id="B_NW_1"]
-[ext_resource type="Texture2D" uid="uid://bpx5iwiudurj6" path="res://assets/Characters/Cowboy2_Run_8Dir/NW/NW_002.png" id="B_NW_2"]
-[ext_resource type="Texture2D" uid="uid://ydbmp42w4v8n" path="res://assets/Characters/Cowboy2_Run_8Dir/NW/NW_003.png" id="B_NW_3"]
-[ext_resource type="Texture2D" uid="uid://baf5wwn1o6lae" path="res://assets/Characters/Cowboy2_Run_8Dir/NW/NW_004.png" id="B_NW_4"]
-[ext_resource type="Texture2D" uid="uid://5riswcfqd0pm" path="res://assets/Characters/Cowboy2_Run_8Dir/NW/NW_005.png" id="B_NW_5"]
-[ext_resource type="Texture2D" uid="uid://da2igkmxufyc2" path="res://assets/Characters/Cowboy2_Run_8Dir/N/N_001.png" id="B_N_1"]
-[ext_resource type="Texture2D" uid="uid://birg4okr8di3x" path="res://assets/Characters/Cowboy2_Run_8Dir/N/N_002.png" id="B_N_2"]
-[ext_resource type="Texture2D" uid="uid://b7487rkkv1iko" path="res://assets/Characters/Cowboy2_Run_8Dir/N/N_003.png" id="B_N_3"]
-[ext_resource type="Texture2D" uid="uid://b0etsca7hkyad" path="res://assets/Characters/Cowboy2_Run_8Dir/N/N_004.png" id="B_N_4"]
-[ext_resource type="Texture2D" uid="uid://bwiibxfk0lunx" path="res://assets/Characters/Cowboy2_Run_8Dir/N/N_005.png" id="B_N_5"]
-[ext_resource type="Texture2D" uid="uid://jt5ff4ulkyk2" path="res://assets/Characters/Cowboy2_Run_8Dir/SE/SE_001.png" id="B_SE_1"]
-[ext_resource type="Texture2D" uid="uid://c7u2vyo2xgwvn" path="res://assets/Characters/Cowboy2_Run_8Dir/SE/SE_002.png" id="B_SE_2"]
-[ext_resource type="Texture2D" uid="uid://cyl7crm5iuyiq" path="res://assets/Characters/Cowboy2_Run_8Dir/SE/SE_003.png" id="B_SE_3"]
-[ext_resource type="Texture2D" uid="uid://5qriq6hagace" path="res://assets/Characters/Cowboy2_Run_8Dir/SE/SE_004.png" id="B_SE_4"]
-[ext_resource type="Texture2D" uid="uid://r2rcqhp4ycn7" path="res://assets/Characters/Cowboy2_Run_8Dir/SE/SE_005.png" id="B_SE_5"]
-[ext_resource type="Texture2D" uid="uid://c8scbgol610xe" path="res://assets/Characters/Cowboy2_Run_8Dir/SW/SW_001.png" id="B_SW_1"]
-[ext_resource type="Texture2D" uid="uid://dc8w12q224tb0" path="res://assets/Characters/Cowboy2_Run_8Dir/SW/SW_002.png" id="B_SW_2"]
-[ext_resource type="Texture2D" uid="uid://b73gl57c1uc5k" path="res://assets/Characters/Cowboy2_Run_8Dir/SW/SW_003.png" id="B_SW_3"]
-[ext_resource type="Texture2D" uid="uid://bww0pctrl4gwo" path="res://assets/Characters/Cowboy2_Run_8Dir/SW/SW_004.png" id="B_SW_4"]
-[ext_resource type="Texture2D" uid="uid://cgyy7f4hjvmjm" path="res://assets/Characters/Cowboy2_Run_8Dir/SW/SW_005.png" id="B_SW_5"]
-[ext_resource type="Texture2D" uid="uid://dhg2tukfund66" path="res://assets/Characters/Cowboy2_Run_8Dir/S/S_001.png" id="B_S_1"]
-[ext_resource type="Texture2D" uid="uid://rudiauyhay74" path="res://assets/Characters/Cowboy2_Run_8Dir/S/S_002.png" id="B_S_2"]
-[ext_resource type="Texture2D" uid="uid://c762h7opqxyeo" path="res://assets/Characters/Cowboy2_Run_8Dir/S/S_003.png" id="B_S_3"]
-[ext_resource type="Texture2D" uid="uid://cvaqndamhoh5y" path="res://assets/Characters/Cowboy2_Run_8Dir/S/S_004.png" id="B_S_4"]
-[ext_resource type="Texture2D" uid="uid://ml0jyhwm81ql" path="res://assets/Characters/Cowboy2_Run_8Dir/S/S_005.png" id="B_S_5"]
-[ext_resource type="Texture2D" uid="uid://ceh0xfoee76w3" path="res://assets/Characters/Cowboy2_Run_8Dir/W/W_001.png" id="B_W_1"]
-[ext_resource type="Texture2D" uid="uid://d1ud8snrbjm81" path="res://assets/Characters/Cowboy2_Run_8Dir/W/W_002.png" id="B_W_2"]
-[ext_resource type="Texture2D" uid="uid://qguchn2js7uf" path="res://assets/Characters/Cowboy2_Run_8Dir/W/W_003.png" id="B_W_3"]
-[ext_resource type="Texture2D" uid="uid://bcfcg2rwcuat5" path="res://assets/Characters/Cowboy2_Run_8Dir/W/W_004.png" id="B_W_4"]
-[ext_resource type="Texture2D" uid="uid://c5nwols6dla74" path="res://assets/Characters/Cowboy2_Run_8Dir/W/W_005.png" id="B_W_5"]
-[ext_resource type="Texture2D" uid="uid://c8wufewghuoiw" path="res://assets/Characters/Cowboy2_Run_Left_8Dir/E/E_001.png" id="L_E_1"]
-[ext_resource type="Texture2D" uid="uid://bwnu48perv853" path="res://assets/Characters/Cowboy2_Run_Left_8Dir/E/E_002.png" id="L_E_2"]
-[ext_resource type="Texture2D" uid="uid://cf2yynm1on7su" path="res://assets/Characters/Cowboy2_Run_Left_8Dir/E/E_003.png" id="L_E_3"]
-[ext_resource type="Texture2D" uid="uid://bejo4l6sjj573" path="res://assets/Characters/Cowboy2_Run_Left_8Dir/E/E_004.png" id="L_E_4"]
-[ext_resource type="Texture2D" uid="uid://cmakphk345ufr" path="res://assets/Characters/Cowboy2_Run_Left_8Dir/E/E_005.png" id="L_E_5"]
-[ext_resource type="Texture2D" uid="uid://8i5342lc4cce" path="res://assets/Characters/Cowboy2_Run_Left_8Dir/E/E_006.png" id="L_E_6"]
-[ext_resource type="Texture2D" uid="uid://comhxle34ot63" path="res://assets/Characters/Cowboy2_Run_Left_8Dir/NE/NE_001.png" id="L_NE_1"]
-[ext_resource type="Texture2D" uid="uid://bxegg1my0p7ym" path="res://assets/Characters/Cowboy2_Run_Left_8Dir/NE/NE_002.png" id="L_NE_2"]
-[ext_resource type="Texture2D" uid="uid://dn7oa3ur0mnuy" path="res://assets/Characters/Cowboy2_Run_Left_8Dir/NE/NE_003.png" id="L_NE_3"]
-[ext_resource type="Texture2D" uid="uid://daajuyfb3p130" path="res://assets/Characters/Cowboy2_Run_Left_8Dir/NE/NE_004.png" id="L_NE_4"]
-[ext_resource type="Texture2D" uid="uid://pqhlqgsps321" path="res://assets/Characters/Cowboy2_Run_Left_8Dir/NE/NE_005.png" id="L_NE_5"]
-[ext_resource type="Texture2D" uid="uid://1i3rh1l6mjqa" path="res://assets/Characters/Cowboy2_Run_Left_8Dir/NE/NE_006.png" id="L_NE_6"]
-[ext_resource type="Texture2D" uid="uid://c13010yktq1ls" path="res://assets/Characters/Cowboy2_Run_Left_8Dir/NW/NW_001.png" id="L_NW_1"]
-[ext_resource type="Texture2D" uid="uid://b2t4pgshvmwp3" path="res://assets/Characters/Cowboy2_Run_Left_8Dir/NW/NW_002.png" id="L_NW_2"]
-[ext_resource type="Texture2D" uid="uid://bhvcsksk5qpxc" path="res://assets/Characters/Cowboy2_Run_Left_8Dir/NW/NW_003.png" id="L_NW_3"]
-[ext_resource type="Texture2D" uid="uid://dqde8b12c4vr1" path="res://assets/Characters/Cowboy2_Run_Left_8Dir/NW/NW_004.png" id="L_NW_4"]
-[ext_resource type="Texture2D" uid="uid://cc72kvln631mg" path="res://assets/Characters/Cowboy2_Run_Left_8Dir/NW/NW_005.png" id="L_NW_5"]
-[ext_resource type="Texture2D" uid="uid://bsd4uscnfgeps" path="res://assets/Characters/Cowboy2_Run_Left_8Dir/NW/NW_006.png" id="L_NW_6"]
-[ext_resource type="Texture2D" uid="uid://4imclf8nxeh1" path="res://assets/Characters/Cowboy2_Run_Left_8Dir/N/N_001.png" id="L_N_1"]
-[ext_resource type="Texture2D" uid="uid://grvkfdabviau" path="res://assets/Characters/Cowboy2_Run_Left_8Dir/N/N_002.png" id="L_N_2"]
-[ext_resource type="Texture2D" uid="uid://dga22y2h5n1mc" path="res://assets/Characters/Cowboy2_Run_Left_8Dir/N/N_003.png" id="L_N_3"]
-[ext_resource type="Texture2D" uid="uid://c5ma06r1owb0b" path="res://assets/Characters/Cowboy2_Run_Left_8Dir/N/N_004.png" id="L_N_4"]
-[ext_resource type="Texture2D" uid="uid://c0a2sxtqqo57y" path="res://assets/Characters/Cowboy2_Run_Left_8Dir/N/N_005.png" id="L_N_5"]
-[ext_resource type="Texture2D" uid="uid://dqq5i7m7d2d4v" path="res://assets/Characters/Cowboy2_Run_Left_8Dir/N/N_006.png" id="L_N_6"]
-[ext_resource type="Texture2D" uid="uid://bfdaln544qbtm" path="res://assets/Characters/Cowboy2_Run_Left_8Dir/SE/SE_001.png" id="L_SE_1"]
-[ext_resource type="Texture2D" uid="uid://d3jeumlgyptwo" path="res://assets/Characters/Cowboy2_Run_Left_8Dir/SE/SE_002.png" id="L_SE_2"]
-[ext_resource type="Texture2D" uid="uid://cq11v1wk0aus1" path="res://assets/Characters/Cowboy2_Run_Left_8Dir/SE/SE_003.png" id="L_SE_3"]
-[ext_resource type="Texture2D" uid="uid://brv5rit3c1h43" path="res://assets/Characters/Cowboy2_Run_Left_8Dir/SE/SE_004.png" id="L_SE_4"]
-[ext_resource type="Texture2D" uid="uid://di5njbuv52ldf" path="res://assets/Characters/Cowboy2_Run_Left_8Dir/SE/SE_005.png" id="L_SE_5"]
-[ext_resource type="Texture2D" uid="uid://bp1ep8yb3tvni" path="res://assets/Characters/Cowboy2_Run_Left_8Dir/SE/SE_006.png" id="L_SE_6"]
-[ext_resource type="Texture2D" uid="uid://jkwcxp7vw4yl" path="res://assets/Characters/Cowboy2_Run_Left_8Dir/SW/SW_001.png" id="L_SW_1"]
-[ext_resource type="Texture2D" uid="uid://be6isonsqpihi" path="res://assets/Characters/Cowboy2_Run_Left_8Dir/SW/SW_002.png" id="L_SW_2"]
-[ext_resource type="Texture2D" uid="uid://bnahtyr8p7cxx" path="res://assets/Characters/Cowboy2_Run_Left_8Dir/SW/SW_003.png" id="L_SW_3"]
-[ext_resource type="Texture2D" uid="uid://dbpkewimua3mc" path="res://assets/Characters/Cowboy2_Run_Left_8Dir/SW/SW_004.png" id="L_SW_4"]
-[ext_resource type="Texture2D" uid="uid://dy86atnrg5053" path="res://assets/Characters/Cowboy2_Run_Left_8Dir/SW/SW_005.png" id="L_SW_5"]
-[ext_resource type="Texture2D" uid="uid://c6qdxpk73vypo" path="res://assets/Characters/Cowboy2_Run_Left_8Dir/SW/SW_006.png" id="L_SW_6"]
-[ext_resource type="Texture2D" uid="uid://c830mck5plv4x" path="res://assets/Characters/Cowboy2_Run_Left_8Dir/S/S_001.png" id="L_S_1"]
-[ext_resource type="Texture2D" uid="uid://cwgyi8oast56" path="res://assets/Characters/Cowboy2_Run_Left_8Dir/S/S_002.png" id="L_S_2"]
-[ext_resource type="Texture2D" uid="uid://wskiofyeogod" path="res://assets/Characters/Cowboy2_Run_Left_8Dir/S/S_003.png" id="L_S_3"]
-[ext_resource type="Texture2D" uid="uid://yo42rjv2rh4" path="res://assets/Characters/Cowboy2_Run_Left_8Dir/S/S_004.png" id="L_S_4"]
-[ext_resource type="Texture2D" uid="uid://x616b2r0iedy" path="res://assets/Characters/Cowboy2_Run_Left_8Dir/S/S_005.png" id="L_S_5"]
-[ext_resource type="Texture2D" uid="uid://l5x4pvuio46c" path="res://assets/Characters/Cowboy2_Run_Left_8Dir/S/S_006.png" id="L_S_6"]
-[ext_resource type="Texture2D" uid="uid://c8mn7jbue2bhr" path="res://assets/Characters/Cowboy2_Run_Left_8Dir/W/W_001.png" id="L_W_1"]
-[ext_resource type="Texture2D" uid="uid://57kcenpmbish" path="res://assets/Characters/Cowboy2_Run_Left_8Dir/W/W_002.png" id="L_W_2"]
-[ext_resource type="Texture2D" uid="uid://bb6rdku1crbfv" path="res://assets/Characters/Cowboy2_Run_Left_8Dir/W/W_003.png" id="L_W_3"]
-[ext_resource type="Texture2D" uid="uid://ck8hflnrkwffk" path="res://assets/Characters/Cowboy2_Run_Left_8Dir/W/W_004.png" id="L_W_4"]
-[ext_resource type="Texture2D" uid="uid://g3ejb8cdrdle" path="res://assets/Characters/Cowboy2_Run_Left_8Dir/W/W_005.png" id="L_W_5"]
-[ext_resource type="Texture2D" uid="uid://0axudxhy1qsc" path="res://assets/Characters/Cowboy2_Run_Left_8Dir/W/W_006.png" id="L_W_6"]
-[ext_resource type="Texture2D" uid="uid://bvnkjh26p1fdh" path="res://assets/Characters/Cowboy2_Run_Right/E/E_001.png" id="R_E_1"]
-[ext_resource type="Texture2D" uid="uid://ciy23vbjptlfn" path="res://assets/Characters/Cowboy2_Run_Right/E/E_002.png" id="R_E_2"]
-[ext_resource type="Texture2D" uid="uid://bchnhokoe0cm5" path="res://assets/Characters/Cowboy2_Run_Right/E/E_003.png" id="R_E_3"]
-[ext_resource type="Texture2D" uid="uid://32emcamiutc5" path="res://assets/Characters/Cowboy2_Run_Right/E/E_004.png" id="R_E_4"]
-[ext_resource type="Texture2D" uid="uid://dxis3ptedy5du" path="res://assets/Characters/Cowboy2_Run_Right/E/E_005.png" id="R_E_5"]
-[ext_resource type="Texture2D" uid="uid://b6x46daireaqy" path="res://assets/Characters/Cowboy2_Run_Right/E/E_006.png" id="R_E_6"]
-[ext_resource type="Texture2D" uid="uid://bs6mmkjfa7ffi" path="res://assets/Characters/Cowboy2_Run_Right/NE/NE_001.png" id="R_NE_1"]
-[ext_resource type="Texture2D" uid="uid://gchgsn2bfry0" path="res://assets/Characters/Cowboy2_Run_Right/NE/NE_002.png" id="R_NE_2"]
-[ext_resource type="Texture2D" uid="uid://0jw65totgb24" path="res://assets/Characters/Cowboy2_Run_Right/NE/NE_003.png" id="R_NE_3"]
-[ext_resource type="Texture2D" uid="uid://f7op4ieppm2o" path="res://assets/Characters/Cowboy2_Run_Right/NE/NE_004.png" id="R_NE_4"]
-[ext_resource type="Texture2D" uid="uid://bp255a2rxnuk7" path="res://assets/Characters/Cowboy2_Run_Right/NE/NE_005.png" id="R_NE_5"]
-[ext_resource type="Texture2D" uid="uid://pef8bc0l63s5" path="res://assets/Characters/Cowboy2_Run_Right/NE/NE_006.png" id="R_NE_6"]
-[ext_resource type="Texture2D" uid="uid://cbbnj6mikoyn7" path="res://assets/Characters/Cowboy2_Run_Right/NW/NW_001.png" id="R_NW_1"]
-[ext_resource type="Texture2D" uid="uid://bwxeclsia8mh2" path="res://assets/Characters/Cowboy2_Run_Right/NW/NW_002.png" id="R_NW_2"]
-[ext_resource type="Texture2D" uid="uid://b1251nfmas6nc" path="res://assets/Characters/Cowboy2_Run_Right/NW/NW_003.png" id="R_NW_3"]
-[ext_resource type="Texture2D" uid="uid://b1k2crovxxq5x" path="res://assets/Characters/Cowboy2_Run_Right/NW/NW_004.png" id="R_NW_4"]
-[ext_resource type="Texture2D" uid="uid://oufv4xq3edjn" path="res://assets/Characters/Cowboy2_Run_Right/NW/NW_005.png" id="R_NW_5"]
-[ext_resource type="Texture2D" uid="uid://bx52rt2ggx3iw" path="res://assets/Characters/Cowboy2_Run_Right/NW/NW_006.png" id="R_NW_6"]
-[ext_resource type="Texture2D" uid="uid://bwqexrf2g66vt" path="res://assets/Characters/Cowboy2_Run_Right/N/N_001.png" id="R_N_1"]
-[ext_resource type="Texture2D" uid="uid://cy7ufkjhtcfxx" path="res://assets/Characters/Cowboy2_Run_Right/N/N_002.png" id="R_N_2"]
-[ext_resource type="Texture2D" uid="uid://dxmd8g3bcswl1" path="res://assets/Characters/Cowboy2_Run_Right/N/N_003.png" id="R_N_3"]
-[ext_resource type="Texture2D" uid="uid://bnw8svv8kep3k" path="res://assets/Characters/Cowboy2_Run_Right/N/N_004.png" id="R_N_4"]
-[ext_resource type="Texture2D" uid="uid://entelfternn5" path="res://assets/Characters/Cowboy2_Run_Right/N/N_005.png" id="R_N_5"]
-[ext_resource type="Texture2D" uid="uid://s7haacycinsu" path="res://assets/Characters/Cowboy2_Run_Right/N/N_006.png" id="R_N_6"]
-[ext_resource type="Texture2D" uid="uid://d2ys6hutt5kjx" path="res://assets/Characters/Cowboy2_Run_Right/SE/SE_001.png" id="R_SE_1"]
-[ext_resource type="Texture2D" uid="uid://iiw0jkdjh5oh" path="res://assets/Characters/Cowboy2_Run_Right/SE/SE_002.png" id="R_SE_2"]
-[ext_resource type="Texture2D" uid="uid://ddb3et8cwjot" path="res://assets/Characters/Cowboy2_Run_Right/SE/SE_003.png" id="R_SE_3"]
-[ext_resource type="Texture2D" uid="uid://42lr3odbn1pw" path="res://assets/Characters/Cowboy2_Run_Right/SE/SE_004.png" id="R_SE_4"]
-[ext_resource type="Texture2D" uid="uid://cr3kjbsj6p3rk" path="res://assets/Characters/Cowboy2_Run_Right/SE/SE_005.png" id="R_SE_5"]
-[ext_resource type="Texture2D" uid="uid://m3wsdvkeekj3" path="res://assets/Characters/Cowboy2_Run_Right/SE/SE_006.png" id="R_SE_6"]
-[ext_resource type="Texture2D" uid="uid://cvht1eu3fvhl1" path="res://assets/Characters/Cowboy2_Run_Right/SW/SW_001.png" id="R_SW_1"]
-[ext_resource type="Texture2D" uid="uid://cpopeunfcn66k" path="res://assets/Characters/Cowboy2_Run_Right/SW/SW_002.png" id="R_SW_2"]
-[ext_resource type="Texture2D" uid="uid://bhlr02gvu7qcv" path="res://assets/Characters/Cowboy2_Run_Right/SW/SW_003.png" id="R_SW_3"]
-[ext_resource type="Texture2D" uid="uid://juwn3ix2hedj" path="res://assets/Characters/Cowboy2_Run_Right/SW/SW_004.png" id="R_SW_4"]
-[ext_resource type="Texture2D" uid="uid://dxn23j2ntcsvy" path="res://assets/Characters/Cowboy2_Run_Right/SW/SW_005.png" id="R_SW_5"]
-[ext_resource type="Texture2D" uid="uid://b1cmx3bajfar5" path="res://assets/Characters/Cowboy2_Run_Right/SW/SW_006.png" id="R_SW_6"]
-[ext_resource type="Texture2D" uid="uid://mhg2k752kxp4" path="res://assets/Characters/Cowboy2_Run_Right/S/S_001.png" id="R_S_1"]
-[ext_resource type="Texture2D" uid="uid://c45bdffdqtxqq" path="res://assets/Characters/Cowboy2_Run_Right/S/S_002.png" id="R_S_2"]
-[ext_resource type="Texture2D" uid="uid://bmswakqgu0ypx" path="res://assets/Characters/Cowboy2_Run_Right/S/S_003.png" id="R_S_3"]
-[ext_resource type="Texture2D" uid="uid://c2ltq0fr37ai6" path="res://assets/Characters/Cowboy2_Run_Right/S/S_004.png" id="R_S_4"]
-[ext_resource type="Texture2D" uid="uid://ckfhialxdn1ou" path="res://assets/Characters/Cowboy2_Run_Right/S/S_005.png" id="R_S_5"]
-[ext_resource type="Texture2D" uid="uid://c056bvlm30jm1" path="res://assets/Characters/Cowboy2_Run_Right/S/S_006.png" id="R_S_6"]
-[ext_resource type="Texture2D" uid="uid://bun2p1250fqft" path="res://assets/Characters/Cowboy2_Run_Right/W/W_001.png" id="R_W_1"]
-[ext_resource type="Texture2D" uid="uid://bcyxcu8usjtw" path="res://assets/Characters/Cowboy2_Run_Right/W/W_002.png" id="R_W_2"]
-[ext_resource type="Texture2D" uid="uid://cgpxntbh60uem" path="res://assets/Characters/Cowboy2_Run_Right/W/W_003.png" id="R_W_3"]
-[ext_resource type="Texture2D" uid="uid://coixi5lyple0a" path="res://assets/Characters/Cowboy2_Run_Right/W/W_004.png" id="R_W_4"]
-[ext_resource type="Texture2D" uid="uid://bjcjlbvhs1y8f" path="res://assets/Characters/Cowboy2_Run_Right/W/W_005.png" id="R_W_5"]
-[ext_resource type="Texture2D" uid="uid://duepypci7fnnb" path="res://assets/Characters/Cowboy2_Run_Right/W/W_006.png" id="R_W_6"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_Run_8Dir/E/E_001.png" id="t_0"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_Run_8Dir/E/E_002.png" id="t_1"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_Run_8Dir/E/E_003.png" id="t_2"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_Run_8Dir/E/E_004.png" id="t_3"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_Run_8Dir/E/E_005.png" id="t_4"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_Run_8Dir/E/E_006.png" id="t_5"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_Run_Left_8Dir/N/N_001.png" id="t_6"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_Run_Left_8Dir/N/N_002.png" id="t_7"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_Run_Left_8Dir/N/N_003.png" id="t_8"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_Run_Left_8Dir/N/N_004.png" id="t_9"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_Run_Left_8Dir/N/N_005.png" id="t_10"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_Run_Left_8Dir/N/N_006.png" id="t_11"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_Run_Right/S/S_001.png" id="t_12"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_Run_Right/S/S_002.png" id="t_13"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_Run_Right/S/S_003.png" id="t_14"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_Run_Right/S/S_004.png" id="t_15"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_Run_Right/S/S_005.png" id="t_16"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_Run_Right/S/S_006.png" id="t_17"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_Run_8Dir/NE/NE_001.png" id="t_18"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_Run_8Dir/NE/NE_002.png" id="t_19"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_Run_8Dir/NE/NE_003.png" id="t_20"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_Run_8Dir/NE/NE_004.png" id="t_21"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_Run_8Dir/NE/NE_005.png" id="t_22"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_Run_8Dir/NE/NE_006.png" id="t_23"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_Run_Left_8Dir/NW/NW_001.png" id="t_24"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_Run_Left_8Dir/NW/NW_002.png" id="t_25"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_Run_Left_8Dir/NW/NW_003.png" id="t_26"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_Run_Left_8Dir/NW/NW_004.png" id="t_27"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_Run_Left_8Dir/NW/NW_005.png" id="t_28"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_Run_Left_8Dir/NW/NW_006.png" id="t_29"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_Run_Right/SE/SE_001.png" id="t_30"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_Run_Right/SE/SE_002.png" id="t_31"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_Run_Right/SE/SE_003.png" id="t_32"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_Run_Right/SE/SE_004.png" id="t_33"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_Run_Right/SE/SE_005.png" id="t_34"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_Run_Right/SE/SE_006.png" id="t_35"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_Run_Right/NE/NE_001.png" id="t_36"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_Run_Right/NE/NE_002.png" id="t_37"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_Run_Right/NE/NE_003.png" id="t_38"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_Run_Right/NE/NE_004.png" id="t_39"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_Run_Right/NE/NE_005.png" id="t_40"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_Run_Right/NE/NE_006.png" id="t_41"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_Run_8Dir/NW/NW_001.png" id="t_42"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_Run_8Dir/NW/NW_002.png" id="t_43"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_Run_8Dir/NW/NW_003.png" id="t_44"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_Run_8Dir/NW/NW_004.png" id="t_45"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_Run_8Dir/NW/NW_005.png" id="t_46"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_Run_8Dir/NW/NW_006.png" id="t_47"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_Run_Left_8Dir/SW/SW_001.png" id="t_48"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_Run_Left_8Dir/SW/SW_002.png" id="t_49"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_Run_Left_8Dir/SW/SW_003.png" id="t_50"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_Run_Left_8Dir/SW/SW_004.png" id="t_51"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_Run_Left_8Dir/SW/SW_005.png" id="t_52"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_Run_Left_8Dir/SW/SW_006.png" id="t_53"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_Run_Right/E/E_001.png" id="t_54"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_Run_Right/E/E_002.png" id="t_55"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_Run_Right/E/E_003.png" id="t_56"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_Run_Right/E/E_004.png" id="t_57"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_Run_Right/E/E_005.png" id="t_58"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_Run_Right/E/E_006.png" id="t_59"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_Run_8Dir/N/N_001.png" id="t_60"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_Run_8Dir/N/N_002.png" id="t_61"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_Run_8Dir/N/N_003.png" id="t_62"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_Run_8Dir/N/N_004.png" id="t_63"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_Run_8Dir/N/N_005.png" id="t_64"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_Run_8Dir/N/N_006.png" id="t_65"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_Run_Left_8Dir/W/W_001.png" id="t_66"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_Run_Left_8Dir/W/W_002.png" id="t_67"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_Run_Left_8Dir/W/W_003.png" id="t_68"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_Run_Left_8Dir/W/W_004.png" id="t_69"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_Run_Left_8Dir/W/W_005.png" id="t_70"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_Run_Left_8Dir/W/W_006.png" id="t_71"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_Run_Left_8Dir/NE/NE_001.png" id="t_72"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_Run_Left_8Dir/NE/NE_002.png" id="t_73"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_Run_Left_8Dir/NE/NE_003.png" id="t_74"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_Run_Left_8Dir/NE/NE_004.png" id="t_75"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_Run_Left_8Dir/NE/NE_005.png" id="t_76"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_Run_Left_8Dir/NE/NE_006.png" id="t_77"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_Run_8Dir/SE/SE_001.png" id="t_78"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_Run_8Dir/SE/SE_002.png" id="t_79"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_Run_8Dir/SE/SE_003.png" id="t_80"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_Run_8Dir/SE/SE_004.png" id="t_81"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_Run_8Dir/SE/SE_005.png" id="t_82"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_Run_8Dir/SE/SE_006.png" id="t_83"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_Run_Right/SW/SW_001.png" id="t_84"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_Run_Right/SW/SW_002.png" id="t_85"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_Run_Right/SW/SW_003.png" id="t_86"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_Run_Right/SW/SW_004.png" id="t_87"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_Run_Right/SW/SW_005.png" id="t_88"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_Run_Right/SW/SW_006.png" id="t_89"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_Run_Right/NW/NW_001.png" id="t_90"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_Run_Right/NW/NW_002.png" id="t_91"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_Run_Right/NW/NW_003.png" id="t_92"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_Run_Right/NW/NW_004.png" id="t_93"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_Run_Right/NW/NW_005.png" id="t_94"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_Run_Right/NW/NW_006.png" id="t_95"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_Run_Left_8Dir/SE/SE_001.png" id="t_96"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_Run_Left_8Dir/SE/SE_002.png" id="t_97"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_Run_Left_8Dir/SE/SE_003.png" id="t_98"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_Run_Left_8Dir/SE/SE_004.png" id="t_99"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_Run_Left_8Dir/SE/SE_005.png" id="t_100"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_Run_Left_8Dir/SE/SE_006.png" id="t_101"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_Run_8Dir/SW/SW_001.png" id="t_102"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_Run_8Dir/SW/SW_002.png" id="t_103"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_Run_8Dir/SW/SW_003.png" id="t_104"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_Run_8Dir/SW/SW_004.png" id="t_105"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_Run_8Dir/SW/SW_005.png" id="t_106"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_Run_8Dir/SW/SW_006.png" id="t_107"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_Run_Left_8Dir/E/E_001.png" id="t_108"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_Run_Left_8Dir/E/E_002.png" id="t_109"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_Run_Left_8Dir/E/E_003.png" id="t_110"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_Run_Left_8Dir/E/E_004.png" id="t_111"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_Run_Left_8Dir/E/E_005.png" id="t_112"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_Run_Left_8Dir/E/E_006.png" id="t_113"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_Run_8Dir/S/S_001.png" id="t_114"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_Run_8Dir/S/S_002.png" id="t_115"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_Run_8Dir/S/S_003.png" id="t_116"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_Run_8Dir/S/S_004.png" id="t_117"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_Run_8Dir/S/S_005.png" id="t_118"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_Run_8Dir/S/S_006.png" id="t_119"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_Run_Right/W/W_001.png" id="t_120"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_Run_Right/W/W_002.png" id="t_121"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_Run_Right/W/W_003.png" id="t_122"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_Run_Right/W/W_004.png" id="t_123"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_Run_Right/W/W_005.png" id="t_124"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_Run_Right/W/W_006.png" id="t_125"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_Run_Right/N/N_001.png" id="t_126"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_Run_Right/N/N_002.png" id="t_127"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_Run_Right/N/N_003.png" id="t_128"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_Run_Right/N/N_004.png" id="t_129"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_Run_Right/N/N_005.png" id="t_130"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_Run_Right/N/N_006.png" id="t_131"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_Run_Left_8Dir/S/S_001.png" id="t_132"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_Run_Left_8Dir/S/S_002.png" id="t_133"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_Run_Left_8Dir/S/S_003.png" id="t_134"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_Run_Left_8Dir/S/S_004.png" id="t_135"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_Run_Left_8Dir/S/S_005.png" id="t_136"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_Run_Left_8Dir/S/S_006.png" id="t_137"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_Run_8Dir/W/W_001.png" id="t_138"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_Run_8Dir/W/W_002.png" id="t_139"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_Run_8Dir/W/W_003.png" id="t_140"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_Run_8Dir/W/W_004.png" id="t_141"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_Run_8Dir/W/W_005.png" id="t_142"]
+[ext_resource type="Texture2D" path="res://assets/Characters/Cowboy2_Run_8Dir/W/W_006.png" id="t_143"]
 
 [resource]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("B_E_1")
-}, {
-"duration": 1.0,
-"texture": ExtResource("B_E_2")
-}, {
-"duration": 1.0,
-"texture": ExtResource("B_E_3")
-}, {
-"duration": 1.0,
-"texture": ExtResource("B_E_4")
-}, {
-"duration": 1.0,
-"texture": ExtResource("B_E_5")
-}, {
-"duration": 1.0,
-"texture": ExtResource("6_ap7wx")
-}],
-"loop": 1,
+animations = [
+{
+"frames": [
+{"duration": 1.0, "texture": ExtResource("t_0")},
+{"duration": 1.0, "texture": ExtResource("t_1")},
+{"duration": 1.0, "texture": ExtResource("t_2")},
+{"duration": 1.0, "texture": ExtResource("t_3")},
+{"duration": 1.0, "texture": ExtResource("t_4")},
+{"duration": 1.0, "texture": ExtResource("t_5")}
+],
+"loop": true,
 "name": &"RunE_AimE",
 "speed": 8.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("L_N_1")
-}, {
-"duration": 1.0,
-"texture": ExtResource("L_N_2")
-}, {
-"duration": 1.0,
-"texture": ExtResource("L_N_3")
-}, {
-"duration": 1.0,
-"texture": ExtResource("L_N_4")
-}, {
-"duration": 1.0,
-"texture": ExtResource("L_N_5")
-}, {
-"duration": 1.0,
-"texture": ExtResource("L_N_6")
-}],
-"loop": 1,
+},
+{
+"frames": [
+{"duration": 1.0, "texture": ExtResource("t_6")},
+{"duration": 1.0, "texture": ExtResource("t_7")},
+{"duration": 1.0, "texture": ExtResource("t_8")},
+{"duration": 1.0, "texture": ExtResource("t_9")},
+{"duration": 1.0, "texture": ExtResource("t_10")},
+{"duration": 1.0, "texture": ExtResource("t_11")}
+],
+"loop": true,
 "name": &"RunE_AimN",
 "speed": 8.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("R_S_1")
-}, {
-"duration": 1.0,
-"texture": ExtResource("R_S_2")
-}, {
-"duration": 1.0,
-"texture": ExtResource("R_S_3")
-}, {
-"duration": 1.0,
-"texture": ExtResource("R_S_4")
-}, {
-"duration": 1.0,
-"texture": ExtResource("R_S_5")
-}, {
-"duration": 1.0,
-"texture": ExtResource("R_S_6")
-}],
-"loop": 1,
+},
+{
+"frames": [
+{"duration": 1.0, "texture": ExtResource("t_12")},
+{"duration": 1.0, "texture": ExtResource("t_13")},
+{"duration": 1.0, "texture": ExtResource("t_14")},
+{"duration": 1.0, "texture": ExtResource("t_15")},
+{"duration": 1.0, "texture": ExtResource("t_16")},
+{"duration": 1.0, "texture": ExtResource("t_17")}
+],
+"loop": true,
 "name": &"RunE_AimS",
 "speed": 8.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("B_NE_1")
-}, {
-"duration": 1.0,
-"texture": ExtResource("B_NE_2")
-}, {
-"duration": 1.0,
-"texture": ExtResource("B_NE_3")
-}, {
-"duration": 1.0,
-"texture": ExtResource("B_NE_4")
-}, {
-"duration": 1.0,
-"texture": ExtResource("B_NE_5")
-}, {
-"duration": 1.0,
-"texture": ExtResource("24_ajcex")
-}],
-"loop": 1,
+},
+{
+"frames": [
+{"duration": 1.0, "texture": ExtResource("t_18")},
+{"duration": 1.0, "texture": ExtResource("t_19")},
+{"duration": 1.0, "texture": ExtResource("t_20")},
+{"duration": 1.0, "texture": ExtResource("t_21")},
+{"duration": 1.0, "texture": ExtResource("t_22")},
+{"duration": 1.0, "texture": ExtResource("t_23")}
+],
+"loop": true,
 "name": &"RunNE_AimNE",
 "speed": 8.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("L_NW_1")
-}, {
-"duration": 1.0,
-"texture": ExtResource("L_NW_2")
-}, {
-"duration": 1.0,
-"texture": ExtResource("L_NW_3")
-}, {
-"duration": 1.0,
-"texture": ExtResource("L_NW_4")
-}, {
-"duration": 1.0,
-"texture": ExtResource("L_NW_5")
-}, {
-"duration": 1.0,
-"texture": ExtResource("L_NW_6")
-}],
-"loop": 1,
+},
+{
+"frames": [
+{"duration": 1.0, "texture": ExtResource("t_24")},
+{"duration": 1.0, "texture": ExtResource("t_25")},
+{"duration": 1.0, "texture": ExtResource("t_26")},
+{"duration": 1.0, "texture": ExtResource("t_27")},
+{"duration": 1.0, "texture": ExtResource("t_28")},
+{"duration": 1.0, "texture": ExtResource("t_29")}
+],
+"loop": true,
 "name": &"RunNE_AimNW",
 "speed": 8.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("R_SE_1")
-}, {
-"duration": 1.0,
-"texture": ExtResource("R_SE_2")
-}, {
-"duration": 1.0,
-"texture": ExtResource("R_SE_3")
-}, {
-"duration": 1.0,
-"texture": ExtResource("R_SE_4")
-}, {
-"duration": 1.0,
-"texture": ExtResource("R_SE_5")
-}, {
-"duration": 1.0,
-"texture": ExtResource("R_SE_6")
-}],
-"loop": 1,
+},
+{
+"frames": [
+{"duration": 1.0, "texture": ExtResource("t_30")},
+{"duration": 1.0, "texture": ExtResource("t_31")},
+{"duration": 1.0, "texture": ExtResource("t_32")},
+{"duration": 1.0, "texture": ExtResource("t_33")},
+{"duration": 1.0, "texture": ExtResource("t_34")},
+{"duration": 1.0, "texture": ExtResource("t_35")}
+],
+"loop": true,
 "name": &"RunNE_AimSE",
 "speed": 8.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("R_NE_1")
-}, {
-"duration": 1.0,
-"texture": ExtResource("R_NE_2")
-}, {
-"duration": 1.0,
-"texture": ExtResource("R_NE_3")
-}, {
-"duration": 1.0,
-"texture": ExtResource("R_NE_4")
-}, {
-"duration": 1.0,
-"texture": ExtResource("R_NE_5")
-}, {
-"duration": 1.0,
-"texture": ExtResource("R_NE_6")
-}],
-"loop": 1,
+},
+{
+"frames": [
+{"duration": 1.0, "texture": ExtResource("t_36")},
+{"duration": 1.0, "texture": ExtResource("t_37")},
+{"duration": 1.0, "texture": ExtResource("t_38")},
+{"duration": 1.0, "texture": ExtResource("t_39")},
+{"duration": 1.0, "texture": ExtResource("t_40")},
+{"duration": 1.0, "texture": ExtResource("t_41")}
+],
+"loop": true,
 "name": &"RunNW_AimNE",
 "speed": 8.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("B_NW_1")
-}, {
-"duration": 1.0,
-"texture": ExtResource("B_NW_2")
-}, {
-"duration": 1.0,
-"texture": ExtResource("B_NW_3")
-}, {
-"duration": 1.0,
-"texture": ExtResource("B_NW_4")
-}, {
-"duration": 1.0,
-"texture": ExtResource("B_NW_5")
-}, {
-"duration": 1.0,
-"texture": ExtResource("48_md3q5")
-}],
-"loop": 1,
+},
+{
+"frames": [
+{"duration": 1.0, "texture": ExtResource("t_42")},
+{"duration": 1.0, "texture": ExtResource("t_43")},
+{"duration": 1.0, "texture": ExtResource("t_44")},
+{"duration": 1.0, "texture": ExtResource("t_45")},
+{"duration": 1.0, "texture": ExtResource("t_46")},
+{"duration": 1.0, "texture": ExtResource("t_47")}
+],
+"loop": true,
 "name": &"RunNW_AimNW",
 "speed": 8.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("L_SW_1")
-}, {
-"duration": 1.0,
-"texture": ExtResource("L_SW_2")
-}, {
-"duration": 1.0,
-"texture": ExtResource("L_SW_3")
-}, {
-"duration": 1.0,
-"texture": ExtResource("L_SW_4")
-}, {
-"duration": 1.0,
-"texture": ExtResource("L_SW_5")
-}, {
-"duration": 1.0,
-"texture": ExtResource("L_SW_6")
-}],
-"loop": 1,
+},
+{
+"frames": [
+{"duration": 1.0, "texture": ExtResource("t_48")},
+{"duration": 1.0, "texture": ExtResource("t_49")},
+{"duration": 1.0, "texture": ExtResource("t_50")},
+{"duration": 1.0, "texture": ExtResource("t_51")},
+{"duration": 1.0, "texture": ExtResource("t_52")},
+{"duration": 1.0, "texture": ExtResource("t_53")}
+],
+"loop": true,
 "name": &"RunNW_AimSW",
 "speed": 8.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("R_E_1")
-}, {
-"duration": 1.0,
-"texture": ExtResource("R_E_2")
-}, {
-"duration": 1.0,
-"texture": ExtResource("R_E_3")
-}, {
-"duration": 1.0,
-"texture": ExtResource("R_E_4")
-}, {
-"duration": 1.0,
-"texture": ExtResource("R_E_5")
-}, {
-"duration": 1.0,
-"texture": ExtResource("R_E_6")
-}],
-"loop": 1,
+},
+{
+"frames": [
+{"duration": 1.0, "texture": ExtResource("t_54")},
+{"duration": 1.0, "texture": ExtResource("t_55")},
+{"duration": 1.0, "texture": ExtResource("t_56")},
+{"duration": 1.0, "texture": ExtResource("t_57")},
+{"duration": 1.0, "texture": ExtResource("t_58")},
+{"duration": 1.0, "texture": ExtResource("t_59")}
+],
+"loop": true,
 "name": &"RunN_AimE",
 "speed": 8.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("B_N_1")
-}, {
-"duration": 1.0,
-"texture": ExtResource("B_N_2")
-}, {
-"duration": 1.0,
-"texture": ExtResource("B_N_3")
-}, {
-"duration": 1.0,
-"texture": ExtResource("B_N_4")
-}, {
-"duration": 1.0,
-"texture": ExtResource("B_N_5")
-}, {
-"duration": 1.0,
-"texture": ExtResource("66_5np7m")
-}],
-"loop": 1,
+},
+{
+"frames": [
+{"duration": 1.0, "texture": ExtResource("t_60")},
+{"duration": 1.0, "texture": ExtResource("t_61")},
+{"duration": 1.0, "texture": ExtResource("t_62")},
+{"duration": 1.0, "texture": ExtResource("t_63")},
+{"duration": 1.0, "texture": ExtResource("t_64")},
+{"duration": 1.0, "texture": ExtResource("t_65")}
+],
+"loop": true,
 "name": &"RunN_AimN",
 "speed": 8.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("L_W_1")
-}, {
-"duration": 1.0,
-"texture": ExtResource("L_W_2")
-}, {
-"duration": 1.0,
-"texture": ExtResource("L_W_3")
-}, {
-"duration": 1.0,
-"texture": ExtResource("L_W_4")
-}, {
-"duration": 1.0,
-"texture": ExtResource("L_W_5")
-}, {
-"duration": 1.0,
-"texture": ExtResource("L_W_6")
-}],
-"loop": 1,
+},
+{
+"frames": [
+{"duration": 1.0, "texture": ExtResource("t_66")},
+{"duration": 1.0, "texture": ExtResource("t_67")},
+{"duration": 1.0, "texture": ExtResource("t_68")},
+{"duration": 1.0, "texture": ExtResource("t_69")},
+{"duration": 1.0, "texture": ExtResource("t_70")},
+{"duration": 1.0, "texture": ExtResource("t_71")}
+],
+"loop": true,
 "name": &"RunN_AimW",
 "speed": 8.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("L_NE_1")
-}, {
-"duration": 1.0,
-"texture": ExtResource("L_NE_2")
-}, {
-"duration": 1.0,
-"texture": ExtResource("L_NE_3")
-}, {
-"duration": 1.0,
-"texture": ExtResource("L_NE_4")
-}, {
-"duration": 1.0,
-"texture": ExtResource("L_NE_5")
-}, {
-"duration": 1.0,
-"texture": ExtResource("L_NE_6")
-}],
-"loop": 1,
+},
+{
+"frames": [
+{"duration": 1.0, "texture": ExtResource("t_72")},
+{"duration": 1.0, "texture": ExtResource("t_73")},
+{"duration": 1.0, "texture": ExtResource("t_74")},
+{"duration": 1.0, "texture": ExtResource("t_75")},
+{"duration": 1.0, "texture": ExtResource("t_76")},
+{"duration": 1.0, "texture": ExtResource("t_77")}
+],
+"loop": true,
 "name": &"RunSE_AimNE",
 "speed": 8.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("B_SE_1")
-}, {
-"duration": 1.0,
-"texture": ExtResource("B_SE_2")
-}, {
-"duration": 1.0,
-"texture": ExtResource("B_SE_3")
-}, {
-"duration": 1.0,
-"texture": ExtResource("B_SE_4")
-}, {
-"duration": 1.0,
-"texture": ExtResource("B_SE_5")
-}, {
-"duration": 1.0,
-"texture": ExtResource("84_cwdai")
-}],
-"loop": 1,
+},
+{
+"frames": [
+{"duration": 1.0, "texture": ExtResource("t_78")},
+{"duration": 1.0, "texture": ExtResource("t_79")},
+{"duration": 1.0, "texture": ExtResource("t_80")},
+{"duration": 1.0, "texture": ExtResource("t_81")},
+{"duration": 1.0, "texture": ExtResource("t_82")},
+{"duration": 1.0, "texture": ExtResource("t_83")}
+],
+"loop": true,
 "name": &"RunSE_AimSE",
 "speed": 8.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("R_SW_1")
-}, {
-"duration": 1.0,
-"texture": ExtResource("R_SW_2")
-}, {
-"duration": 1.0,
-"texture": ExtResource("R_SW_3")
-}, {
-"duration": 1.0,
-"texture": ExtResource("R_SW_4")
-}, {
-"duration": 1.0,
-"texture": ExtResource("R_SW_5")
-}, {
-"duration": 1.0,
-"texture": ExtResource("R_SW_6")
-}],
-"loop": 1,
+},
+{
+"frames": [
+{"duration": 1.0, "texture": ExtResource("t_84")},
+{"duration": 1.0, "texture": ExtResource("t_85")},
+{"duration": 1.0, "texture": ExtResource("t_86")},
+{"duration": 1.0, "texture": ExtResource("t_87")},
+{"duration": 1.0, "texture": ExtResource("t_88")},
+{"duration": 1.0, "texture": ExtResource("t_89")}
+],
+"loop": true,
 "name": &"RunSE_AimSW",
 "speed": 8.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("R_NW_1")
-}, {
-"duration": 1.0,
-"texture": ExtResource("R_NW_2")
-}, {
-"duration": 1.0,
-"texture": ExtResource("R_NW_3")
-}, {
-"duration": 1.0,
-"texture": ExtResource("R_NW_4")
-}, {
-"duration": 1.0,
-"texture": ExtResource("R_NW_5")
-}, {
-"duration": 1.0,
-"texture": ExtResource("R_NW_6")
-}],
-"loop": 1,
+},
+{
+"frames": [
+{"duration": 1.0, "texture": ExtResource("t_90")},
+{"duration": 1.0, "texture": ExtResource("t_91")},
+{"duration": 1.0, "texture": ExtResource("t_92")},
+{"duration": 1.0, "texture": ExtResource("t_93")},
+{"duration": 1.0, "texture": ExtResource("t_94")},
+{"duration": 1.0, "texture": ExtResource("t_95")}
+],
+"loop": true,
 "name": &"RunSW_AimNW",
 "speed": 8.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("L_SE_1")
-}, {
-"duration": 1.0,
-"texture": ExtResource("L_SE_2")
-}, {
-"duration": 1.0,
-"texture": ExtResource("L_SE_3")
-}, {
-"duration": 1.0,
-"texture": ExtResource("L_SE_4")
-}, {
-"duration": 1.0,
-"texture": ExtResource("L_SE_5")
-}, {
-"duration": 1.0,
-"texture": ExtResource("L_SE_6")
-}],
-"loop": 1,
+},
+{
+"frames": [
+{"duration": 1.0, "texture": ExtResource("t_96")},
+{"duration": 1.0, "texture": ExtResource("t_97")},
+{"duration": 1.0, "texture": ExtResource("t_98")},
+{"duration": 1.0, "texture": ExtResource("t_99")},
+{"duration": 1.0, "texture": ExtResource("t_100")},
+{"duration": 1.0, "texture": ExtResource("t_101")}
+],
+"loop": true,
 "name": &"RunSW_AimSE",
 "speed": 8.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("B_SW_1")
-}, {
-"duration": 1.0,
-"texture": ExtResource("B_SW_2")
-}, {
-"duration": 1.0,
-"texture": ExtResource("B_SW_3")
-}, {
-"duration": 1.0,
-"texture": ExtResource("B_SW_4")
-}, {
-"duration": 1.0,
-"texture": ExtResource("B_SW_5")
-}, {
-"duration": 1.0,
-"texture": ExtResource("108_ihnco")
-}],
-"loop": 1,
+},
+{
+"frames": [
+{"duration": 1.0, "texture": ExtResource("t_102")},
+{"duration": 1.0, "texture": ExtResource("t_103")},
+{"duration": 1.0, "texture": ExtResource("t_104")},
+{"duration": 1.0, "texture": ExtResource("t_105")},
+{"duration": 1.0, "texture": ExtResource("t_106")},
+{"duration": 1.0, "texture": ExtResource("t_107")}
+],
+"loop": true,
 "name": &"RunSW_AimSW",
 "speed": 8.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("L_E_1")
-}, {
-"duration": 1.0,
-"texture": ExtResource("L_E_2")
-}, {
-"duration": 1.0,
-"texture": ExtResource("L_E_3")
-}, {
-"duration": 1.0,
-"texture": ExtResource("L_E_4")
-}, {
-"duration": 1.0,
-"texture": ExtResource("L_E_5")
-}, {
-"duration": 1.0,
-"texture": ExtResource("L_E_6")
-}],
-"loop": 1,
+},
+{
+"frames": [
+{"duration": 1.0, "texture": ExtResource("t_108")},
+{"duration": 1.0, "texture": ExtResource("t_109")},
+{"duration": 1.0, "texture": ExtResource("t_110")},
+{"duration": 1.0, "texture": ExtResource("t_111")},
+{"duration": 1.0, "texture": ExtResource("t_112")},
+{"duration": 1.0, "texture": ExtResource("t_113")}
+],
+"loop": true,
 "name": &"RunS_AimE",
 "speed": 8.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("B_S_1")
-}, {
-"duration": 1.0,
-"texture": ExtResource("B_S_2")
-}, {
-"duration": 1.0,
-"texture": ExtResource("B_S_3")
-}, {
-"duration": 1.0,
-"texture": ExtResource("B_S_4")
-}, {
-"duration": 1.0,
-"texture": ExtResource("B_S_5")
-}, {
-"duration": 1.0,
-"texture": ExtResource("120_km1iq")
-}],
-"loop": 1,
+},
+{
+"frames": [
+{"duration": 1.0, "texture": ExtResource("t_114")},
+{"duration": 1.0, "texture": ExtResource("t_115")},
+{"duration": 1.0, "texture": ExtResource("t_116")},
+{"duration": 1.0, "texture": ExtResource("t_117")},
+{"duration": 1.0, "texture": ExtResource("t_118")},
+{"duration": 1.0, "texture": ExtResource("t_119")}
+],
+"loop": true,
 "name": &"RunS_AimS",
 "speed": 8.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("R_W_1")
-}, {
-"duration": 1.0,
-"texture": ExtResource("R_W_2")
-}, {
-"duration": 1.0,
-"texture": ExtResource("R_W_3")
-}, {
-"duration": 1.0,
-"texture": ExtResource("R_W_4")
-}, {
-"duration": 1.0,
-"texture": ExtResource("R_W_5")
-}, {
-"duration": 1.0,
-"texture": ExtResource("R_W_6")
-}],
-"loop": 1,
+},
+{
+"frames": [
+{"duration": 1.0, "texture": ExtResource("t_120")},
+{"duration": 1.0, "texture": ExtResource("t_121")},
+{"duration": 1.0, "texture": ExtResource("t_122")},
+{"duration": 1.0, "texture": ExtResource("t_123")},
+{"duration": 1.0, "texture": ExtResource("t_124")},
+{"duration": 1.0, "texture": ExtResource("t_125")}
+],
+"loop": true,
 "name": &"RunS_AimW",
 "speed": 8.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("R_N_1")
-}, {
-"duration": 1.0,
-"texture": ExtResource("R_N_2")
-}, {
-"duration": 1.0,
-"texture": ExtResource("R_N_3")
-}, {
-"duration": 1.0,
-"texture": ExtResource("R_N_4")
-}, {
-"duration": 1.0,
-"texture": ExtResource("R_N_5")
-}, {
-"duration": 1.0,
-"texture": ExtResource("R_N_6")
-}],
-"loop": 1,
+},
+{
+"frames": [
+{"duration": 1.0, "texture": ExtResource("t_126")},
+{"duration": 1.0, "texture": ExtResource("t_127")},
+{"duration": 1.0, "texture": ExtResource("t_128")},
+{"duration": 1.0, "texture": ExtResource("t_129")},
+{"duration": 1.0, "texture": ExtResource("t_130")},
+{"duration": 1.0, "texture": ExtResource("t_131")}
+],
+"loop": true,
 "name": &"RunW_AimN",
 "speed": 8.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("L_S_1")
-}, {
-"duration": 1.0,
-"texture": ExtResource("L_S_2")
-}, {
-"duration": 1.0,
-"texture": ExtResource("L_S_3")
-}, {
-"duration": 1.0,
-"texture": ExtResource("L_S_4")
-}, {
-"duration": 1.0,
-"texture": ExtResource("L_S_5")
-}, {
-"duration": 1.0,
-"texture": ExtResource("L_S_6")
-}],
-"loop": 1,
+},
+{
+"frames": [
+{"duration": 1.0, "texture": ExtResource("t_132")},
+{"duration": 1.0, "texture": ExtResource("t_133")},
+{"duration": 1.0, "texture": ExtResource("t_134")},
+{"duration": 1.0, "texture": ExtResource("t_135")},
+{"duration": 1.0, "texture": ExtResource("t_136")},
+{"duration": 1.0, "texture": ExtResource("t_137")}
+],
+"loop": true,
 "name": &"RunW_AimS",
 "speed": 8.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("B_W_1")
-}, {
-"duration": 1.0,
-"texture": ExtResource("B_W_2")
-}, {
-"duration": 1.0,
-"texture": ExtResource("B_W_3")
-}, {
-"duration": 1.0,
-"texture": ExtResource("B_W_4")
-}, {
-"duration": 1.0,
-"texture": ExtResource("B_W_5")
-}, {
-"duration": 1.0,
-"texture": ExtResource("144_55mq0")
-}],
-"loop": 1,
+},
+{
+"frames": [
+{"duration": 1.0, "texture": ExtResource("t_138")},
+{"duration": 1.0, "texture": ExtResource("t_139")},
+{"duration": 1.0, "texture": ExtResource("t_140")},
+{"duration": 1.0, "texture": ExtResource("t_141")},
+{"duration": 1.0, "texture": ExtResource("t_142")},
+{"duration": 1.0, "texture": ExtResource("t_143")}
+],
+"loop": true,
 "name": &"RunW_AimW",
 "speed": 8.0
-}]
+}
+]

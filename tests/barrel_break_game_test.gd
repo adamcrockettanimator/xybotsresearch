@@ -9,6 +9,7 @@ func _run() -> void:
 	await create_timer(0.8).timeout
 	var game = level.get_node("CoordinateFrameGame")
 	game.set_process(false)
+	game._start_clear_map_round()
 	game.bots_enabled = false
 	for index in range(1, game.player_joined.size()):
 		game.player_joined[index] = false
@@ -43,6 +44,7 @@ func _run() -> void:
 	game.world_hearts.clear()
 	game.world_barrel_guns.clear()
 	game.world_barrels.append({"id": 999999, "position": barrel_position})
+	game.active_wall_impact_smokes.clear()
 	var failures: Array[String] = []
 	seed(7469)
 	for hit in range(1, 4):
@@ -50,6 +52,8 @@ func _run() -> void:
 		game._spawn_pistol_shot(0)
 		for step in range(12):
 			game._process_combat(0.015)
+		if not game.active_wall_impact_smokes.is_empty():
+			failures.append("Barrel shot %d spawned impact smoke" % hit)
 		if hit == 1:
 			game._bind_player_context(0)
 			game._render_bound_player_context()
@@ -61,7 +65,7 @@ func _run() -> void:
 			var hidden_smoke: Array[Sprite2D] = []
 			for key in nodes:
 				var node: Sprite2D = nodes[key]
-				if node.visible and (String(key).begins_with("muzzle_smoke_") or String(key).begins_with("wall_smoke_")):
+				if node.visible and String(key).begins_with("muzzle_smoke_"):
 					node.visible = false
 					hidden_smoke.append(node)
 			for debris in game.active_wall_debris:
@@ -99,31 +103,18 @@ func _run() -> void:
 		failures.append("Actual barrel break did not throw a visible pickup")
 	if game.active_wall_debris.filter(func(d): return bool(d.get("barrel_fragment", false))).size() != 14:
 		failures.append("Break did not spawn its 14 wood and metal chunks")
-	if game.active_wall_impact_smokes.size() < 5:
-		failures.append("Break smoke was not spawned")
 	for hole in game.active_wall_bullet_holes:
 		if int(hole.get("barrel_id", -1)) == 999999:
 			failures.append("Broken barrel left a floating bullet hole")
-	game.active_muzzle_smoke_particles.clear() # Isolate material dust from the shooter's separate muzzle smoke.
+	game.active_muzzle_smoke_particles.clear() # Isolate barrel debris from the shooter's muzzle smoke.
 	game._bind_player_context(0)
 	game._render_bound_player_context()
 	await process_frame
 	var image_path := OS.get_environment("TEMP").path_join("xybots_barrel_break_test.png")
 	root.get_texture().get_image().save_png(image_path)
 	# Inspect the real renderer's material and sprite colors, not just the sampler.
-	var visible_smoke := 0
 	var visible_debris := 0
 	var nodes: Dictionary = game.player_views[0]["combat_nodes"]
-	for smoke in game.active_wall_impact_smokes:
-		if not bool(smoke.get("barrel_hit", false)): continue
-		var node: Sprite2D = nodes.get("wall_smoke_%d" % int(smoke["id"]))
-		if node == null or not node.visible: continue
-		visible_smoke += 1
-		var palette: Array[Color] = game._barrel_surface_colors_for_current_view(smoke)
-		var expected: Color = palette[int(smoke["color_sample_index"]) % 4]
-		var actual: Color = node.material.get_shader_parameter("tint_color")
-		expected.a = actual.a
-		if not expected.is_equal_approx(actual): failures.append("Barrel smoke did not use its surface sample")
 	for debris in game.active_wall_debris:
 		if not bool(debris.get("barrel_hit", false)): continue
 		var node: Sprite2D = nodes.get("wall_debris_%d" % int(debris["id"]))
@@ -144,14 +135,14 @@ func _run() -> void:
 			var expected: Color = palette[int(debris["color_sample_index"]) % 4]
 			expected.a = node.self_modulate.a
 			if not expected.is_equal_approx(node.self_modulate): failures.append("Large barrel splinter did not use its surface sample")
-	if visible_smoke == 0 or visible_debris == 0:
-		failures.append("Could not inspect visible barrel smoke and splinters")
+	if visible_debris == 0:
+		failures.append("Could not inspect visible barrel splinters")
 	# Substitute a synthetic recolored source in memory, forcing the real renderer
-	# to show that both effect types follow the current sprite rather than constants.
+	# to show that both sizes of splinter follow the current sprite palette.
 	var texture: Texture2D = game._barrel_texture_for_current_camera()
 	var texture_id := texture.get_instance_id()
-	var original_image: Image = game.barrel_source_images[texture_id]
 	var actual_extremes: Array[Color] = game._barrel_small_splinter_palette()
+	var original_image: Image = game.barrel_source_images[texture_id]
 	for y in range(original_image.get_height()):
 		for x in range(original_image.get_width()):
 			var source_color := original_image.get_pixel(x, y)
@@ -169,33 +160,24 @@ func _run() -> void:
 	game.barrel_small_splinter_textures.clear()
 	game.wall_debris_color_cache.clear()
 	game.wall_debris_render_cache.clear()
-	game.wall_impact_smoke_render_cache.clear()
 	game._render_bound_player_context()
 	await process_frame
-	var recolored_smoke := 0
 	var recolored_debris := 0
-	for smoke in game.active_wall_impact_smokes:
-		if not bool(smoke.get("barrel_hit", false)): continue
-		var node: Sprite2D = nodes.get("wall_smoke_%d" % int(smoke["id"]))
-		if node == null or not node.visible: continue
-		var actual: Color = node.material.get_shader_parameter("tint_color")
-		if absf(actual.g - 0.8) < 0.01 and absf(actual.b - 0.9) < 0.01: recolored_smoke += 1
 	for debris in game.active_wall_debris:
 		if not bool(debris.get("barrel_hit", false)): continue
 		var node: Sprite2D = nodes.get("wall_debris_%d" % int(debris["id"]))
 		if node == null or not node.visible: continue
 		var rendered_color: Color = node.texture.get_image().get_pixel(1, 1) if not bool(debris.get("barrel_fragment", false)) else node.self_modulate
 		if absf(rendered_color.g - 0.8) < 0.01 and absf(rendered_color.b - 0.9) < 0.01: recolored_debris += 1
-	if recolored_smoke != visible_smoke or recolored_debris != visible_debris:
-		failures.append("Effects did not follow a changed barrel source palette")
+	if recolored_debris != visible_debris:
+		failures.append("Splinters did not follow a changed barrel source palette")
 	game.barrel_source_images[texture_id] = original_image
 	game.barrel_surface_color_cache.clear()
 	game.barrel_small_splinter_palettes.clear()
 	game.barrel_small_splinter_textures.clear()
 	game.wall_debris_color_cache.clear()
 	game.wall_debris_render_cache.clear()
-	game.wall_impact_smoke_render_cache.clear()
-	print("Visible barrel smoke=", visible_smoke, " debris=", visible_debris, " recolored=", recolored_smoke, "/", recolored_debris)
+	print("Visible barrel debris=", visible_debris, " recolored=", recolored_debris)
 	var saw_settled := false
 	for step in range(90):
 		game._process_combat(0.01)

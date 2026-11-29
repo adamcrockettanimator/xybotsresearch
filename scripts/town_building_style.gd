@@ -252,7 +252,9 @@ func _gable_porch_members() -> Array[Dictionary]:
 	for side: float in [-1.0, 1.0]:
 		var x := left + half_post if side < 0.0 else right - half_post
 		var post := Vector2(x, post_y)
-		members.append(_timber(post - Vector2(half_post, 0.0), post + Vector2(half_post, 0.0), 0.0, low + 0.0075, post_width))
+		var support := _timber(post - Vector2(half_post, 0.0), post + Vector2(half_post, 0.0), 0.0, low + 0.0075, post_width)
+		support["porch_post"] = true
+		members.append(support)
 		var toe := Vector2(x - side * (half_post - 0.001), post_y)
 		var shoulder := Vector2(x - side * 0.166, post_y)
 		var brace := _timber(toe, shoulder, 0.526, beam_bottom, 0.0205)
@@ -287,12 +289,23 @@ func _gable_porch_members() -> Array[Dictionary]:
 	var rail: Dictionary = porch_rail_spans()[1 if faces_south else 0]
 	var a: Vector2 = rail["a"]
 	var b: Vector2 = rail["b"]
-	members.append(_timber(a, b, 0.275, 0.30, post_width))
+	var handrail := _timber(a, b, 0.275, porch_rail_top(), post_width)
+	handrail["porch_guard"] = true
+	members.append(handrail)
 	var inward := 1.0 if faces_south else -1.0
 	for offset: float in [0.014, 0.25]:
 		var center := Vector2(middle + inward * offset, post_y)
-		members.append(_timber(center - Vector2(0.014, 0.0), center + Vector2(0.014, 0.0), FLOOR_HEIGHT, 0.275, 0.025))
+		var baluster := _timber(center - Vector2(0.014, 0.0), center + Vector2(0.014, 0.0), FLOOR_HEIGHT, handrail["bottom"], 0.025)
+		baluster["porch_guard"] = true
+		members.append(baluster)
 	return members
+
+
+static func porch_timber_corners(member: Dictionary) -> PackedVector2Array:
+	var a: Vector2 = member["a"]
+	var b: Vector2 = member["b"]
+	var half_depth := Vector2(0.0, float(member["thickness"]) * 0.5)
+	return PackedVector2Array([a - half_depth, b - half_depth, b + half_depth, a + half_depth])
 
 
 func _timber(a: Vector2, b: Vector2, bottom: float, top: float, thickness: float) -> Dictionary:
@@ -392,6 +405,7 @@ func door_leaf_spans(open_doors: Dictionary) -> Array[Dictionary]:
 				"close_door": id if absf(swing) >= 0.999 else ""}
 			if blueprint_gable:
 				leaf["visual_bottom"] = coffee_kit.gable_door_sill
+				leaf["gable_door_building"] = self
 				leaf["gable_door_kit"] = coffee_kit
 				leaf["gable_knob_uv"] = coffee_kit.gable_front_knob if front else coffee_kit.gable_rear_knob
 				leaf["gable_knob_normal"] = Vector2(door.z, door.w).rotated(angle)

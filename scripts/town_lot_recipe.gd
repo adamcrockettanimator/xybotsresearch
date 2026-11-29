@@ -6,6 +6,7 @@ class_name TownLotRecipe
 @export var faces_south := false
 @export var blueprint_gable := false
 @export var prototype_yard := false
+@export var high_back_bench := false
 @export_range(0, 2) var porch_cells := 1
 ## Interior rectangles in lot-local cells. The space around them is circulation.
 @export var rooms: Array[Rect2i] = []

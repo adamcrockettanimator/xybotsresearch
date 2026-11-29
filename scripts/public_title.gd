@@ -1,16 +1,21 @@
 extends "res://scripts/grudge_title_menu.gd"
 
+const PUBLIC_ARENA := "res://gable_coffee_recording.tscn"
+const MobileControls = preload("res://scripts/mobile_controls.gd")
+
 var starting := false
 var rotation_prompt: Label
 
 var headline_font: FontFile
 var body_font: Font
 var feedback_button: Button
+var public_arena_resource: PackedScene
+var arena_load_requested := false
 
 func _ready() -> void:
 	get_tree().set_meta("grudge_public_build", true)
 	get_window().content_scale_aspect = Window.CONTENT_SCALE_ASPECT_EXPAND
-	if preload("res://scripts/mobile_controls.gd").available():
+	if MobileControls.available():
 		get_tree().set_meta("grudge_mobile_wide", true)
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	var music := MusicAccess.get_player(get_tree())
@@ -34,6 +39,9 @@ func _ready() -> void:
 	feedback_button.pressed.connect(_open_title_feedback)
 	resized.connect(_rebuild_broadside)
 	_rebuild_broadside()
+	# Load while the player reads the controls; keep the title responsive while
+	# the character textures and gameplay scripts are read from disk.
+	arena_load_requested = ResourceLoader.load_threaded_request(PUBLIC_ARENA) == OK
 
 func _rebuild_broadside() -> void:
 	if headline_font == null or feedback_button == null:
@@ -51,6 +59,7 @@ func _rebuild_broadside() -> void:
 	_add_print_details(page)
 	# Expand the paper to the viewport while keeping comfortable line lengths.
 	var page_size := get_viewport_rect().size
+	var mobile := MobileControls.available()
 	var content_width := minf(page_size.x - 140.0, 1200.0)
 	var left := (page_size.x - content_width) * 0.5
 	var stacked := page_size.y >= 1150.0 and page_size.y > page_size.x
@@ -66,7 +75,8 @@ func _rebuild_broadside() -> void:
 	_print_rule(page, left, top + 105, left + content_width, 3)
 	var start := Button.new()
 	start.name = "PlayButton"
-	start.text = "TAP TO PLAY" if preload("res://scripts/mobile_controls.gd").available() else "CLICK TO PLAY"
+	start.text = "LOADING..." if starting else ("TAP TO PLAY" if mobile else "CLICK TO PLAY")
+	start.disabled = starting
 	start.position = Vector2(page_size.x * 0.5 - 180, top + 137)
 	start.size = Vector2(360, 60)
 	start.add_theme_font_override("font", headline_font)
@@ -74,7 +84,7 @@ func _rebuild_broadside() -> void:
 	_style_print_button(start)
 	start.pressed.connect(_begin_public_match.bind(-1))
 	page.add_child(start)
-	_page_label(page, body_font, "SPACE / CONTROLLER START" if not preload("res://scripts/mobile_controls.gd").available() else "", 12, Rect2(page_size.x * 0.5 - 235, top + 199, 470, 20), true)
+	_page_label(page, body_font, "SPACE / CONTROLLER START" if not mobile else "", 12, Rect2(page_size.x * 0.5 - 235, top + 199, 470, 20), true)
 	rotation_prompt = _page_label(page, body_font, "ROTATE YOUR PHONE SIDEWAYS", 16, Rect2(page_size.x * 0.5 - 235, top + 218, 470, 22), true)
 	rotation_prompt.visible = show_rotation
 	_print_rule(page, left, top + 245, right_column - 25, 3)
@@ -85,14 +95,24 @@ func _rebuild_broadside() -> void:
 		_print_rule(page, guide_left, guide_heading_y - 13, left + content_width, 3)
 	_page_label(page, headline_font, "STRATEGY GUIDE", 27, Rect2(guide_left, guide_heading_y, right_width, 35), false)
 	var actions := ["Move / strafe", "Look", "Fire", "Crouch", "Dive roll", "Reload", "Buy heart", "Buy dual pistols", "Pause / menu"]
-	var keys := ["WASD / LEFT STICK", "MOUSE / RIGHT STICK", "CLICK / RT", "SHIFT / LT", "SPACE / A", "R / X", "Q / LB", "E / RB", "ESC / SELECT"]
-	if preload("res://scripts/mobile_controls.gd").available():
-		actions = ["Move", "Look", "Fire", "Crouch", "Reload", "Buy heart", "Buy dual pistols", "Pause / menu"]
-		keys = ["DRAG LEFT SIDE", "DRAG RIGHT SIDE", "FIRE", "DUCK", "RELOAD", "HEART 5", "GUN 10", "II"]
+	var keys := ["WASD / LEFT STICK", "MOUSE / RIGHT STICK", "CLICK / RT", "SHIFT / LT", "SPACE / A", "R / X", "Q / LB", "E / RB", "ESC / START"]
+	if mobile:
+		actions = ["Move", "Look", "Fire", "Crouch / stand", "Dive roll", "Reload", "Buy heart / dual pistols", "Pause / map", "Customize controls"]
+		keys = ["DRAG LEFT SIDE", "DRAG RIGHT HORIZONTALLY", "RIGHT TAP / FIRE", "RIGHT DOWN / UP", "SWIPE AND LIFT ON LEFT SIDE", "TAP BULLETS", "HEART 5 / GUN 10", "TAP MAP / II", "BINDINGS / LAYOUT"]
 	for i in range(actions.size()):
-		_page_label(page, body_font, actions[i], 15, Rect2(left, top + 302 + i * 27, 185, 24), false)
-		_page_label(page, body_font, keys[i], 12, Rect2(left + 190, top + 304 + i * 27, right_column - left - 200, 22), false)
-	var tips := ["Shoot barrels and crates for loot.", "Enemies hear footsteps and gunshots. Crouch to sneak.", "Dive roll to evade shots and reach cover.", "Collect coins to buy hearts and dual pistols.", "You can carry up to 10 hearts.", "Dual pistols run out after 12 shots.", "Keep 10 coins handy to buy dual pistols in a fight!", "Enemies flank you. Keep an eye on the map.", "Fire around the right side of cover to stay hidden.", "Use the third-person camera to spy on enemies.", "Gather resources before picking a fight.", "Bait enemies into firing, then attack as they reload."]
+		var key_column := (right_column - left - 25) * 0.50
+		_page_label(page, body_font, actions[i], 15, Rect2(left, top + 302 + i * 27, key_column, 24), false)
+		_page_label(page, body_font, keys[i], 12, Rect2(left + key_column, top + 304 + i * 27, key_column, 22), false)
+	var tips := ["Survive waves at the Gable Coffee Shop.", "Pick up dropped loot before it expires after 30 seconds.",
+		"Blinking loot is about to disappear.",
+		"Choose an upgrade after each wave.",
+		"Enemies approach from outside and roll over the fence.",
+		"Break barrels and crates for coins, hearts, or guns.",
+		"Spend 5 coins on a heart or 10 on dual pistols.",
+		"Crouch to sneak. Enemies hear footsteps and gunfire.",
+		"Dive roll to cross open ground and reach cover.",
+		"Use the map to watch for flanks and keep moving.",
+		"Upgrades last for the run. A death starts you fresh."]
 	for i in range(tips.size()):
 		_page_label(page, body_font, "-  " + tips[i], 15, Rect2(guide_left, guide_text_y + i * 26, right_width, 25), false)
 	_print_rule(page, left, top + 565, right_column - 25, 3)
@@ -102,7 +122,7 @@ func _rebuild_broadside() -> void:
 	var feedback_top := floorf((top + 568 + feedback_bottom - 76) * 0.5)
 	feedback_button.position = Vector2(feedback_left, feedback_top)
 	feedback_button.size = Vector2(feedback_width, 52)
-	_page_label(page, body_font, "ENTER" if not preload("res://scripts/mobile_controls.gd").available() else "", 12, Rect2(feedback_left, feedback_top + 56, feedback_width, 20), true)
+	_page_label(page, body_font, "ENTER" if not mobile else "", 12, Rect2(feedback_left, feedback_top + 56, feedback_width, 20), true)
 
 func _style_print_button(button: Button) -> void:
 	button.flat = false
@@ -178,5 +198,20 @@ func _begin_public_match(device_id: int) -> void:
 		for slot in range(4):
 			session.call("release_slot", slot)
 		session.call("claim_slot", 0, device_id)
-	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED if device_id < 0 and not preload("res://scripts/mobile_controls.gd").available() else Input.MOUSE_MODE_VISIBLE
-	call_deferred("_start_match")
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED if device_id < 0 and not MobileControls.available() else Input.MOUSE_MODE_VISIBLE
+	var play := get_node_or_null("Broadside/PlayButton") as Button
+	if play != null:
+		play.text = "LOADING..."
+		play.disabled = true
+	call_deferred("_start_public_match")
+
+
+func _start_public_match() -> void:
+	if arena_load_requested:
+		while ResourceLoader.load_threaded_get_status(PUBLIC_ARENA) == ResourceLoader.THREAD_LOAD_IN_PROGRESS:
+			await get_tree().process_frame
+		if ResourceLoader.load_threaded_get_status(PUBLIC_ARENA) == ResourceLoader.THREAD_LOAD_LOADED:
+			public_arena_resource = ResourceLoader.load_threaded_get(PUBLIC_ARENA) as PackedScene
+	# Retain the loaded resource until scene replacement so the normal match
+	# transition finds it in the resource cache.
+	_start_match(PUBLIC_ARENA)

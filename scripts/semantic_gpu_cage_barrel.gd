@@ -12,6 +12,7 @@ const STYLE_PATH := "res://resources/gpu_cage_barrel_style.tres"
 const STYLE_SCRIPT := preload("res://scripts/semantic_gpu_cage_barrel_style.gd")
 const SIDES := 8
 var cage_rows := [0.0, 0.25, 0.50, 0.75, 1.0]
+var _camera_height_above_base := 0.5
 const LOGICAL_VIEW_SIZE := Vector2i(160, 120)
 
 
@@ -271,9 +272,10 @@ func _style_values_from_inspector() -> Dictionary:
 	}
 
 
-func set_barrel(center: Vector2, radius: float, height: float, camera_origin: Vector2, camera_forward: Vector2, camera_right: Vector2, projection_offset: Vector2) -> void:
+func set_barrel(center: Vector2, radius: float, height: float, camera_origin: Vector2, camera_forward: Vector2, camera_right: Vector2, projection_offset: Vector2, floor_height := 0.0) -> void:
 	var camera_distance := maxf((center - camera_origin).dot(camera_forward), 0.02)
 	current_camera_distance_readout = camera_distance
+	_camera_height_above_base = 0.5 - floor_height
 	for material in materials:
 		material.set_shader_parameter("town_haze_depth", town_haze_depth)
 		material.set_shader_parameter("use_town_lighting", use_town_lighting)
@@ -284,6 +286,7 @@ func set_barrel(center: Vector2, radius: float, height: float, camera_origin: Ve
 		material.set_shader_parameter("barrel_center", center)
 		material.set_shader_parameter("barrel_radius", radius)
 		material.set_shader_parameter("barrel_height", height)
+		material.set_shader_parameter("camera_height_above_base", _camera_height_above_base)
 		material.set_shader_parameter("barrel_swell", barrel_swell)
 		material.set_shader_parameter("interior_radius_fraction", interior_radius_fraction)
 		material.set_shader_parameter("lower_hoop_height", lower_hoop_height_from_floor)
@@ -495,7 +498,7 @@ func _project_debug_lattice(center: Vector2, radius: float, height: float, camer
 			var world := center + radial * radius * (1.0 + barrel_swell * sin(PI * row_height))
 			var relative := world - camera_origin
 			var depth := maxf(relative.dot(camera_forward), 0.02)
-			row.append(Vector2(80.0 + relative.dot(camera_right) / depth * 128.0, 31.5 + (0.5 - height * row_height) / depth * 128.0) + projection_offset)
+			row.append(Vector2(80.0 + relative.dot(camera_right) / depth * 128.0, 31.5 + (_camera_height_above_base - height * row_height) / depth * 128.0) + projection_offset)
 		output.append(row)
 	return output
 
@@ -505,7 +508,7 @@ func _debug_project_point(center: Vector2, radius: float, height: float, camera_
 	var world := center + radial * radius * (1.0 + barrel_swell * sin(PI * height_fraction)) * radius_scale
 	var relative := world - camera_origin
 	var depth := maxf(relative.dot(camera_forward), 0.02)
-	return {"point": Vector2(80.0 + relative.dot(camera_right) / depth * 128.0, 31.5 + (0.5 - height * height_fraction) / depth * 128.0) + projection_offset, "depth": depth, "facing": radial.dot((camera_origin - center).normalized())}
+	return {"point": Vector2(80.0 + relative.dot(camera_right) / depth * 128.0, 31.5 + (_camera_height_above_base - height * height_fraction) / depth * 128.0) + projection_offset, "depth": depth, "facing": radial.dot((camera_origin - center).normalized())}
 
 
 func _project_debug_semantic_geometry(center: Vector2, radius: float, height: float, camera_origin: Vector2, camera_forward: Vector2, camera_right: Vector2, projection_offset: Vector2) -> Array[Dictionary]:

@@ -10,6 +10,7 @@ uniform vec2 projection_offset;
 uniform vec2 barrel_center;
 uniform float barrel_radius;
 uniform float barrel_height;
+uniform float camera_height_above_base = 0.5;
 uniform float barrel_swell;
 uniform float interior_radius_fraction;
 uniform float lower_hoop_height;
@@ -83,7 +84,7 @@ float top_opening_logical_pixels() {
 	float centre_depth = max(dot(centre_relative, camera_forward), 0.02);
 	float near_depth = max(centre_depth - barrel_radius, 0.02);
 	float far_depth = max(centre_depth + barrel_radius, 0.02);
-	float top_y = 0.5 - barrel_height;
+	float top_y = camera_height_above_base - barrel_height;
 	return abs(top_y / near_depth * 128.0 - top_y / far_depth * 128.0);
 }
 
@@ -97,7 +98,7 @@ vec3 project_outer_cage(float side, float height_fraction) {
 	vec2 world = barrel_center + radial * barrel_radius * swell;
 	vec2 relative = world - camera_origin;
 	float depth = max(dot(relative, camera_forward), 0.02);
-	return vec3(vec2(80.0 + dot(relative, camera_right) / depth * 128.0, 31.5 + (0.5 - barrel_height * height_fraction) / depth * 128.0) + projection_offset, depth);
+	return vec3(vec2(80.0 + dot(relative, camera_right) / depth * 128.0, 31.5 + (camera_height_above_base - barrel_height * height_fraction) / depth * 128.0) + projection_offset, depth);
 }
 
 vec2 project_lid_point(float side, float radial_fraction) {
@@ -107,7 +108,7 @@ vec2 project_lid_point(float side, float radial_fraction) {
 	vec2 world = barrel_center + radial * barrel_radius * swell * lid_radius_fraction * radial_fraction;
 	vec2 relative = world - camera_origin;
 	float depth = max(dot(relative, camera_forward), 0.02);
-	return vec2(80.0 + dot(relative, camera_right) / depth * 128.0, 31.5 + (0.5 - barrel_height * lid_height_fraction) / depth * 128.0) + projection_offset;
+	return vec2(80.0 + dot(relative, camera_right) / depth * 128.0, 31.5 + (camera_height_above_base - barrel_height * lid_height_fraction) / depth * 128.0) + projection_offset;
 }
 
 vec2 project_lid_local_point(vec2 local_point) {
@@ -115,7 +116,7 @@ vec2 project_lid_local_point(vec2 local_point) {
 	vec2 world = barrel_center + local_point * barrel_radius * swell * lid_radius_fraction;
 	vec2 relative = world - camera_origin;
 	float depth = max(dot(relative, camera_forward), 0.02);
-	return vec2(80.0 + dot(relative, camera_right) / depth * 128.0, 31.5 + (0.5 - barrel_height * lid_height_fraction) / depth * 128.0) + projection_offset;
+	return vec2(80.0 + dot(relative, camera_right) / depth * 128.0, 31.5 + (camera_height_above_base - barrel_height * lid_height_fraction) / depth * 128.0) + projection_offset;
 }
 
 vec2 top_rim_parallel_inset(float side, vec2 current_projected, vec2 top_centre, float inset_width_pixels) {
@@ -154,7 +155,7 @@ void vertex() {
 	vec2 world = barrel_center + radial * barrel_radius * swell * radial_scale;
 	vec2 relative = world - camera_origin;
 	float depth = max(dot(relative, camera_forward), 0.02);
-	vec2 projected = vec2(80.0 + dot(relative, camera_right) / depth * 128.0, 31.5 + (0.5 - barrel_height * height_fraction) / depth * 128.0) + projection_offset;
+	vec2 projected = vec2(80.0 + dot(relative, camera_right) / depth * 128.0, 31.5 + (camera_height_above_base - barrel_height * height_fraction) / depth * 128.0) + projection_offset;
 	float vertical_offset = 0.0;
 	seam_centre = projected;
 	seam_near_direction = vec2(1.0, 0.0);
@@ -223,7 +224,7 @@ void vertex() {
 		// inward edge. Clamping makes even a very wide rim stop at centre.
 		vec2 centre_relative = barrel_center - camera_origin;
 		float centre_depth = max(dot(centre_relative, camera_forward), 0.02);
-		vec2 top_centre = vec2(80.0 + dot(centre_relative, camera_right) / centre_depth * 128.0, 31.5 + (0.5 - barrel_height) / centre_depth * 128.0) + projection_offset;
+		vec2 top_centre = vec2(80.0 + dot(centre_relative, camera_right) / centre_depth * 128.0, 31.5 + (camera_height_above_base - barrel_height) / centre_depth * 128.0) + projection_offset;
 		projected += top_rim_parallel_inset(side, projected, top_centre, rim_current_width) * UV.x;
 	}
 	if (component == 15) {

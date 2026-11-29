@@ -69,6 +69,22 @@ bool town_ceiling_precedes(vec2 origin, vec2 ray, float eye_height, float screen
 	return false;
 }
 
+// Use fixed component reads so ANGLE's D3D11 translator does not emit
+// conflicting dynamic vector index helpers for different precisions.
+float town_axis_component(vec2 value, int axis) {
+	return axis == 0 ? value.x : value.y;
+}
+
+float town_axis_component(vec3 value, int axis) {
+	return axis == 0 ? value.x : (axis == 1 ? value.y : value.z);
+}
+
+vec3 town_with_axis_component(vec3 value, int axis, float component) {
+	if (axis == 0) return vec3(component, value.yz);
+	if (axis == 1) return vec3(value.x, component, value.z);
+	return vec3(value.xy, component);
+}
+
 // World axes are street X, street Y, and height. Return forward depth
 // and the signed face axis. The sign is positive on the upper bounds.
 vec2 town_wood_box_surface(vec3 origin, vec3 ray, vec3 lower, vec3 upper) {
@@ -77,12 +93,16 @@ vec2 town_wood_box_surface(vec3 origin, vec3 ray, vec3 lower, vec3 upper) {
 	int enter_axis = 0;
 	int exit_axis = 0;
 	for (int axis = 0; axis < 3; axis++) {
-		if (abs(ray[axis]) < 0.000001) {
-			if (origin[axis] < lower[axis] || origin[axis] > upper[axis]) return vec2(-1.0);
+		float step = town_axis_component(ray, axis);
+		float start = town_axis_component(origin, axis);
+		float lo = town_axis_component(lower, axis);
+		float hi = town_axis_component(upper, axis);
+		if (abs(step) < 0.000001) {
+			if (start < lo || start > hi) return vec2(-1.0);
 			continue;
 		}
-		float a = (lower[axis] - origin[axis]) / ray[axis];
-		float b = (upper[axis] - origin[axis]) / ray[axis];
+		float a = (lo - start) / step;
+		float b = (hi - start) / step;
 		if (min(a, b) > enter) {
 			enter = min(a, b);
 			enter_axis = axis;
@@ -94,7 +114,7 @@ vec2 town_wood_box_surface(vec3 origin, vec3 ray, vec3 lower, vec3 upper) {
 	}
 	if (exit < max(enter, 0.005)) return vec2(-1.0);
 	int face = enter >= 0.005 ? enter_axis : exit_axis;
-	float side = sign(ray[face]) * (enter >= 0.005 ? -1.0 : 1.0);
+	float side = sign(town_axis_component(ray, face)) * (enter >= 0.005 ? -1.0 : 1.0);
 	return vec2(enter >= 0.005 ? enter : exit, side * float(face + 1));
 }
 

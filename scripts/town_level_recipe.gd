@@ -10,11 +10,24 @@ class_name TownLevelRecipe
 @export var square_bounds := false
 @export_range(1, 4) var alley_cells := 1
 @export_range(1, 6) var street_cells := 2
+# Explicit packed defaults preserve authored values during text-to-binary export.
+@export var cactus_positions: PackedVector2Array = PackedVector2Array()
+@export var textured_exterior_ground := false
+@export var cover_crates: PackedVector2Array = PackedVector2Array()
+@export var cover_barrels: PackedVector2Array = PackedVector2Array()
+## Clear walking segments: X/Y start, Z/W end, in world tiles.
+@export var cover_walkways: PackedVector4Array = PackedVector4Array()
+## X/Y world position, clump spread, and blade height multipliers.
+@export var grass_clumps: PackedVector4Array = PackedVector4Array()
 
 
 func generate() -> GeneratedTown:
 	var town := GeneratedTown.new()
 	town.populate_pickups = populate_pickups
+	town.cactus_positions = cactus_positions
+	town.textured_exterior_ground = textured_exterior_ground
+	town.grass_clumps = grass_clumps
+	town.cover_walkways = cover_walkways
 	var prototype_size: Vector2i = kit.reference.FOOTPRINT.size
 	var row_width := prototype_size.x * 2 + alley_cells if include_prototypes else 0
 	var row_depth := prototype_size.y if include_prototypes else 0
@@ -67,6 +80,21 @@ func generate() -> GeneratedTown:
 	for shop in shops_beside_hall:
 		_add_lot(town, shop, Vector2i(north_x, north_frontage - shop.size.y))
 		north_x += shop.size.x + alley_cells
+	for point in cover_crates:
+		town.cover.append({"position": point, "barrel": false})
+	for point in cover_barrels:
+		town.cover.append({"position": point, "barrel": true})
+	for building: TownBuildingStyle in town.buildings:
+		for door: Vector4i in building.exterior_door_cells():
+			var edge := building.door_edge(door)
+			var center := (edge[0] + edge[1]) * 0.5
+			if absf(edge[1].x - edge[0].x) > 0.5:
+				center.x = building.door_x()
+			var tangent := (edge[1] - edge[0]).normalized()
+			var normal := Vector2(-tangent.y, tangent.x)
+			var start := center - normal * 0.6
+			var finish := center + normal * 0.6
+			town.cover_walkways.append(Vector4(start.x, start.y, finish.x, finish.y))
 	return town
 
 
@@ -75,29 +103,38 @@ func _add_lot(town: GeneratedTown, lot: TownLotRecipe, origin: Vector2i) -> void
 	town.buildings.append(building)
 	town.dining.append_array(lot.dining_centers(origin))
 	if lot.prototype_yard:
-		_append_prototype_yard(town, building)
+		_append_prototype_yard(town, building, lot.high_back_bench)
 	else:
 		_append_cover(town.cover, building)
 
 
-func _append_prototype_yard(town: GeneratedTown, building: TownBuildingStyle) -> void:
+func _append_prototype_yard(town: GeneratedTown, building: TownBuildingStyle, high_back_bench: bool) -> void:
 	var lot := Rect2(building.footprint)
 	var window_side := -1.0 if building.door_x() > lot.get_center().x else 1.0
 	var windows := building.ground_windows()
 	var window_x := lot.get_center().x + window_side * lot.size.x * 0.20
 	if not windows.is_empty():
 		window_x = windows[0].get_center().x
-	town.benches.append(Vector2(window_x, building.frontage() + building.direction() * 0.12))
+	var outward := building.direction()
+	var bench_position := Vector2(window_x, building.frontage() + outward * 0.12)
+	town.benches.append(bench_position)
+	if high_back_bench:
+		# The east wall leaves the dining set and the rear cover pocket free.
+		town.high_back_benches.append({
+			"position": Vector2(lot.end.x - 0.085, lot.get_center().y),
+			"outward": Vector2.LEFT,
+		})
 	town.dining.append(lot.get_center() + Vector2(window_side * 0.28, 0.0))
+	# Leave walkable gaps past the wall-side pairs and around the rear corner.
 	var placements := [
-		Vector2(-0.12, 0.65), Vector2(-0.12, 1.02),
-		Vector2(lot.size.x + 0.12, 1.22), Vector2(lot.size.x + 0.12, 1.59),
+		Vector2(-0.12, 0.65), Vector2(-0.12, 1.11),
+		Vector2(lot.size.x + 0.12, 1.22), Vector2(lot.size.x + 0.42, 1.62),
 	]
 	for index in placements.size():
 		var offset: Vector2 = placements[index]
 		town.cover.append({"position": lot.position + offset, "barrel": index % 2 == 1})
 	var rear := building.rear_wall_y() - building.direction() * 0.12
-	town.cover.append({"position": Vector2(lot.get_center().x + window_side * 0.46, rear), "barrel": true})
+	town.cover.append({"position": Vector2(lot.get_center().x + window_side * 0.85, rear), "barrel": true})
 	town.cover.append({"position": Vector2(lot.get_center().x + window_side * 0.16, rear), "barrel": false})
 
 
