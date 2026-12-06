@@ -4,7 +4,7 @@
 // Incrementing CACHE_VERSION will kick off the install event and force
 // previously cached resources to be updated from the network.
 /** @type {string} */
-const CACHE_VERSION = '1796517820|26980492';
+const CACHE_VERSION = '1796518101|27578292';
 /** @type {string} */
 const CACHE_PREFIX = 'Grudge County-sw-cache-';
 const CACHE_NAME = CACHE_PREFIX + CACHE_VERSION;
